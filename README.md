@@ -6,18 +6,22 @@ A welding simulator for students and instructors that runs in a web browser. Set
 
 ## What you can do
 
-- **Weld:** choose the process, materials, joint type and dimensions, then set the parameters and run the weld. You can also weld by hand with the mouse and get a score for steadiness.
-- **Read the result:** see the weld quality report, with a cause and a cure for each defect, plus the cross-section, the process window and the thermal cycles.
+- **Weld:** choose the process, materials, joint type and dimensions, then set the parameters and run the weld. You can also weld by hand with the mouse and get a score for steadiness. A workshop check warns when a setting is outside normal practice.
+- **Read the result:** see the weld quality report, with a cause and a cure for each defect, plus the cross-section, the process window and the thermal cycles. Click anywhere on the plate to read its temperature.
 - **Inspect:** rotate the joint in 3D and cut it open. Try simulated X-ray, ultrasonic, dye penetrant and magnetic particle tests.
 - **Break it:** run tensile, bend and fatigue tests.
-- **Learn:** follow a three-level course with guided labs, failed-weld case files, a quiz, a weld symbol trainer (ISO 2553 and AWS A2.4) and an English-Hindi glossary.
-- **Record:** print lab reports, a pWPS and progress records, and export runs to CSV.
+- **Study:** map the operating window for two settings at once, see how many welds stay sound when settings drift, compare every process on the same joint, and mix your own shielding gas (argon, CO2, oxygen, helium).
+- **Learn:** follow a three-level course with 30 guided labs, failed-weld case files, a spot-the-defect challenge, a quiz, a welding-positions trainer, a weld symbol trainer (ISO 2553 and AWS A2.4), a filler-metal code reader and an English-Hindi glossary.
+- **Practise a test:** weld qualification-style test coupons by hand and have them examined.
+- **Calculate:** weld strength (machine-design methods), preheat from the steel's composition, the power source and arc operating point with exam-style working, MIG arc self-regulation, and workshop calculators for electrodes, gas cylinders, wire, cables, duty cycle and inch units.
+- **Auto lab:** let WeldLab run welding experiments by itself, offline, and feed the best settings it finds back into the simulator.
+- **Record:** print lab reports, a pWPS and progress records, and export runs to CSV. Instructors can collect progress files and set assignments.
 
 ### Processes covered
 
 | Group | Processes |
 |---|---|
-| Arc | SMAW (stick), GMAW (MIG/MAG), GTAW (TIG), plasma arc |
+| Arc | SMAW (stick), GMAW (MIG/MAG), FCAW (flux-cored, gas-shielded and self-shielded), SAW (submerged arc), GTAW (TIG), plasma arc |
 | Gas and resistance | Oxy-acetylene, resistance spot |
 | Solid-state | Rotary friction, friction stir |
 | High-energy beam | Laser beam, electron beam |
@@ -29,7 +33,7 @@ A welding simulator for students and instructors that runs in a web browser. Set
 
 Keep the `images` folder beside the HTML file so the photographs show. If any are missing, run `Download_Photos.bat` once on a Windows PC with internet.
 
-Course progress is saved in your browser on that computer. To move it to another computer, use **Save my progress to a file** in the Course tab.
+Course progress and Auto lab results are saved in your browser on that computer. To move course progress to another computer, use **Save my progress to a file** in the Course tab.
 
 ## Files
 
