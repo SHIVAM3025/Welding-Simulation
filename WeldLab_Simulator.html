@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <!-- Security policy: only the script in this file may run, and it may not send data anywhere. If you edit the script, update the sha256 value below (or the page will not start). -->
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-PlDKYrR76j/HLOHcvXgs4a8ffKTKGaUyyKobHebSLZI='; style-src 'unsafe-inline'; img-src 'self' file: data: blob: https://commons.wikimedia.org https://upload.wikimedia.org; connect-src 'none'; font-src 'none'; media-src 'none'; object-src 'none'; frame-src 'none'; worker-src 'none'; base-uri 'none'; form-action 'none'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-s1ws34bm1jKSXzG9MQuQlEuXjl3wU9PqPghRBMwRs94='; style-src 'unsafe-inline'; img-src 'self' file: data: blob: https://commons.wikimedia.org https://upload.wikimedia.org; connect-src 'none'; font-src 'none'; media-src 'none'; object-src 'none'; frame-src 'none'; worker-src 'none'; base-uri 'none'; form-action 'none'">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>WeldLab - Virtual Welding Simulator</title>
 <style>
@@ -120,6 +120,7 @@ details.lesson>summary p{margin:0} details.lesson[open]>summary{border-bottom:1p
 .altblwrap{max-height:520px;overflow:auto} .altbl td,.altbl th{font-size:12.5px;vertical-align:top} .rb{display:inline-block;width:60px;height:8px;background:#1c2430;border-radius:3px;position:relative;vertical-align:middle;overflow:hidden} .rb::after{content:"";position:absolute;left:0;top:0;bottom:0;width:var(--w);background:#338ced}
 .altip{position:absolute;display:none;background:#161b22;border:1px solid var(--ln);border-radius:8px;padding:5px 8px;font-size:12px;line-height:1.3;pointer-events:none;color:var(--tx)}
 #alHint{background:#10202e;border:1px solid #1757ac;border-radius:9px;padding:9px 13px;margin-top:8px;font-size:13px} #alHint .btn{margin-left:8px;padding:3px 10px}
+#xferCard{border-radius:9px;padding:10px 13px;margin-top:8px;font-size:12.5px;border:1px solid var(--ln);background:var(--p2);display:flex;gap:16px;flex-wrap:wrap;align-items:flex-start} #xferTxt{flex:1 1 340px;min-width:0} .xfclose{display:flex;flex-direction:column;align-items:center;gap:4px;width:150px} #xferAnim{border-radius:8px} #xferCv{width:420px;max-width:100%;height:auto;border-radius:8px;cursor:crosshair} .schtbl input{width:64px} #schCv{cursor:crosshair} #plTxt p{margin:6px 0}
 #inCheck{border-radius:9px;padding:7px 13px;margin-top:8px;font-size:12.5px;border:1px solid var(--ln);background:var(--p2)} #inCheck.wn{border-color:#8a6d1f;background:#211b0c} #inCheck.ok b{color:var(--ok)} #inCheck.wn b{color:var(--wn)}
 </style>
 </head>
@@ -138,6 +139,7 @@ details.lesson>summary p{margin:0} details.lesson[open]>summary{border-bottom:1p
     <div id="wtBanner" style="display:none"></div>
     <div id="alHint" style="display:none"></div>
     <div id="inCheck" style="display:none"></div>
+    <div id="xferCard" style="display:none"><div id="xferTxt"></div><div class="xfclose"><canvas id="xferAnim" width="150" height="230"></canvas><small class="mu">slow-motion close-up of the wire tip</small></div><div class="mapwrap"><canvas id="xferCv" width="420" height="230"></canvas><div id="xferTip" class="altip"></div></div></div>
     <div class="card">
       <h3 id="stageTitle">Plan view</h3>
       <canvas id="stage" width="1100" height="540"></canvas>
@@ -283,8 +285,8 @@ details.lesson>summary p{margin:0} details.lesson[open]>summary{border-bottom:1p
       <li><b>4b. Break it.</b> Pull the joint to failure, check the bend test and see how many load cycles it survives in fatigue.</li>
       <li><b>4c. Compare and record.</b> Pin a result, change one parameter and see the two runs side by side. Print a lab report with your name on it. Test yourself in the Quiz tab.</li>
       <li><b>New to welding?</b> Start in the <i>Course</i> tab. It has three levels (beginner, intermediate, advanced); each lesson gives a short reading, a practical exercise in the simulator and questions, and keeps a record of progress.</li>
-      <li><b>4d. Test yourself.</b> The <i>Welder test</i> tab has four practice test coupons to weld by hand and have examined; <i>Case files</i> has failed welds to investigate and a visual-inspection challenge. <i>Save picture</i> under the 3D view and the radiograph saves them as PNG files for your record. Under <i>Theory</i> you can read the code on any electrode, wire or tungsten pack and learn the welding positions. <i>Design tools</i> calculates the strength of welded joints and the preheat a steel needs, works out the operating point and maximum arc power of a power source (with the exam-style working), shows how a MIG arc corrects its own length, and has workshop calculators for electrodes, gas cylinders, wire, cables, duty cycle and inch units.</li>
-      <li><b>4e. Study and automate.</b> Under the simulator, the <i>operating window</i> map welds every combination of two settings and the <i>production variation</i> study shows how many welds stay sound when the settings drift. Choose <i>Custom mixture</i> as the shielding gas to set your own argon, CO2, oxygen and helium percentages. The <i>Auto lab</i> tab runs experiments by itself, offline, and feeds the best settings it finds back into the simulator. Flux-cored (FCAW, gas-shielded or self-shielded) and submerged arc (SAW) welding are in the process list: try a self-shielded wire in the wind, or leave the slag on between submerged-arc runs and look at the radiograph. The <i>workshop check</i> under the settings tells you when the voltage, travel speed, TIG current or preheat are outside normal workshop practice.</li>
+      <li><b>4d. Test yourself.</b> The <i>Welder test</i> tab has four practice test coupons to weld by hand and have examined; <i>Case files</i> has failed welds to investigate and a visual-inspection challenge. <i>Save picture</i> under the 3D view and the radiograph saves them as PNG files for your record. Under <i>Theory</i> you can read the code on any electrode, wire or tungsten pack and learn the welding positions. <i>Design tools</i> calculates the strength of welded joints and the preheat a steel needs, works out the operating point and maximum arc power of a power source (with the exam-style working), shows how a MIG arc corrects its own length, has workshop calculators for electrodes, gas cylinders, wire, cables, duty cycle and inch units, and includes a Schaeffler chart that shows what the weld metal of a stainless or stainless-to-mild-steel joint turns into for a chosen filler and dilution.</li>
+      <li><b>4e. Study and automate.</b> Under the simulator, the <i>operating window</i> map welds every combination of two settings and the <i>production variation</i> study shows how many welds stay sound when the settings drift. Choose <i>Custom mixture</i> as the shielding gas to set your own argon, CO2, oxygen and helium percentages. The <i>Auto lab</i> tab runs experiments by itself, offline, and feeds the best settings it finds back into the simulator. With MIG/MAG selected, a panel under the settings names the metal transfer (short-circuiting, globular, spray or pulsed), shows it in slow motion and marks your setting on a current-voltage map. The <i>Theory</i> tab explains ten processes that are not simulated (seam, projection, flash butt, stud, thermit, electroslag, ultrasonic, explosive and diffusion welding, brazing and soldering) with sketches. Flux-cored (FCAW, gas-shielded or self-shielded) and submerged arc (SAW) welding are in the process list: try a self-shielded wire in the wind, or leave the slag on between submerged-arc runs and look at the radiograph. The <i>workshop check</i> under the settings tells you when the voltage, travel speed, TIG current or preheat are outside normal workshop practice.</li>
       <li><b>5. Change one thing at a time</b> and run again. The Run log keeps every trial so you can compare, and exports to CSV for your lab record.</li></ul></div>
     <div class="card"><h2>Read a filler-metal code</h2><p>Every electrode, wire and tungsten pack carries a classification code. Type it in to see what each part means: strength, welding positions, coating, current, alloy and hydrogen level.</p><div class="bar2"><input id="decIn" type="text" maxlength="30" placeholder="e.g. E7018-1 H4R" autocomplete="off" spellcheck="false" style="max-width:260px"></div><div id="decEx" class="chips"></div><div id="decOut" style="margin-top:8px"></div><div id="decRef" style="margin-top:8px"></div></div>
     <div class="card"><h2>Glossary: English - हिन्दी</h2><p>Common welding terms with their Hindi equivalents, for trainees who learn in Hindi. Type in English or Hindi to search.</p><input class="inp" id="glossQ" placeholder="Search / खोजें" style="width:260px;margin-bottom:8px"><div id="glossBody" style="overflow:auto;max-height:420px"></div><p class="mu">Hindi terms follow common technical usage; where the English word is normally used on the shop floor it is given in brackets. Ask your instructor to confirm local usage.</p></div>
@@ -338,6 +340,8 @@ details.lesson>summary p{margin:0} details.lesson[open]>summary{border-bottom:1p
       <tr><td>Solidification (hot) crack</td><td>Crack along the weld centreline</td><td>Wrong or no filler (aluminium), high heat and speed, impurities</td><td>Correct filler, lower speed and heat</td></tr>
       <tr><td>Distortion</td><td>Plates pulled out of line</td><td>High heat input, one-sided welding, thin plate</td><td>Less heat, balanced welding, clamping, presetting</td></tr>
       <tr><td>Expulsion (spot welding)</td><td>Sparks, voids in nugget</td><td>Current or time too high, force too low</td><td>Stay inside the weld lobe</td></tr></table></div>
+    <div class="card"><h2>Other welding and joining processes</h2><p>These processes are in most welding syllabuses but are not simulated in WeldLab. Each has a labelled sketch, how it works, where it is used, its limits and the point to remember for an exam.</p>
+      <div class="bar2" id="plTabs" style="flex-wrap:wrap"></div><div class="two" style="margin-top:12px"><canvas id="plCv" width="560" height="250" style="width:100%;max-width:560px;height:auto;border-radius:8px"></canvas><div id="plTxt"></div></div></div>
     <div class="cols">
       <div class="card"><h3>Safety in the real workshop</h3><ul><li>Welding helmet with the correct filter shade, leather gloves, apron and safety shoes - always.</li><li>Arc radiation burns eyes and skin in seconds ("arc eye"). Screen the area for bystanders.</li><li>Extract fumes at source; never weld galvanised or painted metal without ventilation.</li><li>Keep the work area dry; check cables and earth clamp before striking an arc.</li><li>Gas welding: flashback arrestors on both lines, cylinders upright and chained, acetylene below 1.5 bar.</li><li>Hot metal looks the same as cold metal. Mark it and use tongs.</li></ul></div>
       <div class="card"><h3>What this simulator is - and is not</h3><p>WeldLab solves heat flow in the plates with a 2-D finite-difference model (moving heat source, latent heat, different properties on each side) and applies published engineering relations for cooling time, HAZ hardness, preheat, penetration, spot-weld heat and fatigue classes. Defect rules follow standard welding-engineering practice.</p><p>It is a <b>teaching tool</b>. Numbers are realistic in trend and order of magnitude, but they are simplified estimates, not measured values. It must not be used to qualify welding procedures or to design real structures - that requires the applicable codes (IS, AWS, ISO) and physical testing.</p></div>
@@ -349,6 +353,8 @@ details.lesson>summary p{margin:0} details.lesson[open]>summary{border-bottom:1p
   <div class="theory">
     <div class="card"><h2>Strength of welded joints</h2><p>Machine-design calculator for butt and fillet welds: direct loads, and brackets loaded off-centre so the welds are twisted or bent. Weld groups are treated as lines with a throat of 0.707 times the leg size, the method of most machine design text books. Change any number and the answer and the full working update.</p><div id="wdForm"></div><canvas id="wdCv" width="760" height="300" style="margin:10px 0"></canvas><div id="wdOut"></div><p class="mu"><small>Use the permissible stresses from your design data book or the code you are designing to; the starting values are examples only. Fatigue loading needs separate checks.</small></p></div>
     <div class="card"><h2>Preheat from the steel's composition</h2><p>Hard, hydrogen-cracked heat-affected zones are prevented by preheating. Enter the steel's composition (from its test certificate), the plate thickness, the hydrogen level of the process and the heat input to get the carbon equivalents and a minimum preheat by two published methods.</p><div id="phForm"></div><div id="phOut" style="margin-top:10px"></div>
+    <div class="card"><h2>Stainless and dissimilar joints: the Schaeffler chart</h2><p>When stainless steel is welded, and above all when it is welded to mild steel, the weld metal is a mixture of the filler and the melted plates. This chart predicts its structure from the chromium and nickel equivalents. Choose the plates and the filler, set the dilution, and see whether the weld metal ends up with martensite (brittle), no ferrite (hot cracking) or the few percent of ferrite that is wanted.</p>
+      <div id="schForm"></div><div class="two"><div class="mapwrap"><canvas id="schCv" width="620" height="440"></canvas><div id="schTip" class="altip"></div></div><div id="schOut"></div></div></div>
     <div class="card"><h2>Power source and arc: the operating point</h2><p>A welding arc burns where the power source's volt-ampere characteristic crosses the arc's own characteristic <code>V = A + B l</code> (l = arc length). Choose a drooping or a flat power source, change the arc length, and see the current, the arc power and the arc length that gives the most power. The working is set out step by step, as in a university or GATE exam answer.</p>
       <div id="arcForm"></div><div class="two"><div class="mapwrap"><canvas id="arcCv" width="620" height="340"></canvas><div id="arcTip" class="altip"></div></div><div><canvas id="arcPw" width="620" height="340"></canvas></div></div><div id="arcOut"></div></div>
     <div class="card"><h2>Self-regulation of the MIG / flux-cored arc</h2><p>The wire is fed at a constant speed while the welder's hand moves the torch. Move the torch up or down and compare three power sources: the flat (constant-voltage) source corrects the arc length by itself within a fraction of a second; the constant-current source does not.</p>
@@ -564,6 +570,27 @@ function gasISO(m) { // ISO 14175 group and designation for an argon / helium / 
   return { g, des: 'ISO 14175-' + g + '-' + des, inert: !c && !o, ar };
 }
 const usesGas = P => ['gmaw', 'gtaw', 'paw', 'lbw'].includes(P.proc) || (P.proc === 'fcaw' && P.fcw !== 'self');
+/* ---- MIG/MAG metal transfer ----
+   Globular-to-spray transition currents (A) by wire metal and diameter, from the table in Lincoln Electric's GMAW welding guide:
+   steel in 98% Ar + 2% O2, stainless in 99% Ar + 1% O2, aluminium and copper in argon. Sizes marked in XFER_EST are not in that table
+   (1.0 mm is interpolated between 0.9 and 1.2 mm; the others are extrapolated) and are estimates. */
+const XFER_IT = { steel: { '0.8': 150, '1': 190, '1.2': 220, '1.6': 275 }, stainless: { '0.8': 135, '1': 170, '1.2': 195, '1.6': 265 }, aluminium: { '0.8': 95, '1': 115, '1.2': 135, '1.6': 180 }, copper: { '0.8': 165, '1': 190, '1.2': 210, '1.6': 310 } };
+const XFER_EST = { steel: ['1'], stainless: ['0.8', '1'], aluminium: ['1'], copper: ['0.8', '1'] };
+const XFER_SC = { '0.8': 140, '1': 175, '1.2': 200, '1.6': 250 }; // top of the usual short-circuiting range, A
+const XFER_NAME = { short: 'Short-circuiting (dip) transfer', glob: 'Globular transfer', spray: 'Spray transfer', pulse: 'Pulsed spray transfer' };
+function xferMode(P) {
+  const d = String(+(P.dW || 1.2)), f = P.filler, wm = f === 'al4043' || f === 'al5356' ? 'aluminium' : f === 'cu' ? 'copper' : f === 'ss308' || f === 'ss309' || f === 'ni' ? 'stainless' : 'steel';
+  const gm = gasMix(P), co2 = gm.co2, o2 = gm.o2, base = (XFER_IT[wm][d] || XFER_IT[wm]['1.2']);
+  // CO2 raises the transition current (steel table: 8% x1.04, 15% x1.09, 20% x1.18); 5% O2 lowers it by about 7%
+  const fc = co2 <= .08 ? 1 + .5 * co2 : co2 <= .15 ? 1.04 + (co2 - .08) / .07 * .05 : 1.09 + (Math.min(co2, .2) - .15) / .05 * .09, fo = 1 - clamp((o2 - .02) / .03, 0, 1) * .07;
+  const canSpray = co2 <= .205, Itr = Math.round(base * fc * fo / 5) * 5, Isc = XFER_SC[d] || 200, Vn = vNom('gmaw', P.I), est = XFER_EST[wm].includes(d) || f === 'ni' || f === 'ti' || f === 'none';
+  let mode;
+  if (P.pulse === 'on' && canSpray) mode = 'pulse';
+  else if (canSpray && P.I >= Itr && P.V >= Math.max(Vn - 2, wm === 'aluminium' ? 20 : 23)) mode = 'spray'; // free-flight spray needs enough arc length as well as current
+  else if (P.I <= Isc && P.V <= Math.min(Vn + 1.5, 24.5)) mode = 'short';
+  else mode = 'glob';
+  return { mode, name: XFER_NAME[mode], Itr, Isc, canSpray, wm, est, co2, pulseBad: P.pulse === 'on' && !canSpray };
+}
 const slagProc = pr => pr === 'smaw' || pr === 'fcaw' || pr === 'saw';
 function fusionHeat(P) {
   const pr = P.proc, arc = ARCS.includes(pr), beam = BEAMS.includes(pr), fsw = pr === 'fsw';
@@ -706,6 +733,10 @@ function evalFusion(P, fd, man) {
   let coldLap = 0;
   if ((pr === 'gmaw' || pr === 'fcaw') && V < Vn - 4) { coldLap = clamp((Vn - 4 - V) / 5, 0, 1); add('Cold lap / wire stubbing', coldLap, 'Voltage is too low for this current: the wire stubs into the pool and the bead sits on the surface without fusing.', 'Raise voltage toward ' + Vn.toFixed(0) + ' V or reduce current.', 'fusion'); }
   add('Undercut', uc, beam ? 'At very high travel speed the melt cannot flow back behind the keyhole, leaving undercut and a humped bead.' : pr === 'paw' && P.plasma > 3.5 ? 'The over-stiff plasma jet gouges the plate edges.' : 'High current with fast travel (or a long arc) melts a groove at the weld toe that the filler does not refill.', 'Reduce current or travel speed, shorten the arc, pause slightly at the toes.', 'undercut');
+  if (pr === 'gmaw' && P.pulse === 'on') { // pulsed MIG: one small drop per current pulse, so very little spatter - but only in argon-rich gas
+    if (xferMode(P).mode === 'pulse') sp *= .35;
+    else { sp += .3; add('Pulsed MIG needs argon-rich gas', .3, 'Pulsed spray transfer only works when the gas has at least about 80% argon. In ' + (gasMix(P).co2 > .99 ? 'CO2' : 'this CO2-rich mixture') + ' the drops will not detach cleanly on each pulse: the arc is erratic and throws spatter.', 'Use an argon mixture with no more than about 20% CO2, or switch the machine back to standard (constant-voltage) mode.', 'spatter'); }
+  }
   add('Spatter', sp, beam ? 'Power density is far above the keyhole threshold; vapour pressure throws droplets out of the keyhole.' : pr === 'saw' ? 'The arc broke through a thin flux layer.' : pr === 'fcaw' ? 'Flux-cored wire always throws some spatter; more when voltage and current are mismatched' + (P.polarity === 'DCEN' && P.fcw !== 'self' ? ' or the polarity is wrong for gas-shielded wire.' : '.') : pr === 'gmaw' ? 'Voltage and current are mismatched (unstable metal transfer)' + (gasProc && gasMix(P).co2 >= .999 ? ', and pure CO2 gives globular transfer.' : gasProc && gasMix(P).co2 > .25 ? ', and with more than about 25% CO2 the metal transfer becomes globular.' : '.') : 'Arc is too long.', beam ? 'Defocus slightly or reduce power.' : 'Match voltage to current (about ' + Vn.toFixed(0) + ' V here)' + (gasProc && gasMix(P).co2 > .25 ? ' and use an argon-rich mix.' : '.'), 'spatter');
 
   /* ---- process / metallurgy ---- */
@@ -881,7 +912,7 @@ function evalFusion(P, fd, man) {
       ['Porosity', (por * 8).toFixed(1) + ' %', 'Approximate pore area in the weld cross-section'],
       ['Arc time', arcTime.toFixed(0) + ' s', 'Total arc-on time for all passes']
     ].concat([[A, mA, 'A'], [B, mB, 'B']].filter(q => q[1].ph && !(q[2] === 'B' && P.matA === P.matB)).map(q => ['HAZ microstructure ' + (P.matA === P.matB ? '' : q[2]), (q[1].ph.M * 100).toFixed(0) + '% martensite', (q[1].ph.B * 100).toFixed(0) + '% bainite, ' + (q[1].ph.F * 100).toFixed(0) + '% ferrite-pearlite' + (pw === 'sr' ? ' - martensite now tempered' : '') + '. Set by cooling time and composition'])).concat(man ? [['Your travel speed', man.S.toFixed(0) + ' mm/min', 'Average over the arc-on time (target ' + man.target + ' mm/min)'], ['Your steadiness', (100 - Math.min(100, man.cv * 100)).toFixed(0) + ' %', 'Speed variation ' + (man.cv * 100).toFixed(0) + '%, tracking error ' + man.rms.toFixed(1) + ' mm RMS, ' + (man.cover * 100).toFixed(0) + '% of joint covered']] : []),
-    extra: { HI, HIn, tc, T0, dth, F85: F, Vn, ang, shrink, HVA: mA.HV, HVB: mB.HV, CEA: A.CE, CEB: B.CE, TreqA: mA.Treq, TreqB: mB.Treq, bm }
+    extra: { HI, HIn, tc, T0, dth, F85: F, Vn, ang, shrink, HVA: mA.HV, HVB: mB.HV, CEA: A.CE, CEB: B.CE, TreqA: mA.Treq, TreqB: mB.Treq, bm, xfer: pr === 'gmaw' ? xferMode(P).mode : null }
   };
   const hvH = (m, r) => r.HV != null ? r.HV : hazS(m, r) / (1 - .15 * uc) / 3.2;
   R.hv = { A: A.uts / 3.2, hazA: hvH(A, mA), weld: Math.max(UTSw / 3.2, beam && none ? Math.max(mA.HV || 0, mB.HV || 0) : 0), hazB: hvH(B, mB), B: B.uts / 3.2 };
@@ -1607,6 +1638,13 @@ const QUIZ = [
   ['A DC source has a straight-line characteristic with open-circuit voltage 80 V and short-circuit current 1000 A. The arc is V = 20 + 4 l (l in mm). The arc length for maximum arc power is', ['2 mm', '5 mm', '10 mm', '15 mm'], 1, 'Maximum power occurs at V = V0 / 2 = 40 V, so 20 + 4 l = 40 and l = 5 mm (current 500 A, power 20 kW).'],
   ['A welding machine is rated 300 A at 60% duty cycle. At 250 A it may weld for about', ['50% of the time', '60% of the time', '86% of the time', '100% of the time'], 2, 'I squared times duty cycle stays constant: 60% x (300/250)² = 86%.'],
   ['Slag inclusions in a multi-run weld are best prevented by', ['higher gas flow', 'removing all slag with a chipping hammer and wire brush before each run', 'welding faster', 'using AC'], 1, 'Slag left on a run is not melted by the next one and is trapped between the runs.'],
+  ['In MIG/MAG welding, spray transfer needs', ['pure CO2 gas', 'a current above the transition current and a gas with at least about 80% argon', 'a voltage below 18 V', 'DC electrode negative'], 1, 'Below the transition current the drops are large (globular transfer), and in CO2-rich gas they never change to a fine spray.'],
+  ['Short-circuiting (dip) transfer is chosen for thin sheet and positional MIG welding because', ['it gives the deepest penetration', 'its heat input is low and the small pool freezes quickly', 'it needs no shielding gas', 'it only works above 300 A'], 1, 'The wire touches the pool many times a second at low current and voltage. On thick plate the risk is lack of fusion.'],
+  ['When 304 stainless steel is welded to mild steel, a 309L filler is preferred to 308L because', ['309L is cheaper', 'its extra chromium and nickel keep the diluted weld metal out of the martensite zone of the Schaeffler diagram', 'it melts at a lower temperature', 'it contains no chromium'], 1, 'Mild steel dilutes the weld metal. With 308L the mixture can turn martensitic and crack; 309L has alloy to spare.'],
+  ['In the Schaeffler diagram the chromium equivalent is', ['Cr + Mo + 1.5 Si + 0.5 Nb', 'Ni + 30 C + 0.5 Mn', 'C + Mn/6', 'Cr + Ni'], 0, 'Ferrite-forming elements go into the chromium equivalent. The nickel equivalent, Ni + 30 C + 0.5 Mn, collects the austenite formers.'],
+  ['The heat for thermit welding of rails comes from', ['an electric arc', 'the chemical reaction of aluminium powder with iron oxide', 'friction between the rail ends', 'an oxy-acetylene flame'], 1, 'Aluminium takes the oxygen from iron oxide and releases enough heat to give molten steel at about 2500 °C.'],
+  ['Brazing differs from soldering in that the filler metal melts', ['above 450 °C', 'below 450 °C', 'above the melting point of the base metal', 'only in a vacuum'], 0, 'Both leave the base metal solid. Above 450 °C it is brazing; below, soldering.'],
+  ['In electroslag welding, once the process is running, the heat comes from', ['an arc under the flux', 'the electrical resistance of the molten slag bath', 'a chemical reaction in the flux', 'friction between the plates'], 1, 'The arc only starts the weld. The current then passes through the molten slag and keeps it hot.'],
 ];
 let quizSet = [];
 function newQuiz() { // ten questions from the whole bank: the general questions plus every course question
@@ -2210,7 +2248,7 @@ const COURSE = [
       { id: 'i7', t: 'The process window', aim: 'Why a procedure is a range of settings and not a single point.',
         read: `<p>For any joint there is a range of current and travel speed that gives a sound weld. On the cold side lie lack of fusion and incomplete penetration; on the hot side lie burn-through, undercut and distortion. This range is the <b>process window</b>.</p><p>Thin sheet has a narrow window: the gap between not fusing and burning through is small. A good procedure sits near the middle of the window, so that the normal variation of a workshop, a little more or less current or a slightly unsteady hand, still gives a sound weld.</p>`,
         tip: 'The "Process window" card maps current against travel speed from a quick estimate. Use it to pick a starting point, then confirm it by running the weld.',
-        ph: [], labs: ['l23'],
+        ph: [], labs: ['l23', 'l31'],
         ask: [['A robust welding procedure is one that', ['sits at the hot edge of the window', 'sits near the middle of the window, so small variations still give a sound weld', 'uses the highest possible travel speed', 'uses the least shielding gas'], 1, 'Real welding always varies a little; the procedure must tolerate it.'],
           ['As plate thickness is reduced, the window between lack of fusion and burn-through', ['gets wider', 'gets narrower', 'stays the same', 'no longer depends on current'], 1, 'Thin sheet has little metal to absorb excess heat.']] },
       { id: 'i8', t: 'Distortion and residual stress', aim: 'Why welded parts pull out of shape and how to limit it.',
@@ -3271,10 +3309,12 @@ let AU = null, auStopT = 0;
 const soundOn = () => !!store.get('sound', false), soundVol = () => cleanNum(store.get('soundVol', 60), 0, 100, 60) / 100;
 function arcCharacter(Q) { // [kind, description] used for the synthesis and shown to the student
   const pr = Q.proc;
-  if (pr === 'gmaw') { const dv = Q.V - vNom('gmaw', Q.I);
-    if (Q.I >= 230 && dv > -1.5) return ['spray', 'Spray transfer: a smooth, steady hiss with almost no crackle.'];
+  if (pr === 'gmaw') { const dv = Q.V - vNom('gmaw', Q.I), xm = xferMode(Q);
+    if (xm.mode === 'pulse') return ['pulse', 'Pulsed spray: a steady, high-pitched buzz at the pulse frequency, with very little crackle.'];
     if (dv < -3) return ['stub', 'Voltage too low for this current: heavy, irregular popping as the wire stubs into the plate.'];
+    if (xm.mode === 'spray') return ['spray', 'Spray transfer: a smooth, steady hiss with almost no crackle.'];
     if (dv > 3) return ['glob', 'Voltage too high: a hiss broken by loud, irregular pops (globular transfer) and more spatter.'];
+    if (xm.mode === 'glob') return ['glob', 'Globular transfer: a hiss broken by loud, irregular pops as large drops fall across the arc, with more spatter.'];
     return ['short', 'Short-circuit transfer: a steady, even crackle like bacon frying. This is the sound welders tune MIG voltage by.']; }
   if (pr === 'smaw') { const d = +Q.dE; if (Q.I < 30 * d) return ['stickLow', 'Current low for this electrode: an uneven sputter, and the arc keeps trying to go out.']; if (Q.I > 50 * d) return ['stickHigh', 'Current high for this electrode: a harsh, loud crackle with spatter.']; return ['stick', 'Stick arc: a sharp, steady crackle and sizzle.']; }
   if (pr === 'fcaw') { const dv = Q.V - vNom('fcaw', Q.I); if (dv < -3) return ['stub', 'Voltage too low for this current: heavy popping as the cored wire stubs into the plate.']; return ['fcaw', 'Flux-cored arc: a louder, rougher crackle than solid-wire MIG, with smoke from the flux core.']; }
@@ -3303,6 +3343,7 @@ function arcSynth(Q, sr, secs) {
     case 'stub': pops(16, 1, 22, false, .8, .5); roar(.12, 150); break;
     case 'glob': pops(7, .9, 30, false, .9, .4); hiss(.22, 2500); break;
     case 'spray': hiss(.32, 2000); tone(100, .03, 1); pops(4, .15, 4, true, .9, .5); break;
+    case 'pulse': hiss(.2, 2600); tone(120, .07, 1); tone(240, .03, 1); break;
     case 'stick': pops(150, .4, 4, true, .5, .7); hiss(.12, 3000); pops(6, .5, 12, false, .9, .5); break;
     case 'stickHigh': pops(230, .55, 4, true, .5, .6); hiss(.16, 2500); pops(12, .7, 15, false, .9, .4); break;
     case 'stickLow': { pops(80, .4, 5, true, .7, .7); hiss(.08, 3000); for (let k = 0; k < 4; k++) { const a = Math.floor(rnd() * n), L = Math.floor(sr * (.05 + .1 * rnd())); for (let j = a; j < Math.min(n, a + L); j++) out[j] *= .05; } break; }
@@ -4124,6 +4165,279 @@ function wcRender() {
   el.querySelectorAll('input[data-k]').forEach(i => i.oninput = () => { const v = +i.value; if (i.value !== '' && Number.isFinite(v) && v >= +i.min && v <= +i.max) { S[i.dataset.k] = v; i.classList.remove('bad'); $('#wcOut').innerHTML = WC_FN[WC.tab]().out; } else i.classList.add('bad'); });
 }
 function initWorkshop() { wcRender(); }
+/* ---------- MIG/MAG metal transfer: readout and map under the simulator's settings ---------- */
+const XFER_COL = { short: [51, 140, 237], glob: [231, 102, 36], spray: [0, 168, 136], pulse: [0, 168, 136] };
+const XFER_TXT = {
+  short: ['The wire touches the pool many times a second. Each short circuit pinches off a drop, then the arc re-strikes.', 'Low heat input: good for thin sheet, root runs and welding in all positions. On plate thicker than about 5 mm it can leave lack of fusion (cold lap), because the pool is too cool to wet the side walls.'],
+  glob: ['Drops larger than the wire diameter grow on the wire tip and fall across the arc irregularly.', 'Heavy spatter and an uneven bead, and it only works in the flat and horizontal positions. Welders normally avoid it: use less current and voltage for short-circuiting transfer, or more current with argon-rich gas for spray.'],
+  spray: ['Above the transition current the wire tip becomes pointed and a stream of fine drops crosses the arc along its axis.', 'Smooth, almost free of spatter and deeply penetrating, with high deposition. The pool is large and fluid, so it suits plate of about 3 mm and thicker in the flat and horizontal positions.'],
+  pulse: ['The current pulses between a low background value and a peak above the transition current. Each pulse detaches one small drop.', 'Spray-type transfer at a lower average current: little spatter and less heat, so it can be used on thinner plate and in all positions. It needs a pulse-capable power source and argon-rich gas.'] };
+const XFER_GEO = { I: [40, 450], V: [12, 38], m: { l: 44, r: 10, t: 10, b: 34 } };
+function xferWhy(Q, x) {
+  const Vn = vNom('gmaw', Q.I), d = +(Q.dW || 1.2), pc = Math.round(x.co2 * 100);
+  if (x.mode === 'pulse') return 'Pulsed mode with an argon-rich gas (' + pc + '% CO2).';
+  if (x.mode === 'short') return Q.I + ' A is inside the short-circuiting range of a ' + d + ' mm wire (up to about ' + x.Isc + ' A), and ' + Q.V + ' V keeps the arc short enough for the wire to touch the pool.';
+  if (x.mode === 'spray') return Q.I + ' A is above the transition current of about ' + x.Itr + ' A for a ' + d + ' mm ' + x.wm + ' wire in this gas, and ' + Q.V + ' V gives an open arc.';
+  if (!x.canSpray && Q.I > x.Isc) return 'The gas has ' + pc + '% CO2. With less than about 80% argon the drops never change to a fine spray, whatever the current.';
+  if (x.canSpray && Q.I >= x.Itr) return 'The current is above the transition current (about ' + x.Itr + ' A), but ' + Q.V + ' V is too low for an open spray arc. Raise the voltage toward ' + Math.round(Vn) + ' V.';
+  if (Q.I > x.Isc) return Q.I + ' A is above the short-circuiting range (about ' + x.Isc + ' A) but below ' + (x.canSpray ? 'the spray transition current of about ' + x.Itr + ' A for this wire and gas.' : 'any spray range: this gas cannot give spray transfer.');
+  return Q.V + ' V is high for ' + Q.I + ' A, so the arc is long and large drops form before the wire can touch the pool.';
+}
+function renderXfer() {
+  const el = $('#xferCard'); if (!el) return;
+  if (P.proc !== 'gmaw') { el.style.display = 'none'; return; }
+  el.style.display = ''; const x = xferMode(P), tx = XFER_TXT[x.mode], c = XFER_COL[x.mode];
+  $('#xferTxt').innerHTML = '<h3 style="margin:0 0 6px">Metal transfer: <span class="swatch" style="background:rgb(' + c.join(',') + ')"></span>' + esc(x.name) + '</h3>' +
+    '<p style="margin:4px 0">' + esc(xferWhy(P, x)) + '</p><p style="margin:4px 0">' + esc(tx[0]) + ' ' + esc(tx[1]) + '</p>' +
+    (x.pulseBad ? '<p style="margin:4px 0"><b>Pulsed mode is selected, but this gas has too much CO2 for it.</b> The drops will not detach on each pulse.</p>' : '') +
+    '<p class="mu" style="margin:4px 0"><small>A guide only: the zones are typical and move with stick-out, inductance and the make of wire. Transition current: Lincoln Electric GMAW guide table' + (x.est ? ' (estimated for this wire)' : '') + ', adjusted for the CO2 in the gas. The score is worked out from current, voltage and gas as before; only pulsed mode changes it, by lowering spatter.</small></p>';
+  drawXferMap(x); drawXferAnim(performance.now() / 1000);
+}
+function drawXferMap(x) {
+  const cv = $('#xferCv'); if (!cv) return; const ctx = cv.getContext('2d'), W = cv.width, H = cv.height, G = XFER_GEO, m = G.m, pw = W - m.l - m.r, ph = H - m.t - m.b;
+  const X = I => m.l + (I - G.I[0]) / (G.I[1] - G.I[0]) * pw, Y = V => m.t + (1 - (V - G.V[0]) / (G.V[1] - G.V[0])) * ph;
+  ctx.fillStyle = '#0f131a'; ctx.fillRect(0, 0, W, H);
+  const Q = { ...P, pulse: 'off' }, cen = { short: [0, 0, 0], glob: [0, 0, 0], spray: [0, 0, 0] }, dI = 5, dV = .5;
+  for (let I = G.I[0]; I < G.I[1]; I += dI) for (let V = G.V[0]; V < G.V[1]; V += dV) {
+    Q.I = I + dI / 2; Q.V = V + dV / 2; const md = xferMode(Q).mode, c = XFER_COL[md]; ctx.fillStyle = 'rgba(' + c.join(',') + ',.3)';
+    const xa = Math.round(X(I)), xb = Math.round(X(I + dI)), ya = Math.round(Y(V + dV)), yb = Math.round(Y(V)); ctx.fillRect(xa, ya, xb - xa, yb - ya); cen[md][2]++;
+  }
+  ctx.strokeStyle = 'rgba(255,255,255,.14)'; ctx.lineWidth = 1; ctx.fillStyle = '#8f9db0'; ctx.font = '11px Segoe UI, sans-serif'; ctx.textAlign = 'center';
+  for (const I of [100, 200, 300, 400]) { ctx.beginPath(); ctx.moveTo(X(I), m.t); ctx.lineTo(X(I), m.t + ph); ctx.stroke(); ctx.fillText(I, X(I), m.t + ph + 13); }
+  ctx.textAlign = 'right'; for (const V of [15, 20, 25, 30, 35]) { ctx.beginPath(); ctx.moveTo(m.l, Y(V)); ctx.lineTo(m.l + pw, Y(V)); ctx.stroke(); ctx.fillText(V, m.l - 5, Y(V) + 4); }
+  ctx.textAlign = 'center'; ctx.fillText('welding current, A', m.l + pw / 2, H - 5); ctx.save(); ctx.translate(11, m.t + ph / 2); ctx.rotate(-Math.PI / 2); ctx.fillText('voltage, V', 0, 0); ctx.restore();
+  ctx.strokeStyle = 'rgba(231,236,243,.55)'; ctx.setLineDash([5, 4]); ctx.beginPath(); ctx.moveTo(X(G.I[0]), Y(vNom('gmaw', G.I[0]))); ctx.lineTo(X(G.I[1]), Y(vNom('gmaw', G.I[1]))); ctx.stroke(); ctx.setLineDash([]);
+  ctx.fillStyle = '#e7ecf3'; ctx.font = '600 11px Segoe UI, sans-serif';
+  const lab = { short: ['short-circuiting', 105, 16], glob: ['globular', 340, 16], spray: ['spray', 370, 34.5] }; for (const k of Object.keys(lab)) if (cen[k][2] > 40) ctx.fillText(lab[k][0], X(lab[k][1]), Y(lab[k][2]) + 4);
+  ctx.font = '11px Segoe UI, sans-serif'; ctx.fillStyle = '#8f9db0'; ctx.textAlign = 'left'; ctx.fillText('- - usual voltage', m.l + 6, m.t + 12);
+  const px = X(clamp(P.I, G.I[0], G.I[1])), py = Y(clamp(P.V, G.V[0], G.V[1]));
+  ctx.fillStyle = '#ffffff'; ctx.strokeStyle = '#0f131a'; ctx.lineWidth = 2; ctx.beginPath(); ctx.arc(px, py, 6, 0, 7); ctx.fill(); ctx.stroke();
+  ctx.fillStyle = '#e7ecf3'; ctx.textAlign = px > W - 110 ? 'right' : 'left'; ctx.lineWidth = 3; ctx.strokeStyle = 'rgba(15,19,26,.85)'; const yl = 'your setting' + (x.mode === 'pulse' ? ' (pulsed)' : ''), lx = px + (px > W - 110 ? -10 : 10); ctx.strokeText(yl, lx, py - 8); ctx.fillText(yl, lx, py - 8); ctx.textAlign = 'left';
+}
+function xferHover(ev) {
+  const cv = $('#xferCv'), tip = $('#xferTip'); if (!cv || !tip) return; const r = cv.getBoundingClientRect(), G = XFER_GEO, m = G.m, px = (ev.clientX - r.left) * cv.width / r.width, py = (ev.clientY - r.top) * cv.height / r.height;
+  const u = (px - m.l) / (cv.width - m.l - m.r), v = 1 - (py - m.t) / (cv.height - m.t - m.b); if (u < 0 || u > 1 || v < 0 || v > 1) { tip.style.display = 'none'; return; }
+  const I = Math.round((G.I[0] + u * (G.I[1] - G.I[0])) / 5) * 5, V = Math.round((G.V[0] + v * (G.V[1] - G.V[0])) * 2) / 2, x = xferMode({ ...P, I, V, pulse: 'off' });
+  tip.innerHTML = '<b>' + I + ' A, ' + V + ' V</b><br>' + esc(x.name) + '<br><span class="mu">standard mode, ' + (+(P.dW || 1.2)) + ' mm wire, this gas</span>';
+  tip.style.display = 'block'; tip.style.left = Math.min(r.width - 170, (ev.clientX - r.left) + 14) + 'px'; tip.style.top = Math.max(0, (ev.clientY - r.top) - 10) + 'px';
+}
+/* slow-motion close-up of the wire tip for the current transfer mode (drawn only while the card is on screen) */
+function drawXferAnim(t) {
+  const cv = $('#xferAnim'); if (!cv) return; const c = cv.getContext('2d'), md = xferMode(P).mode, cx = 75, pool = 196;
+  c.globalCompositeOperation = 'source-over'; c.fillStyle = '#0f131a'; c.fillRect(0, 0, 150, 230); c.fillStyle = '#5f6976'; c.fillRect(0, pool, 150, 34); c.fillStyle = '#ff9a3c'; c.beginPath(); c.ellipse(cx, pool, 36, 7, 0, 0, 7); c.fill();
+  const ball = (x, y, r, col) => { c.fillStyle = col || '#ffd9a0'; c.beginPath(); c.arc(x, y, r, 0, 7); c.fill(); };
+  const arc = (x, y, w, a) => { c.globalCompositeOperation = 'lighter'; const g = c.createLinearGradient(0, y, 0, pool); g.addColorStop(0, 'rgba(235,245,255,' + a + ')'); g.addColorStop(1, 'rgba(120,170,255,' + (a * .55).toFixed(2) + ')'); c.fillStyle = g; c.beginPath(); c.moveTo(x - 3, y); c.lineTo(x + 3, y); c.lineTo(cx + w, pool - 2); c.lineTo(cx - w, pool - 2); c.closePath(); c.fill(); c.globalCompositeOperation = 'source-over'; };
+  const wire = y => { c.fillStyle = '#b87333'; c.fillRect(cx - 18, 0, 36, 30); c.fillStyle = '#cfd5dd'; c.fillRect(cx - 4, 30, 8, y - 30); };
+  const note = s => { c.fillStyle = '#c8d1dd'; c.font = '11px Segoe UI, sans-serif'; c.textAlign = 'center'; c.fillText(s, cx, 222); c.textAlign = 'left'; };
+  if (md === 'short') { const u = (t % 1.6) / 1.6;
+    if (u < .45) { const y = 112 + u / .45 * 40; arc(cx, y + 4, 20, .6); wire(y); ball(cx, y + 2, 3 + u * 7); note('arc: a drop forms'); }
+    else if (u < .75) { const v = (u - .45) / .3, w = 10 - v * 7.5; wire(152); c.fillStyle = '#ffd9a0'; c.beginPath(); c.moveTo(cx - 5, 150); c.lineTo(cx + 5, 150); c.quadraticCurveTo(cx + w / 2 - 2, 172, cx + 9, pool); c.lineTo(cx - 9, pool); c.quadraticCurveTo(cx - w / 2 + 2, 172, cx - 5, 150); c.fill(); note('short circuit: bridge necks'); }
+    else { const v = (u - .75) / .25, y = 152 - v * 40; arc(cx, y + 3, 18, .75 - v * .15); wire(y); if (v < .35) { c.globalCompositeOperation = 'lighter'; ball(cx, 172, 16 * (1 - v), 'rgba(255,255,255,.8)'); c.globalCompositeOperation = 'source-over'; for (let k = 0; k < 5; k++) ball(cx + (k - 2) * 14 * (v + .2) * 2, 174 - Math.abs(k - 2) * 6 * v * 3, 1.3); } note('arc re-strikes'); } }
+  else if (md === 'glob') { const T = 2, u = (t % T) / T, n = Math.floor(t / T), dir = n % 2 ? 1 : -1, y = 116;
+    if (u < .7) { const r = 4 + u / .7 * 9, wx = 3 * Math.sin(t * 8) * u; arc(cx + wx, y + 2 * r * .8, 14, .55); wire(y); ball(cx + wx, y + r * .7, r); note('a large drop grows'); }
+    else { const v = (u - .7) / .3; arc(cx, y + 6, 14, .5); wire(y); ball(cx, y + 3, 4); ball(cx + dir * 16 * v, y + 12 + v * v * (pool - y - 16), 12); if (v > .8) for (let k = 0; k < 4; k++) ball(cx + dir * 16 + (k - 1.5) * 30 * (v - .8) * 5, pool - 6 - (v - .8) * 60 * (1 + k % 2), 1.6); note('it falls off to one side'); } }
+  else if (md === 'spray') { const y = 112; arc(cx, y + 12, 30, .8); wire(y); c.fillStyle = '#e9eef5'; c.beginPath(); c.moveTo(cx - 4, y); c.lineTo(cx + 4, y); c.lineTo(cx, y + 16); c.closePath(); c.fill(); for (let k = 0; k < 7; k++) ball(cx, y + 18 + ((t * 1.8 + k / 7) % 1) * (pool - y - 22), 1.7); note('a stream of fine drops'); }
+  else { const u = t % 1, y = 116, peak = u < .28; arc(cx, y + 5, peak ? 26 : 9, peak ? .85 : .3); wire(y); if (peak) ball(cx, y + 3, 2.5 + u / .28 * 2.5); else { ball(cx, y + 2, 2.2); if (u < .7) ball(cx, y + 8 + (u - .28) / .42 * (pool - y - 12), 4); } note(peak ? 'peak: a drop detaches' : 'background current'); }
+}
+let XFER_RAF = 0;
+function xferLoop(ts) { XFER_RAF = requestAnimationFrame(xferLoop); const cv = $('#xferAnim'); if (!cv || cv.offsetParent === null || document.hidden) return; if ((xferLoop.n = (xferLoop.n || 0) + 1) % 2) drawXferAnim(ts / 1000); }
+function initXfer() { if (!XFER_RAF) XFER_RAF = requestAnimationFrame(xferLoop); const cv = $('#xferCv'); if (cv) { cv.onmousemove = xferHover; cv.onmouseleave = () => { const t = $('#xferTip'); if (t) t.style.display = 'none'; }; } renderXfer(); }
+/* ---------- Stainless and dissimilar joints: a simplified Schaeffler chart with dilution ----------
+   Equivalents (Schaeffler 1949): Cr_eq = Cr + Mo + 1.5 Si + 0.5 Nb;  Ni_eq = Ni + 30 C + 0.5 Mn.
+   Ferrite lines: Seferian's straight-line formula for the diagram's austenite + ferrite field, ferrite % = 3 (Cr_eq - 0.93 Ni_eq - 6.7).
+   Martensite line: Ni_eq = -0.749 (Cr_eq - 31.5), an approximate straight-line reading of the diagram's austenite / austenite + martensite
+   boundary. The full diagram divides the area below it into A+M, M, M+F and F+M; this chart shows that area as one zone. */
+const SCH_EL = ['C', 'Mn', 'Si', 'Cr', 'Ni', 'Mo', 'Nb'];
+const SCH_BASE = { // typical mid-range compositions, wt%
+  ss304: ['Stainless 304', { C: .05, Mn: 1.5, Si: .5, Cr: 18.5, Ni: 9 }], ss304L: ['Stainless 304L', { C: .025, Mn: 1.5, Si: .5, Cr: 18.5, Ni: 9.5 }],
+  ss316L: ['Stainless 316L', { C: .025, Mn: 1.5, Si: .5, Cr: 17, Ni: 11.5, Mo: 2.2 }], ss430: ['Stainless 430 (ferritic)', { C: .06, Mn: .6, Si: .5, Cr: 17 }],
+  ss410: ['Stainless 410 (martensitic)', { C: .12, Mn: .6, Si: .5, Cr: 12.5 }], ms: ['Mild steel (IS 2062 E250)', { C: .16, Mn: .8, Si: .2 }] };
+const SCH_FILL = {
+  e308L: ['308L', { C: .02, Mn: 1.8, Si: .45, Cr: 20, Ni: 10 }], e309L: ['309L', { C: .02, Mn: 1.8, Si: .45, Cr: 23.5, Ni: 13.5 }], e316L: ['316L', { C: .02, Mn: 1.8, Si: .45, Cr: 18.5, Ni: 12.5, Mo: 2.5 }],
+  e312: ['312', { C: .1, Mn: 1.8, Si: .45, Cr: 30, Ni: 9 }], e310: ['310', { C: .1, Mn: 1.8, Si: .45, Cr: 26.5, Ni: 21 }], e7018: ['Carbon steel (E7018 / ER70S-6)', { C: .07, Mn: 1.2, Si: .5 }], none: ['None (autogenous - no filler)', {}] };
+const schComp = c => { const o = {}; SCH_EL.forEach(e => o[e] = +(c[e] || 0)); return o; };
+let SCH = { selA: 'ss304', selB: 'ms', selF: 'e308L', D: 30, sh: 50, comp: { A: schComp(SCH_BASE.ss304[1]), B: schComp(SCH_BASE.ms[1]), F: schComp(SCH_FILL.e308L[1]) }, geo: null };
+const schEq = c => ({ cr: c.Cr + c.Mo + 1.5 * c.Si + .5 * c.Nb, ni: c.Ni + 30 * c.C + .5 * c.Mn });
+const schMix = (a, b, f) => { const o = {}; SCH_EL.forEach(e => o[e] = a[e] * f + b[e] * (1 - f)); return o; };
+const schFerrite = q => 3 * (q.cr - .93 * q.ni - 6.7), schMart = cr => -.749 * (cr - 31.5);
+function schZone(q) { const fe = schFerrite(q); return q.ni < schMart(q.cr) ? 'M' : fe <= 0 ? 'A' : 'AF'; }
+function schSolve(S) {
+  const none = S.selF === 'none', D = none ? 1 : S.D / 100, base = schMix(S.comp.A, S.comp.B, S.sh / 100), weld = none ? base : schMix(base, S.comp.F, D);
+  const qA = schEq(S.comp.A), qB = schEq(S.comp.B), qF = none ? null : schEq(S.comp.F), qb = schEq(base), q = schEq(weld), fe = schFerrite(q), zone = schZone(q);
+  let Dm = null; if (!none && schZone(qF) !== 'M') { for (let d = 0; d <= 100; d++) if (schZone(schEq(schMix(base, S.comp.F, d / 100))) === 'M') { Dm = d; break; } }
+  return { none, D, base, weld, qA, qB, qF, qb, q, fe, zone, Dm };
+}
+function schVerdict(R) {
+  const fe = R.fe, f1 = v => (+v.toFixed(1)).toString();
+  if (R.zone === 'M') return ['no', 'Martensite forms in the weld metal', 'The weld metal falls below the martensite line. It will be hard and brittle and can crack, above all from hydrogen. ' + (R.none ? 'Welding these plates without filler cannot avoid this: add a filler rich in chromium and nickel.' : 'Use a more highly alloyed filler such as 309L or 312, cut the dilution (lower current, aim the arc at the stainless side), or butter the steel face with 309L first.')];
+  if (R.zone === 'A') return ['warn', 'Fully austenitic: no ferrite', 'With no ferrite the weld metal is prone to solidification (hot) cracking unless sulphur and phosphorus are very low. Fully austenitic fillers such as 310 are made with that in mind; otherwise choose a filler that leaves a few percent of ferrite.'];
+  if (fe > 40) return ['warn', 'Mostly ferrite (over 40%)', 'This is beyond the range where the straight-line ferrite formula can be trusted. Weld metal with this much ferrite has coarse grains and low toughness.'];
+  if (fe < 3) return ['warn', 'Austenite with only about ' + f1(fe) + '% ferrite', 'The risk of hot cracking rises when ferrite falls below about 3 to 4%. A little more chromium (or less nickel) in the filler would move the weld into the safe band.'];
+  if (fe <= 12) return ['ok', 'Austenite with about ' + f1(fe) + '% ferrite', 'This is in or close to the usual target band (roughly 4 to 10% ferrite): enough ferrite to resist hot cracking, and no martensite.'];
+  return ['warn', 'Austenite with about ' + f1(fe) + '% ferrite', 'More ferrite than is needed against hot cracking. It is acceptable for many joints at room temperature (312 filler is made this way), but ferrite above about 10% can change to brittle sigma phase in service between about 550 and 900 °C.'];
+}
+function schForm() {
+  const S = SCH, el = $('#schForm'); if (!el) return;
+  const sel = (id, lab, list, cur) => '<label>' + lab + '<select id="' + id + '">' + Object.entries(list).map(([k, v]) => '<option value="' + k + '"' + (cur === k ? ' selected' : '') + '>' + esc(v[0]) + '</option>').join('') + (own(list, cur) ? '' : '<option value="custom" selected>Custom composition</option>') + '</select></label>';
+  const num = (k, lab, u, lo, hi) => '<label>' + lab + ' <small class="mu">(' + u + ')</small><input type="number" data-k="' + k + '" min="' + lo + '" max="' + hi + '" step="1" value="' + S[k] + '"></label>';
+  const row = (m, n) => '<tr><td>' + n + '</td>' + SCH_EL.map(e => '<td><input type="number" class="schc" data-m="' + m + '" data-e="' + e + '" min="0" max="' + (e === 'C' ? 1.2 : e === 'Cr' || e === 'Ni' ? 40 : 10) + '" step="' + (e === 'C' ? .005 : .1) + '" value="' + (+S.comp[m][e].toFixed(3)) + '"></td>').join('') + '</tr>';
+  el.innerHTML = '<div class="wdg">' + sel('schA', 'Plate A', SCH_BASE, S.selA) + sel('schB', 'Plate B', SCH_BASE, S.selB) + sel('schF', 'Filler metal', SCH_FILL, S.selF) +
+    num('D', 'Dilution: share of base metal in the weld', '%', 0, 100) + num('sh', 'Share of plate A in the melted base metal', '%', 0, 100) + '</div>' +
+    '<details class="comp"><summary>Compositions in weight % (typical values - edit them to match a test certificate)</summary><table class="tbl schtbl"><tr><th></th>' + SCH_EL.map(e => '<th>' + e + '</th>').join('') + '</tr>' + row('A', 'Plate A') + row('B', 'Plate B') + (S.selF === 'none' ? '' : row('F', 'Filler')) + '</table></details>' +
+    '<div class="bar2"><button class="btn" id="schSim">Use the simulator\'s plates and filler</button><span class="mu" id="schMsg"></span></div>';
+  const pick = (id, key, m, list) => { $('#' + id).onchange = e => { const v = e.target.value; if (!own(list, v)) return; S[key] = v; if (m !== 'F' || v !== 'none') S.comp[m] = schComp(list[v][1]); schForm(); }; };
+  pick('schA', 'selA', 'A', SCH_BASE); pick('schB', 'selB', 'B', SCH_BASE); pick('schF', 'selF', 'F', SCH_FILL);
+  el.querySelectorAll('input[data-k]').forEach(i => i.oninput = () => { const v = +i.value; if (i.value !== '' && Number.isFinite(v) && v >= +i.min && v <= +i.max) { S[i.dataset.k] = v; i.classList.remove('bad'); schOut(); } else i.classList.add('bad'); });
+  el.querySelectorAll('input.schc').forEach(i => i.oninput = () => { const v = +i.value, m = i.dataset.m, e = i.dataset.e; if (!own(S.comp, m) || !SCH_EL.includes(e)) return; if (i.value !== '' && Number.isFinite(v) && v >= +i.min && v <= +i.max) { S.comp[m][e] = v; S[{ A: 'selA', B: 'selB', F: 'selF' }[m]] = 'custom'; i.classList.remove('bad'); schOut(); } else i.classList.add('bad'); });
+  $('#schSim').onclick = () => { // bring in the joint that is set up in the simulator, where the chart applies
+    const mp = { ms: 'ms', ss: 'ss304' }, fp = { ss308: 'e308L', ss309: 'e309L', cs: 'e7018', none: 'none' }, steel = k => MAT[k] && (MAT[k].g === 'steel' || MAT[k].g === 'stainless');
+    if (!steel(P.matA) || !steel(P.matB) || !own(fp, P.filler)) { $('#schMsg').textContent = 'The simulator is set to ' + MAT[P.matA].sh + ' and ' + MAT[P.matB].sh + ' with ' + FILL[P.filler].n + '. The Schaeffler chart only applies to steels and stainless steels with steel or stainless filler.'; return; }
+    const put = (m, key, k, comp) => { if (own(mp, k)) { S[key] = mp[k]; S.comp[m] = schComp(SCH_BASE[mp[k]][1]); } else { S[key] = 'custom'; S.comp[m] = schComp(comp || MAT[k].comp || {}); } };
+    put('A', 'selA', P.matA, P.compA); put('B', 'selB', P.matB, P.compB); S.selF = fp[P.filler]; if (S.selF !== 'none') S.comp.F = schComp(SCH_FILL[S.selF][1]); schForm(); $('#schMsg').textContent = 'Loaded ' + MAT[P.matA].sh + ' to ' + MAT[P.matB].sh + ' from the simulator.';
+  };
+  schOut();
+}
+function schOut() {
+  const S = SCH, R = schSolve(S), out = $('#schOut'); if (!out) return; const xr = [0, 36], yr = [0, 28], f1 = v => (+v.toFixed(1)).toString(), f2 = v => (+v.toFixed(2)).toString();
+  const iso = fe => { const pts = []; for (let ni = 0; ni <= 28; ni += .5) { const cr = .93 * ni + 6.7 + fe / 3; if (ni >= schMart(cr) - .01) pts.push([cr, ni]); } return pts; };
+  const nmA = own(SCH_BASE, S.selA) ? SCH_BASE[S.selA][0] : 'custom', nmB = own(SCH_BASE, S.selB) ? SCH_BASE[S.selB][0] : 'custom', nmF = own(SCH_FILL, S.selF) ? SCH_FILL[S.selF][0] : 'custom';
+  S.geo = { xr, yr };
+  chart($('#schCv'), { title: 'Simplified Schaeffler chart', xr, yr, xl: 'chromium equivalent = Cr + Mo + 1.5 Si + 0.5 Nb', yl: 'nickel equivalent = Ni + 30 C + 0.5 Mn', xt: [0, 4, 8, 12, 16, 20, 24, 28, 32, 36], yt: [0, 4, 8, 12, 16, 20, 24, 28],
+    bg: (ctx, X, Y) => { // zone tints
+      ctx.fillStyle = 'rgba(231,102,36,.16)'; ctx.beginPath(); ctx.moveTo(X(0), Y(0)); ctx.lineTo(X(0), Y(schMart(0))); ctx.lineTo(X(31.5), Y(0)); ctx.closePath(); ctx.fill();
+      const jx = 16.88, jy = schMart(16.88); ctx.fillStyle = 'rgba(51,140,237,.13)'; ctx.beginPath(); ctx.moveTo(X(0), Y(schMart(0))); ctx.lineTo(X(jx), Y(jy)); ctx.lineTo(X(.93 * 28 + 6.7), Y(28)); ctx.lineTo(X(0), Y(28)); ctx.closePath(); ctx.fill();
+      ctx.fillStyle = 'rgba(0,168,136,.13)'; ctx.beginPath(); ctx.moveTo(X(jx), Y(jy)); ctx.lineTo(X(.93 * 28 + 6.7), Y(28)); ctx.lineTo(X(36), Y(28)); ctx.lineTo(X(36), Y(0)); ctx.lineTo(X(31.5), Y(0)); ctx.closePath(); ctx.fill(); },
+    series: [{ pts: [[0, schMart(0)], [31.5, 0]], col: '#e76624', w: 2.5 }, ...[0, 5, 10, 20, 40].map(fe => ({ pts: iso(fe), col: fe ? 'rgba(0,168,136,.75)' : '#00a888', w: fe ? 1.3 : 2.5 }))],
+    fg: (ctx, X, Y) => {
+      ctx.font = '600 12px Segoe UI, sans-serif'; ctx.fillStyle = '#e7ecf3'; ctx.textAlign = 'center'; ctx.fillText('Austenite', X(9), Y(23)); ctx.fillText('Martensite forms', X(8), Y(7)); ctx.fillText('Austenite + ferrite', X(29), Y(6));
+      ctx.font = '11px Segoe UI, sans-serif'; ctx.fillStyle = '#c8d1dd'; ctx.fillText('(A+M, M, M+F, F+M)', X(8), Y(7) + 14);
+      ctx.textAlign = 'left'; [[0, 26.8], [5, 24.3], [10, 21.9], [20, 18], [40, 11.6]].forEach(([fe, ni]) => { const cr = .93 * ni + 6.7 + fe / 3; ctx.fillStyle = '#c8d1dd'; ctx.fillText(fe + '%' + (fe ? '' : ' ferrite'), X(cr) + 4, Y(ni) + 10); });
+      const seg = (a, b, dash) => { ctx.strokeStyle = 'rgba(231,236,243,.8)'; ctx.lineWidth = 1.4; ctx.setLineDash(dash); ctx.beginPath(); ctx.moveTo(X(a.cr), Y(a.ni)); ctx.lineTo(X(b.cr), Y(b.ni)); ctx.stroke(); ctx.setLineDash([]); };
+      seg(R.qA, R.qB, [5, 4]); if (!R.none) seg(R.qb, R.qF, []);
+      const mark = (q, col, lab, r, dx, dy) => { ctx.fillStyle = col; ctx.strokeStyle = '#0f131a'; ctx.lineWidth = 2; ctx.beginPath(); ctx.arc(X(q.cr), Y(q.ni), r, 0, 7); ctx.fill(); ctx.stroke(); ctx.fillStyle = '#e7ecf3'; ctx.font = (r > 5 ? '600 ' : '') + '11px Segoe UI, sans-serif'; ctx.textAlign = dx < 0 ? 'right' : 'left'; ctx.fillText(lab, X(q.cr) + dx, Y(q.ni) + dy); ctx.textAlign = 'left'; };
+      mark(R.qA, '#9aa7b8', 'A', 4.5, 8, -6); mark(R.qB, '#9aa7b8', 'B', 4.5, 8, -6); if (!R.none) { mark(R.qb, '#5b6677', '', 3, 0, 0); mark(R.qF, '#338ced', 'filler', 4.5, 8, 12); }
+      mark(R.q, '#ffffff', 'weld metal', 6.5, -10, R.qF && R.qF.ni > R.q.ni ? 14 : -8);
+    } });
+  const v = schVerdict(R), cMax = Math.max(R.weld.C, 0), row = (n, q, c) => '<tr><td>' + n + (c ? '<br><small class="mu">' + SCH_EL.filter(e => c[e] > 0).map(e => e + ' ' + (+c[e].toFixed(e === 'C' ? 3 : 2))).join(', ') + '</small>' : '') + '</td><td>' + f2(q.cr) + '</td><td>' + f2(q.ni) + '</td></tr>';
+  out.innerHTML = '<div class="wdres ' + (v[0] === 'ok' ? 'ok' : 'no') + '">' + esc(v[1]) + '</div><p>' + esc(v[2]) + '</p>' +
+    '<table class="tbl"><tr><th>Metal and composition, wt%</th><th>Cr equivalent</th><th>Ni equivalent</th></tr>' + row('Plate A: ' + esc(nmA), R.qA, S.comp.A) + row('Plate B: ' + esc(nmB), R.qB, S.comp.B) + (R.none ? '' : row('Filler: ' + esc(nmF), R.qF, S.comp.F)) + row('<b>Weld metal</b>', R.q, R.weld) + '</table>' +
+    (R.none ? '' : '<p>' + (R.Dm == null ? (schZone(R.qF) === 'M' ? 'This filler itself lies in the martensite zone.' : 'With this filler the weld metal stays clear of martensite at any dilution.') : 'With this filler, martensite starts to form once dilution reaches about <b>' + R.Dm + '%</b>. Arc welds usually have 20 to 50% dilution.') + '</p>') +
+    (cMax > .12 ? '<p class="mu">Carbon in the weld metal is about ' + f2(cMax) + '%. The Schaeffler diagram was drawn for weld metal with up to about 0.12% carbon, so treat this point as a rough guide; high carbon also forms chromium carbides, which the chart does not show.</p>' : '') +
+    '<details class="comp"><summary>Working</summary><ol class="wdsteps">' +
+    '<li><b>Melted base metal:</b> ' + S.sh + '% plate A + ' + (100 - S.sh) + '% plate B gives Cr_eq = ' + f2(R.qb.cr) + ', Ni_eq = ' + f2(R.qb.ni) + '</li>' +
+    (R.none ? '<li><b>No filler:</b> the weld metal is the melted base metal.</li>' : '<li><b>Weld metal at ' + S.D + '% dilution:</b> Cr_eq = ' + (100 - S.D) + '% x ' + f2(R.qF.cr) + ' + ' + S.D + '% x ' + f2(R.qb.cr) + ' = ' + f2(R.q.cr) + '; Ni_eq = ' + (100 - S.D) + '% x ' + f2(R.qF.ni) + ' + ' + S.D + '% x ' + f2(R.qb.ni) + ' = ' + f2(R.q.ni) + '</li>') +
+    '<li><b>Martensite line at this Cr_eq:</b> Ni_eq = 0.749 x (31.5 - ' + f2(R.q.cr) + ') = ' + f2(schMart(R.q.cr)) + '; the weld metal has ' + f2(R.q.ni) + ', so it is ' + (R.zone === 'M' ? 'below the line: martensite forms' : 'above the line: no martensite') + '</li>' +
+    (R.zone === 'M' ? '' : '<li><b>Ferrite:</b> 3 x (Cr_eq - 0.93 Ni_eq - 6.7) = 3 x (' + f2(R.q.cr) + ' - ' + f2(.93 * R.q.ni) + ' - 6.7) = ' + f1(R.fe) + (R.fe <= 0 ? ', so none' : '%') + '</li>') + '</ol></details>' +
+    '<p class="mu"><small>A simplified chart after Schaeffler (1949). The ferrite lines use Séférian\'s straight-line formula, and a single line marks where martensite begins (an approximate straight-line reading of the diagram). The full diagram divides the martensite zone into A+M, M, M+F and F+M. Nitrogen is ignored, so use the WRC-1992 diagram for duplex and nitrogen-alloyed steels. Real welds should be checked with a ferrite meter.</small></p>';
+}
+function schHover(ev) {
+  const cv = $('#schCv'), tip = $('#schTip'), G = SCH.geo; if (!cv || !tip || !G) return; const r = cv.getBoundingClientRect(), m = { l: 62, r: 16, t: 30, b: 42 }, px = (ev.clientX - r.left) * cv.width / r.width, py = (ev.clientY - r.top) * cv.height / r.height;
+  const u = (px - m.l) / (cv.width - m.l - m.r), w = (cv.height - m.b - py) / (cv.height - m.t - m.b); if (u < 0 || u > 1 || w < 0 || w > 1) { tip.style.display = 'none'; return; }
+  const q = { cr: G.xr[0] + u * (G.xr[1] - G.xr[0]), ni: G.yr[0] + w * (G.yr[1] - G.yr[0]) }, z = schZone(q), fe = schFerrite(q);
+  tip.innerHTML = '<b>Cr_eq ' + q.cr.toFixed(1) + ', Ni_eq ' + q.ni.toFixed(1) + '</b><br>' + (z === 'M' ? 'martensite forms' : z === 'A' ? 'austenite, no ferrite' : fe > 40 ? 'mostly ferrite' : 'austenite + about ' + fe.toFixed(0) + '% ferrite');
+  tip.style.display = 'block'; tip.style.left = Math.min(r.width - 180, (ev.clientX - r.left) + 14) + 'px'; tip.style.top = Math.max(0, (ev.clientY - r.top) - 10) + 'px';
+}
+function initSchaeffler() { schForm(); const cv = $('#schCv'); if (cv) { cv.onmousemove = schHover; cv.onmouseleave = () => { const t = $('#schTip'); if (t) t.style.display = 'none'; }; } }
+/* ---------- Process library: welding and joining processes that WeldLab explains but does not simulate ---------- */
+const PLC = { steel: '#7a8492', steel2: '#5f6976', cu: '#b87333', hot: '#ff8a2e', melt: '#ffd38a', sand: '#b59a6a', slag: '#8a6a3a', ink: '#c8d1dd', dim: '#8f9db0', blue: '#338ced' };
+const plR = (c, x, y, w, h, col) => { c.fillStyle = col; c.fillRect(x, y, w, h); };
+const plT = (c, s, x, y, al, col) => { c.fillStyle = col || PLC.ink; c.font = '11px Segoe UI, sans-serif'; c.textAlign = al || 'left'; c.fillText(s, x, y); c.textAlign = 'left'; };
+const plL = (c, x1, y1, x2, y2) => { c.strokeStyle = 'rgba(200,209,221,.55)'; c.lineWidth = 1; c.beginPath(); c.moveTo(x1, y1); c.lineTo(x2, y2); c.stroke(); };
+function plA(c, x1, y1, x2, y2, col) { // arrow
+  const a = Math.atan2(y2 - y1, x2 - x1); c.strokeStyle = c.fillStyle = col || PLC.ink; c.lineWidth = 2; c.beginPath(); c.moveTo(x1, y1); c.lineTo(x2, y2); c.stroke();
+  c.beginPath(); c.moveTo(x2, y2); c.lineTo(x2 - 8 * Math.cos(a - .45), y2 - 8 * Math.sin(a - .45)); c.lineTo(x2 - 8 * Math.cos(a + .45), y2 - 8 * Math.sin(a + .45)); c.closePath(); c.fill();
+}
+const plE = (c, x, y, rx, ry, col) => { c.fillStyle = col; c.beginPath(); c.ellipse(x, y, rx, ry, 0, 0, 7); c.fill(); };
+function plGlow(c, x, y, r) { const g = c.createRadialGradient(x, y, 0, x, y, r); g.addColorStop(0, 'rgba(255,240,200,.95)'); g.addColorStop(.4, 'rgba(255,150,50,.6)'); g.addColorStop(1, 'rgba(255,120,30,0)'); c.fillStyle = g; c.beginPath(); c.arc(x, y, r, 0, 7); c.fill(); }
+const PL = {
+  seam: { n: 'Resistance seam welding', num: 'ISO 4063 process 22', grp: 'Resistance welding',
+    how: 'Like spot welding, but the electrodes are copper-alloy wheels. The sheets pass between the turning wheels while the current is switched on and off, so the weld nuggets overlap and form a continuous joint.',
+    uses: 'Leak-tight seams in fuel tanks, drums, cans, radiators and welded tube.', lim: 'Lap joints in sheet up to about 3 mm; straight or gently curved seams only; very high current and steady wheel wear.',
+    rem: 'A seam weld is a row of overlapping spot welds made by wheel electrodes.',
+    draw: c => { plR(c, 50, 116, 460, 12, PLC.steel); plR(c, 50, 128, 460, 12, PLC.steel2); for (let x = 80; x <= 282; x += 17) plE(c, x, 128, 11, 5, PLC.melt); plGlow(c, 290, 128, 16);
+      c.fillStyle = PLC.cu; c.beginPath(); c.arc(290, 70, 46, 0, 7); c.fill(); c.beginPath(); c.arc(290, 186, 46, 0, 7); c.fill(); plE(c, 290, 70, 6, 6, '#0f131a'); plE(c, 290, 186, 6, 6, '#0f131a');
+      plA(c, 290, 6, 290, 22); plA(c, 290, 246, 290, 234); plT(c, 'force', 300, 16); plA(c, 500, 100, 440, 100, PLC.dim); plT(c, 'sheets move', 440, 92);
+      plT(c, 'copper wheel electrodes', 348, 62); plL(c, 345, 58, 332, 66); plT(c, 'overlapping weld nuggets', 60, 168); plL(c, 120, 158, 130, 134); } },
+  proj: { n: 'Projection welding', num: 'ISO 4063 process 23', grp: 'Resistance welding',
+    how: 'One part has small raised projections: pressed dimples, or the corners of a weld nut. Flat electrodes press the parts together and the current concentrates at the projections, which heat, collapse and become the welds. Several welds are made in one stroke.',
+    uses: 'Weld nuts and studs on sheet, brackets, wire mesh and gratings.', lim: 'The projections must be formed accurately and to the same height, and the press must supply force and current for all the welds at once.',
+    rem: 'The projection, not the electrode tip, decides where the current flows, so flat, long-lasting electrodes can be used.',
+    draw: c => { plR(c, 150, 44, 260, 60, PLC.cu); plR(c, 150, 154, 260, 60, PLC.cu); plR(c, 110, 140, 340, 14, PLC.steel2); plR(c, 110, 104, 340, 14, PLC.steel);
+      for (const x of [190, 280, 370]) { c.fillStyle = PLC.steel; c.beginPath(); c.moveTo(x - 22, 118); c.quadraticCurveTo(x, 162, x + 22, 118); c.closePath(); c.fill(); plGlow(c, x, 139, 12); }
+      plA(c, 280, 6, 280, 40); plA(c, 280, 248, 280, 218); plT(c, 'force and current', 292, 20); plT(c, 'flat copper electrode', 418, 78); plT(c, 'dimpled sheet', 456, 114); plT(c, 'flat sheet', 456, 151);
+      plT(c, 'projections', 102, 122, 'right'); plT(c, 'concentrate', 102, 136, 'right'); plT(c, 'the current', 102, 150, 'right'); plL(c, 104, 130, 172, 130); } },
+  flash: { n: 'Flash butt welding', num: 'ISO 4063 process 24', grp: 'Resistance welding',
+    how: 'The two parts are gripped in copper clamps joined to a transformer and brought lightly together. Current arcs across the touching points (flashing), which melts both faces and throws out sparks. The current is then cut and the parts are forced together (upset), squeezing out the molten metal and oxides.',
+    uses: 'Rails, chain links, wheel rims, bars, pipes and band-saw blades.', lim: 'The two ends need similar cross-sections; the upset collar (flash) must be trimmed off; the machines are large and draw heavy current.',
+    rem: 'Flashing heats, upsetting welds. The molten metal is squeezed out, so the finished joint is a forged, solid-state weld.',
+    draw: c => { plR(c, 40, 104, 228, 44, PLC.steel); plR(c, 292, 104, 228, 44, PLC.steel); plR(c, 110, 78, 90, 26, PLC.cu); plR(c, 110, 148, 90, 26, PLC.cu); plR(c, 360, 78, 90, 26, PLC.cu); plR(c, 360, 148, 90, 26, PLC.cu);
+      plGlow(c, 280, 126, 34); c.strokeStyle = '#ffd38a'; c.lineWidth = 1.2; for (let k = 0; k < 16; k++) { const a = k * .39 + .2, r1 = 14, r2 = 30 + (k * 7) % 22; c.beginPath(); c.moveTo(280 + r1 * Math.cos(a), 126 + r1 * Math.sin(a)); c.lineTo(280 + r2 * Math.cos(a), 126 + r2 * Math.sin(a)); c.stroke(); }
+      plA(c, 20, 126, 60, 126); plA(c, 540, 126, 500, 126); plT(c, 'upset force', 20, 98); plT(c, 'upset force', 540, 98, 'right');
+      plT(c, 'copper clamps carry the current', 16, 218); plL(c, 70, 206, 120, 176); plT(c, 'flashing at the joint faces', 280, 54, 'center'); plL(c, 280, 58, 280, 92); c.strokeStyle = PLC.dim; c.beginPath(); c.moveTo(155, 174); c.quadraticCurveTo(280, 240, 405, 174); c.stroke(); plT(c, 'transformer', 280, 226, 'center'); } },
+  stud: { n: 'Stud welding', num: 'ISO 4063 process 78', grp: 'Arc welding',
+    how: 'The stud is held in a gun. An arc is drawn between the end of the stud and the plate for a fraction of a second, melting both; a spring then plunges the stud into the pool. A ceramic ferrule round the stud shields the arc and shapes the fillet.',
+    uses: 'Shear connectors on bridge and building beams, fixing pins for insulation, fasteners on ship decks and vehicle bodies.', lim: 'Drawn-arc studs go up to about 25 mm diameter; the surface must be clean; each stud size needs its own ferrule and settings.',
+    rem: 'Access from one side only is needed, and the weld takes less than a second: a timer, not the welder, controls the arc.',
+    draw: c => { plR(c, 60, 196, 440, 26, PLC.steel); plR(c, 262, 58, 36, 122, '#9aa7b8'); plR(c, 244, 22, 72, 44, '#3a4658'); plGlow(c, 280, 188, 30); plR(c, 268, 180, 24, 5, PLC.melt); plR(c, 232, 164, 26, 32, '#d8d2c4'); plR(c, 302, 164, 26, 32, '#d8d2c4');
+      plA(c, 280, 82, 280, 124, '#0f131a'); plT(c, 'stud', 306, 110); plL(c, 304, 106, 298, 106); plT(c, 'gun holds the stud, lifts it to draw the arc,', 330, 36); plT(c, 'then plunges it into the pool', 330, 50);
+      plT(c, 'ceramic ferrule', 150, 160, 'left'); plL(c, 226, 164, 236, 172); plT(c, 'arc and molten pool', 340, 186); plL(c, 338, 184, 300, 188); plT(c, 'plate', 70, 240); } },
+  thermit: { n: 'Thermit (aluminothermic) welding', num: 'ISO 4063 process 71', grp: 'Chemical heat',
+    how: 'A mixture of iron oxide and aluminium powder is ignited in a crucible. The aluminium takes the oxygen from the iron oxide and gives out great heat: 8Al + 3Fe₃O₄ → 9Fe + 4Al₂O₃. Molten steel at about 2500 °C runs into a sand mould built round the joint gap, melts the two ends and freezes as the weld. The alumina slag floats on top.',
+    uses: 'Joining rails in the track; repairing large shafts and castings. It needs no electricity.', lim: 'The weld has a coarse, cast structure; every joint needs its own mould and preheating; any moisture is dangerous.',
+    rem: 'No electric power: the heat comes from aluminium reducing iron oxide.',
+    draw: c => { c.fillStyle = '#4a5260'; c.beginPath(); c.moveTo(200, 14); c.lineTo(360, 14); c.lineTo(322, 96); c.lineTo(238, 96); c.closePath(); c.fill(); c.fillStyle = PLC.hot; c.beginPath(); c.moveTo(214, 28); c.lineTo(346, 28); c.lineTo(316, 90); c.lineTo(244, 90); c.closePath(); c.fill(); plR(c, 222, 28, 116, 12, PLC.slag);
+      plR(c, 274, 96, 12, 40, PLC.melt); plR(c, 190, 128, 180, 96, PLC.sand); plR(c, 40, 150, 216, 52, PLC.steel); plR(c, 304, 150, 216, 52, PLC.steel); plR(c, 256, 136, 48, 76, PLC.hot); plGlow(c, 280, 176, 30);
+      plT(c, 'crucible: iron oxide', 372, 36); plT(c, '+ aluminium powder', 372, 50); plL(c, 370, 38, 340, 46); plT(c, 'slag (alumina)', 110, 34, 'left'); plL(c, 186, 32, 222, 34); plT(c, 'molten steel, about 2500 °C', 372, 110); plL(c, 370, 108, 288, 116);
+      plT(c, 'sand mould', 372, 140); plL(c, 370, 138, 360, 140); plT(c, 'rail end', 60, 142); plT(c, 'rail end', 500, 142, 'right'); plT(c, 'gap filled with weld metal', 280, 240, 'center'); plL(c, 280, 228, 280, 206); } },
+  esw: { n: 'Electroslag welding', num: 'ISO 4063 process 72', grp: 'Resistance heating of slag',
+    how: 'Thick plates stand upright with a gap between them, closed on both faces by water-cooled copper shoes. An arc starts the weld under flux; once a bath of molten slag has formed the arc goes out, and the current passing through the slag keeps it hot enough (roughly 1700 to 1900 °C) to melt the wire and the plate edges. The weld rises to the top in a single pass.',
+    uses: 'Plates from about 25 mm to over 300 mm: pressure vessels, ship structures, heavy press and machine frames.', lim: 'Vertical joints only; the very high heat input gives coarse grains and low toughness, so the weld is often normalised; it cannot be stopped part-way without leaving a defect.',
+    rem: 'Once it is running it is not an arc process: the heat comes from the electrical resistance of the molten slag.',
+    draw: c => { plR(c, 70, 20, 150, 214, PLC.steel); plR(c, 340, 20, 150, 214, PLC.steel); plR(c, 220, 150, 120, 84, '#9aa7b8'); plR(c, 220, 120, 120, 30, PLC.hot); plR(c, 220, 78, 120, 42, PLC.slag); plGlow(c, 280, 110, 26);
+      c.strokeStyle = '#e7ecf3'; c.lineWidth = 2; c.beginPath(); c.moveTo(280, 8); c.lineTo(280, 108); c.stroke(); plR(c, 274, 8, 12, 40, PLC.cu); c.strokeStyle = PLC.cu; c.setLineDash([6, 4]); c.lineWidth = 2; c.strokeRect(212, 62, 136, 110); c.setLineDash([]);
+      plA(c, 520, 200, 520, 60, PLC.dim); plT(c, 'weld rises', 524, 222, 'center'); plT(c, 'wire', 296, 34); plT(c, 'molten slag bath', 356, 98); plL(c, 354, 96, 338, 100); plT(c, 'molten weld metal', 356, 138); plL(c, 354, 136, 338, 136);
+      plT(c, 'solid weld metal', 356, 196); plL(c, 354, 194, 338, 194); plT(c, 'water-cooled copper', 204, 80, 'right'); plT(c, 'shoes (front and back)', 204, 94, 'right'); plL(c, 206, 84, 213, 88); plT(c, 'plate', 100, 40, 'left', '#10141a'); plT(c, 'plate', 460, 40, 'right', '#10141a'); } },
+  usw: { n: 'Ultrasonic welding', num: 'ISO 4063 process 41', grp: 'Solid-state welding',
+    how: 'The parts are clamped between an anvil and a vibrating tip (the sonotrode). Vibration at about 20 to 40 kHz, parallel to the joint, rubs the surfaces together under moderate force. This breaks up the oxide films and brings clean metal into contact, so a bond forms in about a second without melting.',
+    uses: 'Thin foils and wires of aluminium and copper, battery tabs, wire harnesses, electronic connections, and joints between unlike thin metals. A similar process welds plastics.', lim: 'Thin material only (the part under the tip is rarely over about 3 mm); lap joints only; the tip wears.',
+    rem: 'A solid-state process: rubbing cleans and bonds the surfaces, and the metal does not melt.',
+    draw: c => { plR(c, 190, 176, 180, 50, '#4a5260'); plR(c, 110, 164, 340, 12, PLC.steel2); plR(c, 150, 152, 300, 12, '#c8b27a'); plR(c, 262, 112, 36, 40, '#9aa7b8'); plR(c, 150, 84, 300, 30, '#5f6976'); plR(c, 450, 70, 60, 58, '#3a4658'); plGlow(c, 280, 164, 16);
+      plA(c, 280, 30, 280, 78); plT(c, 'clamping force', 292, 44); plA(c, 186, 66, 136, 66, PLC.blue); plA(c, 214, 66, 264, 66, PLC.blue); plT(c, 'vibration, 20 to 40 kHz', 110, 50);
+      plT(c, 'horn', 160, 104); plT(c, 'transducer', 480, 60, 'center'); plT(c, 'sonotrode tip', 310, 138); plL(c, 308, 134, 298, 134); plT(c, 'thin sheets or foil', 80, 150); plL(c, 140, 154, 152, 158); plT(c, 'anvil', 380, 206); } },
+  exw: { n: 'Explosive welding', num: 'ISO 4063 process 441', grp: 'Solid-state welding',
+    how: 'A flyer plate is set a small distance above the base plate and covered with a sheet of explosive. The detonation sweeps along the plate and drives the flyer down at an angle, so the two meet at very high speed. A jet of metal ahead of the collision point strips away the oxides, and the clean surfaces bond without melting, leaving a wavy interface.',
+    uses: 'Cladding steel plate with stainless steel, titanium, copper or aluminium; transition joints between aluminium and steel, or copper and aluminium.', lim: 'Simple shapes only (flat plates and tubes); the metals must be ductile enough to survive the impact; strict safety and noise controls.',
+    rem: 'The wavy interface is the mark of an explosive weld. It is the standard way to clad or join metals that cannot be fusion welded together.',
+    draw: c => { plR(c, 50, 178, 460, 40, PLC.steel2); plR(c, 50, 166, 220, 12, '#c9ccd6'); c.strokeStyle = '#0f131a'; c.lineWidth = 1.5; c.beginPath(); for (let x = 50; x <= 270; x += 4) c.lineTo(x, 178 + 2.2 * Math.sin(x * .45)); c.stroke();
+      c.save(); c.translate(270, 166); c.rotate(-.17); plR(c, 0, 0, 240, 12, '#c9ccd6'); plR(c, 0, -22, 240, 22, PLC.sand); c.restore(); plGlow(c, 276, 150, 30); plGlow(c, 284, 176, 9);
+      plA(c, 300, 96, 360, 86, PLC.hot); plT(c, 'detonation travels along the plate', 300, 78); plT(c, 'explosive', 430, 92); plL(c, 428, 96, 410, 116); plT(c, 'flyer plate', 510, 166, 'right'); plL(c, 452, 156, 448, 146);
+      plT(c, 'base plate', 60, 236); plT(c, 'bonded, with a wavy interface', 60, 150); plL(c, 120, 154, 130, 176); plT(c, 'jet cleans the surfaces', 300, 236); plL(c, 320, 226, 290, 182); } },
+  dfw: { n: 'Diffusion welding (diffusion bonding)', num: 'ISO 4063 process 45', grp: 'Solid-state welding',
+    how: 'Clean, flat, closely fitting surfaces are pressed together at high temperature, about 0.5 to 0.8 of the melting point (in kelvin), in a vacuum or inert gas. Over minutes to hours atoms diffuse across the interface and the small voids close. Nothing melts and the parts barely change shape.',
+    uses: 'Titanium aircraft parts (often with superplastic forming), compact heat exchangers, joints between unlike metals and between metal and ceramic.', lim: 'Slow and costly; the surfaces need careful preparation; part size is limited by the furnace and press.',
+    rem: 'Three things are needed with clean surfaces: temperature, pressure and time.',
+    draw: c => { c.strokeStyle = PLC.dim; c.lineWidth = 2; c.strokeRect(120, 20, 320, 210); plR(c, 220, 78, 120, 47, PLC.steel); plR(c, 220, 125, 120, 47, '#9aa7b8'); plR(c, 220, 123, 120, 4, PLC.hot); plR(c, 250, 22, 60, 56, '#4a5260'); plR(c, 250, 172, 60, 56, '#4a5260');
+      c.strokeStyle = PLC.hot; c.lineWidth = 2.5; for (const x of [160, 400]) { c.beginPath(); for (let k = 0; k <= 12; k++) c.lineTo(x + (k % 2 ? 12 : -12), 60 + k * 11); c.stroke(); }
+      plA(c, 280, 2, 280, 20); plA(c, 280, 248, 280, 230); plT(c, 'pressure', 292, 14); plT(c, 'heating elements', 452, 110); plL(c, 450, 108, 414, 116); plT(c, 'vacuum or inert gas', 452, 40); plL(c, 450, 38, 440, 38);
+      ['atoms diffuse', 'across the', 'interface;', 'held for minutes', 'to hours'].forEach((t, k) => plT(c, t, 110, 104 + k * 14, 'right')); plL(c, 122, 125, 220, 125); } },
+  braze: { n: 'Brazing and soldering', num: 'ISO 4063 group 9', grp: 'Filler melts, base metal does not',
+    how: 'The parts themselves are not melted. A filler metal with a lower melting point melts, wets the cleaned and fluxed surfaces and is drawn into the narrow joint gap by capillary action. In brazing the filler melts above 450 °C (brass, silver alloys, copper-phosphorus, aluminium-silicon). In soldering it melts below 450 °C (tin-based solders).',
+    uses: 'Brazing: carbide tool tips, refrigeration and air-conditioning tubing, radiators, bicycle frames. Soldering: electronics, electrical connections, plumbing and sheet-metal work.', lim: 'The joint is weaker than a weld (a soldered joint much weaker) and cannot serve near the filler\'s melting point; it needs an overlapping joint, a close gap (about 0.05 to 0.15 mm for brazing) and clean surfaces.',
+    rem: 'The dividing line is 450 °C. In both, only the filler melts and capillary action fills the joint.',
+    draw: c => { plR(c, 60, 150, 300, 26, PLC.cu); plR(c, 200, 121, 300, 26, '#c98a4a'); plR(c, 200, 147, 160, 3, PLC.melt); c.fillStyle = PLC.melt; c.beginPath(); c.moveTo(200, 150); c.lineTo(186, 150); c.quadraticCurveTo(198, 146, 200, 132); c.closePath(); c.fill();
+      c.save(); c.translate(120, 60); c.rotate(.75); plR(c, -70, -8, 60, 16, '#4a5260'); c.globalCompositeOperation = 'lighter'; c.fillStyle = 'rgba(255,140,40,.55)'; c.beginPath(); c.ellipse(34, 0, 46, 11, 0, 0, 7); c.fill(); c.fillStyle = 'rgba(160,210,255,.9)'; c.beginPath(); c.ellipse(4, 0, 16, 5, 0, 0, 7); c.fill(); c.restore();
+      c.strokeStyle = PLC.melt; c.lineWidth = 3; c.beginPath(); c.moveTo(120, 200); c.lineTo(190, 152); c.stroke(); plA(c, 214, 162, 330, 162, PLC.melt);
+      plT(c, 'torch heats the joint, not the filler', 196, 40); plT(c, 'filler rod', 70, 216); plT(c, 'capillary action draws the filler into the gap', 250, 200); plL(c, 300, 190, 290, 166); plT(c, 'fillet', 150, 138); plL(c, 176, 140, 192, 146); plT(c, 'overlap (lap) joint', 500, 112, 'right'); } }
+};
+let PL_CUR = 'seam';
+function plRender() {
+  const tabs = $('#plTabs'), cv = $('#plCv'), tx = $('#plTxt'); if (!tabs || !cv || !tx) return; const p = PL[PL_CUR];
+  tabs.innerHTML = Object.entries(PL).map(([k, v]) => '<button class="btn' + (k === PL_CUR ? ' go' : '') + '" data-p="' + k + '">' + esc(v.n.replace(' (aluminothermic)', '').replace(' (diffusion bonding)', '')) + '</button>').join('');
+  tabs.querySelectorAll('button[data-p]').forEach(b => b.onclick = () => { if (!own(PL, b.dataset.p)) return; PL_CUR = b.dataset.p; plRender(); });
+  const c = cv.getContext('2d'); c.setTransform(1, 0, 0, 1, 0, 0); c.globalCompositeOperation = 'source-over'; c.setLineDash([]); c.fillStyle = '#0f131a'; c.fillRect(0, 0, cv.width, cv.height); c.save(); p.draw(c); c.restore();
+  tx.innerHTML = '<h3 style="margin:0 0 4px">' + esc(p.n) + '</h3><p class="mu" style="margin:0 0 8px">' + esc(p.grp) + ' · ' + esc(p.num) + '</p><p><b>How it works.</b> ' + esc(p.how) + '</p><p><b>Used for.</b> ' + esc(p.uses) + '</p><p><b>Limits.</b> ' + esc(p.lim) + '</p><div class="wdres ok" style="font-weight:400"><b>Remember:</b> ' + esc(p.rem) + '</div>';
+}
+function initProcLib() { plRender(); }
 /* ---------- Welding positions trainer: plate and pipe positions with their AWS / ASME and ISO 6947 codes ---------- */
 // Codes: ISO 6947 (PA ... PJ, H-L045, J-L045) and the AWS / ASME test-position numbers (1G ... 6G, 1F ... 4F).
 const POSN = [
@@ -4593,7 +4907,7 @@ const $ = s => document.querySelector(s);
 const h = (tag, cls, html) => { const e = document.createElement(tag); if (cls) e.className = cls; if (html != null) e.innerHTML = html; return e; };
 const store = { get(k, d) { try { return JSON.parse(localStorage.getItem('weldlab.' + k)) ?? d; } catch (e) { return d; } }, set(k, v) { try { localStorage.setItem('weldlab.' + k, JSON.stringify(v)); } catch (e) { } } };
 
-const DEF = { proc: 'gmaw', matA: 'ms', matB: 'ms', compA: { ...MAT.ms.comp }, compB: { ...MAT.ms.comp }, filler: 'cs', joint: 'butt_v', tA: 6, tB: 6, L: 150, W: 50, groove: 60, rootFace: 1.5, gap: 2, jointAngle: 90, bothSides: false, I: 180, V: 23, S: 350, polarity: 'DCEP', preheat: 25, offset: 0, gas: 'armix', flow: 15, h2: 'low', ambient: 25, wind: 0, surface: 'clean', nozzle: 3, pAc: .5, pO2: 1.5, flame: 'neutral', kA: 7.5, tms: 200, force: 2.2, tip: 5, D: 20, rpm: 1500, pf: 60, tf: 6, pu: 120, dsig: 80, Pl: 3, spot: .4, laser: 'fibre', kV: 60, mA: 60, vac: 'high', plasma: 2, shoulder: 18, pin: 5.8, tool: 'h13', pos: 'flat', dE: '3.15', dW: '1.2', dT: '2.4', pwht: 'none', mCO2: 10, mO2: 0, mHe: 0 , dS: '4', dF: '1.2', fcw: 'gas', flux: 'dry', fluxD: 'ok', slag: 'clean' };
+const DEF = { proc: 'gmaw', matA: 'ms', matB: 'ms', compA: { ...MAT.ms.comp }, compB: { ...MAT.ms.comp }, filler: 'cs', joint: 'butt_v', tA: 6, tB: 6, L: 150, W: 50, groove: 60, rootFace: 1.5, gap: 2, jointAngle: 90, bothSides: false, I: 180, V: 23, S: 350, polarity: 'DCEP', preheat: 25, offset: 0, gas: 'armix', flow: 15, h2: 'low', ambient: 25, wind: 0, surface: 'clean', nozzle: 3, pAc: .5, pO2: 1.5, flame: 'neutral', kA: 7.5, tms: 200, force: 2.2, tip: 5, D: 20, rpm: 1500, pf: 60, tf: 6, pu: 120, dsig: 80, Pl: 3, spot: .4, laser: 'fibre', kV: 60, mA: 60, vac: 'high', plasma: 2, shoulder: 18, pin: 5.8, tool: 'h13', pos: 'flat', dE: '3.15', dW: '1.2', dT: '2.4', pwht: 'none', mCO2: 10, mO2: 0, mHe: 0 , dS: '4', dF: '1.2', fcw: 'gas', flux: 'dry', fluxD: 'ok', slag: 'clean', pulse: 'off' };
 let P = JSON.parse(JSON.stringify(DEF)), lastR = null, fd = null, anim = 0, stale = true, activeLab = null;
 let LOG = cleanLog(store.get('log', [])), DONE = cleanLabs(store.get('labs', {}));
 
@@ -4641,6 +4955,7 @@ const SPEC = [
     { k: 'flame', l: 'Flame type', o: { neutral: 'Neutral (equal O2 : C2H2)', carburising: 'Carburising (excess acetylene)', oxidising: 'Oxidising (excess oxygen)' }, s: p => p.proc === 'ofw' },
     { k: 'dE', l: 'Electrode diameter', o: { '2.5': '2.5 mm  (75-125 A)', '3.15': '3.15 mm  (95-160 A)', '4': '4 mm  (120-200 A)', '5': '5 mm  (150-250 A)' }, s: on('smaw') },
     { k: 'dW', l: 'Wire diameter', o: { '0.8': '0.8 mm  (60-180 A)', '1': '1.0 mm  (80-250 A)', '1.2': '1.2 mm  (120-350 A)', '1.6': '1.6 mm  (220-450 A)' }, s: on('gmaw') },
+    { k: 'pulse', l: 'Power source mode', o: { off: 'Standard (constant voltage)', on: 'Pulsed MIG' }, s: on('gmaw') },
     { k: 'fcw', l: 'Flux-cored wire type', o: { gas: 'Gas-shielded (E71T-1, process 136)', self: 'Self-shielded, no gas (E71T-8, process 114)' }, s: on('fcaw') },
     { k: 'dF', l: 'Flux-cored wire diameter', o: { '1.2': '1.2 mm  (130-320 A)', '1.6': '1.6 mm  (150-380 A)' }, s: on('fcaw') },
     { k: 'dS', l: 'Submerged-arc wire diameter', o: { '2': '2.0 mm  (250-600 A)', '3.2': '3.2 mm  (350-800 A)', '4': '4.0 mm  (400-900 A)', '5': '5.0 mm  (500-1050 A)' }, s: on('saw') },
@@ -4752,7 +5067,7 @@ const NOTE_RSW = '<ul><li><b>Current</b> has the strongest effect: heat rises wi
 const NOTE_FRW = '<ul><li>Nothing melts. The interface is heated by friction to a soft, plastic state and then forged together.</li><li><b>Speed and friction pressure</b> set the heating power; <b>friction time</b> sets how hot and how deep.</li><li><b>Forge pressure</b>, applied as rotation stops, squeezes the original dirty surfaces out into the flash collar.</li><li>Too little heat or forge pressure gives a cold bond that breaks at the interface.</li><li>Dissimilar pairs such as aluminium to steel need a <b>short, intense</b> cycle - a long friction time lets a brittle intermetallic layer grow.</li><li>Compare with the same pair under MIG welding to see why solid-state welding matters.</li></ul>';
 /* ---------- live read-outs ---------- */
 function refresh() {
-  renderSafety(); expSetup(true); mapSetup(true); mcSetup(); studyStale(); alHint(); renderInCheck(); renderSoundTxt(); soundStop(); wtGuard();
+  renderSafety(); expSetup(true); mapSetup(true); mcSetup(); studyStale(); alHint(); renderInCheck(); renderXfer(); renderSoundTxt(); soundStop(); wtGuard();
   stale = true; $('#results').classList.add('stale'); cancelAnimationFrame(anim); fd = null; manState = null; sideInfo = null; sparks = []; sideFx = []; $('#btnRun').innerHTML = '&#9654; Run weld'; clearTimeout(winTimer); winTimer = setTimeout(drawWindow, 220);
   const A = getMat(P.matA, P.compA), B = getMat(P.matB, P.compB), m = modeOf(P), chips = [];
   if (m === 'fusion') {
@@ -5078,6 +5393,7 @@ const LABS = [
   { id: 'l28', t: 'Fatigue: the joint detail decides', d: 'Weld a T-joint, set the stress range in the fatigue card to 80 MPa and read the life. Then carry the same load through a full-penetration butt weld instead.', goal: 'A butt weld in plate 8 mm or thicker with fatigue class FAT 70 or higher and a score of 90 or more.', set: { proc: 'gmaw', matA: 'ms', matB: 'ms', joint: 'tee', tA: 8, tB: 8, I: 220, V: 25, S: 150 }, check: R => R.mode === 'fusion' && R.P.joint.startsWith('butt') && Math.min(R.P.tA, R.P.tB) >= 8 && R.FAT >= 70 && R.score >= 90 },
   { id: 'l29', t: 'Submerged arc: thick plate, clean between runs', d: 'Submerged arc fills a 20 mm V-groove in a few heavy runs. Start with the slag left on between runs and look at the radiograph; then clean every run, and keep the bead wider than it is deep.', goal: 'Submerged arc weld of steel 20 mm or thicker with no slag inclusions or centreline crack and a score of 90 or more.', set: { proc: 'saw', matA: 'ms', matB: 'ms', joint: 'butt_v', tA: 20, tB: 20, gap: 0, rootFace: 5, bothSides: false, I: 650, V: 32, S: 500, slag: 'skip' }, check: R => R.mode === 'fusion' && R.P.proc === 'saw' && Math.min(R.P.tA, R.P.tB) >= 20 && !has(R, /Slag inclusions|hot\) cracking/) && R.score >= 90 },
   { id: 'l30', t: 'Flux-cored welding on a windy site', d: 'A 4 m/s breeze blows the shielding gas away from a gas-shielded flux-cored wire. Read the porosity, then change to self-shielded wire - and check the polarity it needs.', goal: 'Flux-cored weld of 8 mm steel in a wind of 4 m/s or more with no porosity and a score of 85 or more.', set: { proc: 'fcaw', fcw: 'gas', polarity: 'DCEP', gas: 'co2', flow: 18, matA: 'ms', matB: 'ms', joint: 'butt_v', tA: 8, tB: 8, gap: 2, wind: 4, I: 200, V: 24, S: 300 }, check: R => R.mode === 'fusion' && R.P.proc === 'fcaw' && R.P.wind >= 4 && !has(R, /Porosity/) && R.score >= 85 },
+  { id: 'l31', t: 'Spray transfer: gas and current together', d: 'At 280 A in pure CO2 the drops stay large (globular transfer) and the weld is covered in spatter. Read the metal-transfer panel under the settings, then change what is needed to reach spray transfer.', goal: 'MIG/MAG weld of steel 10 mm or thicker in spray transfer, with no spatter and a score of 85 or more.', set: { proc: 'gmaw', matA: 'ms', matB: 'ms', joint: 'butt_v', tA: 12, tB: 12, gap: 1, rootFace: 2, gas: 'co2', flow: 15, dW: '1.2', pulse: 'off', I: 280, V: 29, S: 400 }, check: R => R.mode === 'fusion' && R.P.proc === 'gmaw' && R.extra.xfer === 'spray' && Math.min(R.P.tA, R.P.tB) >= 10 && !has(R, /Spatter/) && R.score >= 85 },
 ];
 function renderLabs() {
   const n = LABS.filter(l => DONE[l.id]).length;
@@ -5109,7 +5425,7 @@ stg.addEventListener('click', pinAt);
 $('#manual').onchange = e => { stg.style.touchAction = e.target.checked ? 'none' : ''; };
 $('#lightbox').onclick = e => { if (e.target.id === 'lightbox') e.target.classList.remove('on'); };
 document.addEventListener('keydown', e => { if (e.key === 'Escape') $('#lightbox').classList.remove('on'); });
-initExtras(); build(); refresh(); renderLog(); renderLabs(); renderGallery(); initCourse(); initAssign(); initTools(); initInspect(); initFeatures(); initCases(); initSound(); initWT(); initSpot(); initDecoder(); initDesign(); initArcLab(); initWorkshop(); initPos(); initStudies(); initAL(); $('#save3d').onclick = save3DPicture; $('#saveRT').onclick = saveRTPicture; $('#spotJump').onclick = e => { e.preventDefault(); $('#spotCard').scrollIntoView({ behavior: 'smooth' }); }; $('#btnCmp').onclick = compareProcs; renderSafety(); expSetup(false); showTab('sim');
+initExtras(); build(); refresh(); renderLog(); renderLabs(); renderGallery(); initCourse(); initAssign(); initTools(); initInspect(); initFeatures(); initCases(); initSound(); initWT(); initSpot(); initDecoder(); initDesign(); initSchaeffler(); initArcLab(); initWorkshop(); initXfer(); initProcLib(); initPos(); initStudies(); initAL(); $('#save3d').onclick = save3DPicture; $('#saveRT').onclick = saveRTPicture; $('#spotJump').onclick = e => { e.preventDefault(); $('#spotCard').scrollIntoView({ behavior: 'smooth' }); }; $('#btnCmp').onclick = compareProcs; renderSafety(); expSetup(false); showTab('sim');
 
 </script>
 </body>
