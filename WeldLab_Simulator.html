@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <!-- Security policy: only the script in this file may run, and it may not send data anywhere. If you edit the script, update the sha256 value below (or the page will not start). -->
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-s1ws34bm1jKSXzG9MQuQlEuXjl3wU9PqPghRBMwRs94='; style-src 'unsafe-inline'; img-src 'self' file: data: blob: https://commons.wikimedia.org https://upload.wikimedia.org; connect-src 'none'; font-src 'none'; media-src 'none'; object-src 'none'; frame-src 'none'; worker-src 'none'; base-uri 'none'; form-action 'none'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-HmxkbTYvGqOo8OaIQl59WIGOpjv/FbrWYFtsBZ40BsM='; style-src 'unsafe-inline'; img-src 'self' file: data: blob: https://commons.wikimedia.org https://upload.wikimedia.org; connect-src 'none'; font-src 'none'; media-src 'none'; object-src 'none'; frame-src 'none'; worker-src 'none'; base-uri 'none'; form-action 'none'">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>WeldLab - Virtual Welding Simulator</title>
 <style>
@@ -120,6 +120,7 @@ details.lesson>summary p{margin:0} details.lesson[open]>summary{border-bottom:1p
 .altblwrap{max-height:520px;overflow:auto} .altbl td,.altbl th{font-size:12.5px;vertical-align:top} .rb{display:inline-block;width:60px;height:8px;background:#1c2430;border-radius:3px;position:relative;vertical-align:middle;overflow:hidden} .rb::after{content:"";position:absolute;left:0;top:0;bottom:0;width:var(--w);background:#338ced}
 .altip{position:absolute;display:none;background:#161b22;border:1px solid var(--ln);border-radius:8px;padding:5px 8px;font-size:12px;line-height:1.3;pointer-events:none;color:var(--tx)}
 #alHint{background:#10202e;border:1px solid #1757ac;border-radius:9px;padding:9px 13px;margin-top:8px;font-size:13px} #alHint .btn{margin-left:8px;padding:3px 10px}
+.mockbar{position:sticky;bottom:0;z-index:6;display:flex;gap:18px;align-items:center;justify-content:center;flex-wrap:wrap;padding:10px 14px;margin-top:10px;background:var(--p2);border:1px solid var(--ln);border-radius:10px 10px 0 0;font-size:14px} #mockT{font-size:18px;font-variant-numeric:tabular-nums}
 #xferCard{border-radius:9px;padding:10px 13px;margin-top:8px;font-size:12.5px;border:1px solid var(--ln);background:var(--p2);display:flex;gap:16px;flex-wrap:wrap;align-items:flex-start} #xferTxt{flex:1 1 340px;min-width:0} .xfclose{display:flex;flex-direction:column;align-items:center;gap:4px;width:150px} #xferAnim{border-radius:8px} #xferCv{width:420px;max-width:100%;height:auto;border-radius:8px;cursor:crosshair} .schtbl input{width:64px} #schCv{cursor:crosshair} #plTxt p{margin:6px 0}
 #inCheck{border-radius:9px;padding:7px 13px;margin-top:8px;font-size:12.5px;border:1px solid var(--ln);background:var(--p2)} #inCheck.wn{border-color:#8a6d1f;background:#211b0c} #inCheck.ok b{color:var(--ok)} #inCheck.wn b{color:var(--wn)}
 </style>
@@ -285,8 +286,8 @@ details.lesson>summary p{margin:0} details.lesson[open]>summary{border-bottom:1p
       <li><b>4b. Break it.</b> Pull the joint to failure, check the bend test and see how many load cycles it survives in fatigue.</li>
       <li><b>4c. Compare and record.</b> Pin a result, change one parameter and see the two runs side by side. Print a lab report with your name on it. Test yourself in the Quiz tab.</li>
       <li><b>New to welding?</b> Start in the <i>Course</i> tab. It has three levels (beginner, intermediate, advanced); each lesson gives a short reading, a practical exercise in the simulator and questions, and keeps a record of progress.</li>
-      <li><b>4d. Test yourself.</b> The <i>Welder test</i> tab has four practice test coupons to weld by hand and have examined; <i>Case files</i> has failed welds to investigate and a visual-inspection challenge. <i>Save picture</i> under the 3D view and the radiograph saves them as PNG files for your record. Under <i>Theory</i> you can read the code on any electrode, wire or tungsten pack and learn the welding positions. <i>Design tools</i> calculates the strength of welded joints and the preheat a steel needs, works out the operating point and maximum arc power of a power source (with the exam-style working), shows how a MIG arc corrects its own length, has workshop calculators for electrodes, gas cylinders, wire, cables, duty cycle and inch units, and includes a Schaeffler chart that shows what the weld metal of a stainless or stainless-to-mild-steel joint turns into for a chosen filler and dilution.</li>
-      <li><b>4e. Study and automate.</b> Under the simulator, the <i>operating window</i> map welds every combination of two settings and the <i>production variation</i> study shows how many welds stay sound when the settings drift. Choose <i>Custom mixture</i> as the shielding gas to set your own argon, CO2, oxygen and helium percentages. The <i>Auto lab</i> tab runs experiments by itself, offline, and feeds the best settings it finds back into the simulator. With MIG/MAG selected, a panel under the settings names the metal transfer (short-circuiting, globular, spray or pulsed), shows it in slow motion and marks your setting on a current-voltage map. The <i>Theory</i> tab explains ten processes that are not simulated (seam, projection, flash butt, stud, thermit, electroslag, ultrasonic, explosive and diffusion welding, brazing and soldering) with sketches. Flux-cored (FCAW, gas-shielded or self-shielded) and submerged arc (SAW) welding are in the process list: try a self-shielded wire in the wind, or leave the slag on between submerged-arc runs and look at the radiograph. The <i>workshop check</i> under the settings tells you when the voltage, travel speed, TIG current or preheat are outside normal workshop practice.</li>
+      <li><b>4d. Test yourself.</b> The <i>Welder test</i> tab has four practice test coupons to weld by hand and have examined; <i>Case files</i> has failed welds to investigate and a visual-inspection challenge. <i>Save picture</i> under the 3D view and the radiograph saves them as PNG files for your record. Under <i>Theory</i> you can read the code on any electrode, wire or tungsten pack and learn the welding positions. <i>Design tools</i> calculates the strength of welded joints and the preheat a steel needs, works out the operating point and maximum arc power of a power source (with the exam-style working), shows how a MIG arc corrects its own length, has workshop calculators for electrodes, gas cylinders, wire, cables, duty cycle and inch units, compares how much weld metal each edge preparation (V, double-V, U, double-U) needs, and includes a Schaeffler chart that shows what the weld metal of a stainless or stainless-to-mild-steel joint turns into for a chosen filler and dilution.</li>
+      <li><b>4e. Study and automate.</b> Under the simulator, the <i>operating window</i> map welds every combination of two settings and the <i>production variation</i> study shows how many welds stay sound when the settings drift. Choose <i>Custom mixture</i> as the shielding gas to set your own argon, CO2, oxygen and helium percentages. The <i>Auto lab</i> tab runs experiments by itself, offline, and feeds the best settings it finds back into the simulator. With MIG/MAG selected, a panel under the settings names the metal transfer (short-circuiting, globular, spray or pulsed), shows it in slow motion and marks your setting on a current-voltage map. The <i>Theory</i> tab explains ten processes that are not simulated (seam, projection, flash butt, stud, thermit, electroslag, ultrasonic, explosive and diffusion welding, brazing and soldering) with sketches, and has a printable formula sheet. The <i>Quiz</i> tab has a timed mock test and prints question papers with an answer key for the class. Flux-cored (FCAW, gas-shielded or self-shielded) and submerged arc (SAW) welding are in the process list: try a self-shielded wire in the wind, or leave the slag on between submerged-arc runs and look at the radiograph. The <i>workshop check</i> under the settings tells you when the voltage, travel speed, TIG current or preheat are outside normal workshop practice.</li>
       <li><b>5. Change one thing at a time</b> and run again. The Run log keeps every trial so you can compare, and exports to CSV for your lab record.</li></ul></div>
     <div class="card"><h2>Read a filler-metal code</h2><p>Every electrode, wire and tungsten pack carries a classification code. Type it in to see what each part means: strength, welding positions, coating, current, alloy and hydrogen level.</p><div class="bar2"><input id="decIn" type="text" maxlength="30" placeholder="e.g. E7018-1 H4R" autocomplete="off" spellcheck="false" style="max-width:260px"></div><div id="decEx" class="chips"></div><div id="decOut" style="margin-top:8px"></div><div id="decRef" style="margin-top:8px"></div></div>
     <div class="card"><h2>Glossary: English - हिन्दी</h2><p>Common welding terms with their Hindi equivalents, for trainees who learn in Hindi. Type in English or Hindi to search.</p><input class="inp" id="glossQ" placeholder="Search / खोजें" style="width:260px;margin-bottom:8px"><div id="glossBody" style="overflow:auto;max-height:420px"></div><p class="mu">Hindi terms follow common technical usage; where the English word is normally used on the shop floor it is given in brackets. Ask your instructor to confirm local usage.</p></div>
@@ -340,6 +341,8 @@ details.lesson>summary p{margin:0} details.lesson[open]>summary{border-bottom:1p
       <tr><td>Solidification (hot) crack</td><td>Crack along the weld centreline</td><td>Wrong or no filler (aluminium), high heat and speed, impurities</td><td>Correct filler, lower speed and heat</td></tr>
       <tr><td>Distortion</td><td>Plates pulled out of line</td><td>High heat input, one-sided welding, thin plate</td><td>Less heat, balanced welding, clamping, presetting</td></tr>
       <tr><td>Expulsion (spot welding)</td><td>Sparks, voids in nugget</td><td>Current or time too high, force too low</td><td>Stay inside the weld lobe</td></tr></table></div>
+    <div class="card"><h2>Formula sheet</h2><p>The formulas used in WeldLab and in welding exam problems, on one page: heat input, power sources, carbon equivalents, weld strength and the workshop sums.</p>
+      <div class="bar2"><button class="btn" id="btnFormulas">Print the formula sheet</button></div><details class="comp"><summary>Show the formulas</summary><div id="fsBody"></div></details></div>
     <div class="card"><h2>Other welding and joining processes</h2><p>These processes are in most welding syllabuses but are not simulated in WeldLab. Each has a labelled sketch, how it works, where it is used, its limits and the point to remember for an exam.</p>
       <div class="bar2" id="plTabs" style="flex-wrap:wrap"></div><div class="two" style="margin-top:12px"><canvas id="plCv" width="560" height="250" style="width:100%;max-width:560px;height:auto;border-radius:8px"></canvas><div id="plTxt"></div></div></div>
     <div class="cols">
@@ -353,6 +356,8 @@ details.lesson>summary p{margin:0} details.lesson[open]>summary{border-bottom:1p
   <div class="theory">
     <div class="card"><h2>Strength of welded joints</h2><p>Machine-design calculator for butt and fillet welds: direct loads, and brackets loaded off-centre so the welds are twisted or bent. Weld groups are treated as lines with a throat of 0.707 times the leg size, the method of most machine design text books. Change any number and the answer and the full working update.</p><div id="wdForm"></div><canvas id="wdCv" width="760" height="300" style="margin:10px 0"></canvas><div id="wdOut"></div><p class="mu"><small>Use the permissible stresses from your design data book or the code you are designing to; the starting values are examples only. Fatigue loading needs separate checks.</small></p></div>
     <div class="card"><h2>Preheat from the steel's composition</h2><p>Hard, hydrogen-cracked heat-affected zones are prevented by preheating. Enter the steel's composition (from its test certificate), the plate thickness, the hydrogen level of the process and the heat input to get the carbon equivalents and a minimum preheat by two published methods.</p><div id="phForm"></div><div id="phOut" style="margin-top:10px"></div>
+    <div class="card"><h2>Joint preparation: weld metal compared</h2><p>The edge preparation decides how much weld metal a butt joint needs, and with it the welding time, the cost and the distortion. Set the plate thickness and the groove dimensions to compare a single-V, double-V, single-U and double-U preparation, drawn to the same scale.</p>
+      <div id="grvForm"></div><canvas id="grvSec" width="900" height="200" style="width:100%;max-width:900px;border-radius:8px"></canvas><div class="two"><canvas id="grvCv" width="620" height="340"></canvas><div id="grvOut"></div></div></div>
     <div class="card"><h2>Stainless and dissimilar joints: the Schaeffler chart</h2><p>When stainless steel is welded, and above all when it is welded to mild steel, the weld metal is a mixture of the filler and the melted plates. This chart predicts its structure from the chromium and nickel equivalents. Choose the plates and the filler, set the dilution, and see whether the weld metal ends up with martensite (brittle), no ferrite (hot cracking) or the few percent of ferrite that is wanted.</p>
       <div id="schForm"></div><div class="two"><div class="mapwrap"><canvas id="schCv" width="620" height="440"></canvas><div id="schTip" class="altip"></div></div><div id="schOut"></div></div></div>
     <div class="card"><h2>Power source and arc: the operating point</h2><p>A welding arc burns where the power source's volt-ampere characteristic crosses the arc's own characteristic <code>V = A + B l</code> (l = arc length). Choose a drooping or a flat power source, change the arc length, and see the current, the arc power and the arc length that gives the most power. The working is set out step by step, as in a university or GATE exam answer.</p>
@@ -385,8 +390,16 @@ details.lesson>summary p{margin:0} details.lesson[open]>summary{border-bottom:1p
 
 <section id="tab-quiz">
   <div class="theory">
-    <div class="card"><h2>Check your understanding</h2><p>Ten questions drawn at random from the question bank. Answer them, press <b>Check answers</b>, and read the explanation under each one. <b id="quizRes"></b></p>
+    <div class="card" id="quizCard"><h2>Check your understanding</h2><p>Ten questions drawn at random from the question bank. Answer them, press <b>Check answers</b>, and read the explanation under each one. <b id="quizRes"></b></p>
       <div class="bar2"><button class="btn go" id="btnQuizCheck">Check answers</button><button class="btn" id="btnQuizNew">New set of questions</button></div></div>
+    <div class="cols">
+      <div class="card" id="mockCard"><h3>Timed mock test</h3><p>A longer test against the clock, one minute per question, drawn from the whole question bank. Nothing is marked until you submit or the time runs out.</p><div id="mockCtl"></div></div>
+      <div class="card" id="paperCard"><h3>Question paper for the class (instructors)</h3><p>Prints a question paper with an answer key on a separate page. The paper number fixes the questions, so the same paper can be printed again; a different number gives a different paper.</p>
+        <div class="bar2" style="flex-wrap:wrap"><label>Questions <input class="inp" id="paperN" type="number" min="5" max="50" step="5" value="20" style="width:80px"></label><label>Paper number <input class="inp" id="paperNo" type="number" min="1" max="999" step="1" value="1" style="width:80px"></label><button class="btn" id="btnPaper">Print the question paper</button></div></div>
+    </div>
+    <div id="mockRun" style="display:none"><div class="card"><h2>Timed mock test</h2><div id="mockRes"></div><div class="bar2"><button class="btn" id="mockBack" style="display:none">Back to the quiz page</button></div></div>
+      <div id="mockBody"></div>
+      <div id="mockBar" class="mockbar">Time left <b id="mockT">0:00</b><span>Answered <b id="mockA">0</b></span><button class="btn go" id="mockSubmit">Submit the test</button></div></div>
     <div id="quizBody"></div>
   </div>
 </section>
@@ -3876,7 +3889,8 @@ function wdRender() {
   f.innerHTML = '<div class="wdg"><label>Load case' + sel('wdCase', { direct: 'Direct load: butt and fillet welds', twist: 'Eccentric load in the plane of the welds (twisting)', bend: 'Eccentric load out of the plane of the welds (bending)' }, S.case) + '</label>' +
     (S.case === 'direct' ? '<label>Joint' + sel('wdJoint', WD_DIRECT, S.joint) + '</label>' : '<label>Weld group' + sel('wdGrp', grps, S.grp) + '</label>') +
     fields.map(([k, n, u, lo, hi]) => '<label>' + esc(n) + ' <small class="mu">(' + u + ')</small><input type="number" data-k="' + k + '" min="' + lo + '" max="' + hi + '" step="any" value="' + S[k] + '"></label>').join('') + '</div>';
-  $('#wdCase').onchange = e => { S.case = e.target.value; wdRender(); }; if ($('#wdJoint')) $('#wdJoint').onchange = e => { S.joint = e.target.value; wdRender(); }; if ($('#wdGrp')) $('#wdGrp').onchange = e => { S.grp = e.target.value; wdRender(); };
+  // a value that is not in the list (possible only by tampering with the page) is ignored and the list is redrawn
+  $('#wdCase').onchange = e => { if (['direct', 'twist', 'bend'].includes(e.target.value)) S.case = e.target.value; wdRender(); }; if ($('#wdJoint')) $('#wdJoint').onchange = e => { if (own(WD_DIRECT, e.target.value)) S.joint = e.target.value; wdRender(); }; if ($('#wdGrp')) $('#wdGrp').onchange = e => { if (own(grps, e.target.value)) S.grp = e.target.value; wdRender(); };
   f.querySelectorAll('input[data-k]').forEach(i => i.oninput = () => { const v = +i.value; if (Number.isFinite(v) && v >= +i.min && v <= +i.max) { S[i.dataset.k] = v; i.classList.remove('bad'); wdOut(); } else i.classList.add('bad'); });
   wdOut();
 }
@@ -3914,7 +3928,7 @@ function phForm() {
     PH_EL.map(k => '<label>' + k + ' <small class="mu">(%)</small><input type="number" data-el="' + k + '" min="0" max="' + (k === 'C' ? 1.2 : k === 'Ni' ? 10 : 6) + '" step="0.01" value="' + (+S.c[k] || 0) + '"></label>').join('') +
     '<label>Plate thickness <small class="mu">(mm)</small><input type="number" id="phD" min="1" max="300" step="any" value="' + S.d + '"></label><label>Weld hydrogen HD <small class="mu">(ml / 100 g)</small><input type="number" id="phHD" min="0.5" max="60" step="any" value="' + S.HD + '"></label><label>Heat input Q <small class="mu">(kJ/mm)</small><input type="number" id="phQ" min="0.1" max="10" step="any" value="' + S.Q + '"></label></div>' +
     '<div class="bar2"><button class="btn" id="phSim">Take the steel, thickness, hydrogen and heat input from the simulator</button></div>';
-  $('#phSteel').onchange = e => { S.steel = e.target.value; if (MAT[S.steel]) S.c = { ...MAT_COMP_FALLBACK(), ...(MAT[S.steel].comp || {}) }; phForm(); };
+  $('#phSteel').onchange = e => { const v = e.target.value; if (v === 'custom' || steels.includes(v)) { S.steel = v; if (own(MAT, v)) S.c = { ...MAT_COMP_FALLBACK(), ...(MAT[v].comp || {}) }; } phForm(); };
   $('#phForm').querySelectorAll('input[data-el]').forEach(i => i.oninput = () => { const v = +i.value; if (Number.isFinite(v) && v >= 0 && v <= +i.max) { S.c[i.dataset.el] = v; S.steel = 'custom'; $('#phSteel').value = 'custom'; i.classList.remove('bad'); phRender(); } else i.classList.add('bad'); });
   [['phD', 'd'], ['phHD', 'HD'], ['phQ', 'Q']].forEach(([id, k]) => $('#' + id).oninput = e => { const v = +e.target.value; if (Number.isFinite(v) && v >= +e.target.min && v <= +e.target.max) { S[k] = v; e.target.classList.remove('bad'); phRender(); } else e.target.classList.add('bad'); });
   $('#phSim').onclick = () => {
@@ -4438,6 +4452,162 @@ function plRender() {
   tx.innerHTML = '<h3 style="margin:0 0 4px">' + esc(p.n) + '</h3><p class="mu" style="margin:0 0 8px">' + esc(p.grp) + ' · ' + esc(p.num) + '</p><p><b>How it works.</b> ' + esc(p.how) + '</p><p><b>Used for.</b> ' + esc(p.uses) + '</p><p><b>Limits.</b> ' + esc(p.lim) + '</p><div class="wdres ok" style="font-weight:400"><b>Remember:</b> ' + esc(p.rem) + '</div>';
 }
 function initProcLib() { plRender(); }
+/* ---------- Joint preparation: how much weld metal each groove needs (pure geometry) ----------
+   square: g t;  single-V: g t + (t - f)^2 tan(a/2);  double-V: g t + (t - f)^2 tan(a/2) / 2;
+   U: one groove of depth H has area pi r^2 / 2 + 2 r (H - r) + (H - r)^2 tan(b)  (root radius r, side walls at b from the vertical);
+   single-U uses H = t - f, double-U two grooves of H = (t - f) / 2.  f = root face, g = root gap. */
+let GRV = { t: 25, ang: 60, rf: 2, gap: 2, r: 6, beta: 10 };
+const GRV_KINDS = { sq: ['Square butt', '#9aa7b8', []], v: ['Single-V', '#338ced', []], dv: ['Double-V', '#338ced', [6, 4]], u: ['Single-U', '#e76624', []], du: ['Double-U', '#e76624', [6, 4]] };
+const GRV_USE = { sq: 'Thin plate only: roughly up to 3 mm welded from one side, or 6 mm from both sides, by manual arc welding.', v: 'The general-purpose preparation for medium plate, cut by flame or grinder; welded from one side.',
+  dv: 'Thicker plate where both sides can be reached: about half the weld metal of a single-V, and the shrinkage of the two sides balances, so there is less angular distortion.', u: 'Thick plate: the narrow, nearly parallel groove saves weld metal, but the preparation has to be machined.', du: 'Very thick plate with access to both sides: the least weld metal of all, at the highest preparation cost.' };
+function grvArea(S, k, t) {
+  t = t == null ? S.t : t; const f = Math.min(S.rf, t), base = S.gap * t, tv = Math.tan(S.ang * Math.PI / 360), tb = Math.tan(S.beta * Math.PI / 180);
+  const U = H => H <= 0 ? 0 : H >= S.r ? Math.PI * S.r * S.r / 2 + 2 * S.r * (H - S.r) + (H - S.r) ** 2 * tb : (() => { const c = Math.sqrt(Math.max(0, 2 * S.r * H - H * H)), th = 2 * Math.asin(Math.min(1, c / S.r)); return S.r * S.r * (th - Math.sin(th)) / 2; })(); // shallower than the radius: a circular segment
+  return k === 'sq' ? base : k === 'v' ? base + (t - f) ** 2 * tv : k === 'dv' ? base + (t - f) ** 2 * tv / 2 : k === 'u' ? base + U(t - f) : base + 2 * U((t - f) / 2);
+}
+function grvForm() {
+  const S = GRV, el = $('#grvForm'); if (!el) return;
+  const num = (k, n, u, lo, hi, st) => '<label>' + n + ' <small class="mu">(' + u + ')</small><input type="number" data-k="' + k + '" min="' + lo + '" max="' + hi + '" step="' + st + '" value="' + S[k] + '"></label>';
+  el.innerHTML = '<div class="wdg">' + num('t', 'Plate thickness', 'mm', 3, 100, 1) + num('ang', 'V included angle', 'degrees', 30, 90, 5) + num('rf', 'Root face', 'mm', 0, 6, .5) + num('gap', 'Root gap', 'mm', 0, 6, .5) + num('r', 'U root radius', 'mm', 3, 12, 1) + num('beta', 'U side-wall angle', 'degrees each side', 5, 20, 1) + '</div>';
+  el.querySelectorAll('input[data-k]').forEach(i => i.oninput = () => { const v = +i.value; if (i.value !== '' && Number.isFinite(v) && v >= +i.min && v <= +i.max) { S[i.dataset.k] = v; i.classList.remove('bad'); grvOut(); } else i.classList.add('bad'); });
+  grvOut();
+}
+function grvOut() {
+  const S = GRV, out = $('#grvOut'); if (!out) return; const ks = Object.keys(GRV_KINDS), A = Object.fromEntries(ks.map(k => [k, grvArea(S, k)])), f1 = v => (+v.toFixed(v < 100 ? 1 : 0)).toLocaleString('en-IN');
+  const tmax = Math.max(60, Math.ceil(S.t * 1.25 / 10) * 10), ser = k => { const pts = []; for (let t = 4; t <= tmax; t += 1) pts.push([t, grvArea(S, k, t)]); return { pts, col: GRV_KINDS[k][1], w: 2.2, dash: GRV_KINDS[k][2] }; }, low = { sq: 'square butt', v: 'single-V', dv: 'double-V', u: 'single-U', du: 'double-U' };
+  const ymax = Math.max(...['v', 'dv', 'u', 'du'].map(k => grvArea(S, k, tmax)));
+  chart($('#grvCv'), { title: 'Groove area against plate thickness', xr: [0, tmax], yr: [0, niceTop(ymax * 1.05)], xl: 'plate thickness, mm', yl: 'groove cross-section, mm²', series: ['v', 'dv', 'u', 'du'].map(ser),
+    fg: (ctx, X, Y) => { ctx.strokeStyle = 'rgba(231,236,243,.5)'; ctx.setLineDash([3, 3]); ctx.beginPath(); ctx.moveTo(X(S.t), Y(0)); ctx.lineTo(X(S.t), Y(niceTop(ymax * 1.05))); ctx.stroke(); ctx.setLineDash([]);
+      ['v', 'dv', 'u', 'du'].forEach(k => { ctx.fillStyle = GRV_KINDS[k][1]; ctx.strokeStyle = '#0f131a'; ctx.lineWidth = 2; ctx.beginPath(); ctx.arc(X(S.t), Y(A[k]), 4.5, 0, 7); ctx.fill(); ctx.stroke(); });
+      ctx.font = '11px Segoe UI, sans-serif'; ctx.fillStyle = '#e7ecf3'; ctx.textAlign = 'right'; const ends = ['v', 'u', 'dv', 'du'].map(k => [k, Y(grvArea(S, k, tmax))]).sort((a, b) => a[1] - b[1]); let last = -99; // direct labels at the line ends, nudged apart
+      ends.forEach(([k, y]) => { const yy = Math.max(y - 5, last + 13); last = yy; ctx.fillText(low[k] + (GRV_KINDS[k][2].length ? ' (dashed)' : ''), X(tmax) - 5, yy); }); ctx.textAlign = 'left'; } });
+  grvDraw(A);
+  const prac = ['v', 'dv', 'u', 'du'], best = prac.reduce((b, k) => A[k] < A[b] ? k : b), one = A.u < A.v ? 'u' : 'v';
+  let cross = null; for (let t = 6; t <= 100; t += .5) if (grvArea(S, 'u', t) < grvArea(S, 'v', t)) { cross = t; break; }
+  out.innerHTML = '<table class="tbl"><tr><th>Preparation</th><th>Groove area</th><th>Weld metal per metre</th><th>Compared with single-V</th></tr>' + ks.map(k => '<tr><td><b>' + GRV_KINDS[k][0] + '</b></td><td>' + f1(A[k]) + ' mm²</td><td>' + (A[k] * 1.1 * 7.85e-3).toFixed(2) + ' kg</td><td>' + (k === 'v' || !(A.v > 0) ? '-' : Math.round(A[k] / A.v * 100) + '%') + '</td></tr>').join('') + '</table>' +
+    '<p>At ' + S.t + ' mm the least weld metal is needed by the <b>' + low[best] + '</b> preparation' + (best !== one ? '; welding from one side only, by the <b>' + low[one] + '</b>.' : '.') + (cross ? ' With these dimensions a single-U needs less weld metal than a single-V above about <b>' + cross + ' mm</b>.' : '') + '</p>' +
+    '<details class="comp"><summary>When each preparation is used</summary><ul>' + ks.map(k => '<li><b>' + GRV_KINDS[k][0] + ':</b> ' + GRV_USE[k] + '</li>').join('') + '</ul></details>' +
+    '<p class="mu"><small>Geometry only: weld metal per metre is the groove area plus 10% for reinforcement, for steel at 7.85 g/cm³. A square butt has the least metal but arc welding cannot penetrate thick plate without a groove. Less weld metal means less time, cost and distortion, but U preparations cost more to make. The thickness ranges are rules of thumb; the welding procedure (or ISO 9692-1) governs.</small></p>';
+}
+function grvDraw(A) { // the four grooves to the same scale
+  const cv = $('#grvSec'); if (!cv) return; const c = cv.getContext('2d'), S = GRV, W = cv.width, H = cv.height, ks = ['v', 'dv', 'u', 'du'], cw = W / 4, sc = Math.min((H - 50) / S.t, (cw - 24) / (S.t * 1.5 + 14)), f = Math.min(S.rf, S.t);
+  c.fillStyle = '#0f131a'; c.fillRect(0, 0, W, H); c.font = '600 12px Segoe UI, sans-serif'; c.textAlign = 'center';
+  const tv = Math.tan(S.ang * Math.PI / 360), tb = Math.tan(S.beta * Math.PI / 180);
+  ks.forEach((k, i) => {
+    const cx = cw * (i + .5), y0 = (H - 14 - S.t * sc) / 2 + 12, X = x => cx + x * sc, Y = y => y0 + y * sc, g = S.gap / 2;
+    c.fillStyle = '#7a8492'; c.fillRect(cx - cw / 2 + 8, Y(0), cw - 16, S.t * sc);
+    const groove = (top, Hh) => { // top = true: groove opens upward from the top face; a mirrored one opens downward from the bottom face
+      const yy = d => top ? Y(d) : Y(S.t - d); c.beginPath();
+      if (k === 'v' || k === 'dv') { c.moveTo(X(-g - Hh * tv), yy(0)); c.lineTo(X(-g), yy(Hh)); c.lineTo(X(g), yy(Hh)); c.lineTo(X(g + Hh * tv), yy(0)); }
+      else { const r = Math.min(S.r, Hh), up = Math.max(0, Hh - r); c.moveTo(X(-g - r - up * tb), yy(0)); c.lineTo(X(-g - r), yy(up)); for (let a = 0; a <= 12; a++) { const th = Math.PI / 2 * a / 12; c.lineTo(X(-g - r * Math.cos(th)), yy(up + r * Math.sin(th))); } for (let a = 12; a >= 0; a--) { const th = Math.PI / 2 * a / 12; c.lineTo(X(g + r * Math.cos(th)), yy(up + r * Math.sin(th))); } c.lineTo(X(g + r + up * tb), yy(0)); }
+      c.closePath(); c.fillStyle = '#ffb347'; c.fill(); };
+    const dbl = k === 'dv' || k === 'du', Hh = dbl ? (S.t - f) / 2 : S.t - f; groove(true, Hh); if (dbl) groove(false, Hh);
+    c.fillStyle = '#ffb347'; c.fillRect(X(-g), Y(0), Math.max(1, S.gap * sc), S.t * sc); // the root gap is filled too
+    c.fillStyle = '#e7ecf3'; c.fillText(GRV_KINDS[k][0], cx, 16); c.font = '11px Segoe UI, sans-serif'; c.fillStyle = '#c8d1dd'; c.fillText(Math.round(A[k]) + ' mm²', cx, H - 6); c.font = '600 12px Segoe UI, sans-serif';
+  });
+  c.textAlign = 'left';
+}
+function initGroove() { grvForm(); }
+/* ---------- Timed mock test, printable question paper with answer key, and formula sheet ---------- */
+const MOCK_SIZES = { '20': '20 questions in 20 minutes', '30': '30 questions in 30 minutes', '50': '50 questions in 50 minutes' }, MOCK_PASS = { '40': '40%', '50': '50%', '60': '60%', '70': '70%' };
+let MOCK = { on: false, n: 20, pass: 60, end: 0, t0: 0, h: 0, armed: false };
+const examBank = () => QUIZ.concat(COURSE.flatMap(lv => lv.lessons.flatMap(ls => ls.ask)));
+function mockHist() { // attempts kept on this computer: only numbers, checked every time they are read
+  const a = store.get('mock', []); return (Array.isArray(a) ? a : []).slice(-10).map(x => x && typeof x === 'object' ? { d: cleanNum(x.d, 0, 4e12, 0), n: cleanNum(x.n, 1, 50, 20) | 0, s: cleanNum(x.s, 0, 50, 0) | 0, t: cleanNum(x.t, 0, 3000, 0) | 0 } : null).filter(x => x && x.d > 0 && x.s <= x.n);
+}
+const mmss = s => { s = Math.max(0, Math.round(s)); return Math.floor(s / 60) + ':' + String(s % 60).padStart(2, '0'); };
+function mockPanel() {
+  const el = $('#mockCtl'); if (!el) return; const hist = mockHist();
+  const sel = (id, o, cur) => '<select class="inp" id="' + id + '">' + Object.entries(o).map(([k, v]) => '<option value="' + k + '"' + (String(cur) === k ? ' selected' : '') + '>' + v + '</option>').join('') + '</select>';
+  el.innerHTML = '<div class="bar2" style="flex-wrap:wrap"><label>Length ' + sel('mockN', MOCK_SIZES, MOCK.n) + '</label><label>Pass mark ' + sel('mockP', MOCK_PASS, MOCK.pass) + '</label><button class="btn go" id="mockStart">Start the timed test</button></div>' +
+    (hist.length ? '<table class="tbl" style="margin-top:10px"><tr><th>Earlier attempts on this computer</th><th>Score</th><th>Time used</th></tr>' + hist.slice().reverse().map(x => '<tr><td>' + esc(x.d ? new Date(x.d).toLocaleString() : '-') + '</td><td>' + x.s + ' / ' + x.n + ' (' + Math.round(x.s / x.n * 100) + '%)</td><td>' + mmss(x.t) + '</td></tr>').join('') + '</table>' : '');
+  $('#mockN').onchange = e => { if (own(MOCK_SIZES, e.target.value)) MOCK.n = +e.target.value; else e.target.value = String(MOCK.n); };
+  $('#mockP').onchange = e => { if (own(MOCK_PASS, e.target.value)) MOCK.pass = +e.target.value; else e.target.value = String(MOCK.pass); };
+  $('#mockStart').onclick = mockStart;
+}
+function mockShow(on) { // while a test runs, the ordinary ten-question quiz is hidden
+  for (const id of ['#quizCard', '#quizBody', '#mockCard', '#paperCard']) { const e = $(id); if (e) e.style.display = on ? 'none' : ''; }
+  $('#mockRun').style.display = on ? '' : 'none';
+}
+function mockStart() {
+  const bank = examBank(), n = Math.min(MOCK.n, bank.length), set = bank.map(q => [q, Math.random()]).sort((a, b) => a[1] - b[1]).slice(0, n).map(x => x[0]), body = $('#mockBody');
+  body.innerHTML = ''; set.forEach((q, i) => body.append(qCard(q, 'mk' + i, i + 1)));
+  MOCK.on = true; MOCK.armed = false; MOCK.t0 = Date.now(); MOCK.end = MOCK.t0 + n * 60000; MOCK.cnt = n; $('#mockRes').innerHTML = ''; mockShow(true);
+  $('#mockBar').style.display = ''; $('#mockSubmit').textContent = 'Submit the test'; $('#mockSubmit').onclick = () => mockSubmit(false); $('#mockBack').style.display = 'none';
+  body.onchange = mockTick; clearInterval(MOCK.h); MOCK.h = setInterval(mockTick, 1000); mockTick(); window.scrollTo(0, 0);
+}
+function mockTick() {
+  if (!MOCK.on) return; const left = (MOCK.end - Date.now()) / 1000, done = document.querySelectorAll('#mockBody .qz input:checked').length;
+  $('#mockT').textContent = mmss(left); $('#mockA').textContent = done + ' of ' + MOCK.cnt; $('#mockT').style.color = left < 60 ? 'var(--bd)' : '';
+  if (left <= 0) mockSubmit(true);
+}
+function mockSubmit(timeUp) {
+  if (!MOCK.on) return; const cards = [...document.querySelectorAll('#mockBody .qz')], open = cards.filter(c => !c.querySelector('input:checked')).length;
+  if (!timeUp && open && !MOCK.armed) { MOCK.armed = true; $('#mockSubmit').textContent = open + ' not answered - press again to submit'; return; } // no pop-up: a second press confirms
+  MOCK.on = false; clearInterval(MOCK.h); let s = 0; cards.forEach(c => { if (gradeCard(c)) s++; c.querySelectorAll('input').forEach(i => i.disabled = true); });
+  const n = cards.length, used = Math.min(n * 60, (Date.now() - MOCK.t0) / 1000), pc = Math.round(s / n * 100), ok = pc >= MOCK.pass;
+  const hist = mockHist(); hist.push({ d: Date.now(), n, s, t: Math.round(used) }); store.set('mock', hist.slice(-10));
+  $('#mockBar').style.display = 'none'; $('#mockBack').style.display = '';
+  $('#mockRes').innerHTML = '<div class="wdres ' + (ok ? 'ok' : 'no') + '">' + (timeUp ? 'Time is up. ' : '') + 'Score ' + s + ' / ' + n + ' (' + pc + '%) in ' + mmss(used) + ' - ' + (ok ? 'passed' : 'below') + ' the pass mark of ' + MOCK.pass + '%</div><p class="mu">The correct answer and an explanation are shown under every question below.</p>';
+  window.scrollTo(0, 0);
+}
+function mockBack() { MOCK.on = false; clearInterval(MOCK.h); $('#mockBody').innerHTML = ''; $('#mockRes').innerHTML = ''; mockShow(false); mockPanel(); }
+
+/* ---- question paper for the instructor: the paper number fixes the questions, so the same paper can be printed again ---- */
+function paperSet(n, seed) {
+  let x = (seed * 2654435761) >>> 0 || 1; const rnd = () => { x ^= x << 13; x >>>= 0; x ^= x >>> 17; x ^= x << 5; x >>>= 0; return x / 4294967296; };
+  const bank = examBank(), pick = bank.map(q => [q, rnd()]).sort((a, b) => a[1] - b[1]).slice(0, Math.min(n, bank.length)).map(v => v[0]);
+  return pick.map(q => { const o = q[1].map((t, k) => [t, k, rnd()]).sort((a, b) => a[2] - b[2]); return { q: q[0], opts: o.map(v => v[0]), ans: o.findIndex(v => v[1] === q[2]), why: q[3] }; });
+}
+function printPaper() {
+  const n = cleanNum($('#paperN').value, 5, 50, 20) | 0, seed = cleanNum($('#paperNo').value, 1, 999, 1) | 0, set = paperSet(n, seed), L = 'abcd';
+  const w = window.open('', '_blank'); if (!w) { toast('Allow pop-ups for this page to print the question paper'); return; }
+  const qs = set.map((s, i) => '<div class="q"><b>' + (i + 1) + '.</b> ' + s.q + '<div class="o">' + s.opts.map((o, k) => '<span>(' + L[k] + ') ' + o + '</span>').join('') + '</div></div>').join('');
+  const key = '<table><tr><th>Q</th><th>Answer</th><th>Why</th></tr>' + set.map((s, i) => '<tr><td>' + (i + 1) + '</td><td><b>(' + L[s.ans] + ')</b> ' + s.opts[s.ans] + '</td><td>' + s.why + '</td></tr>').join('') + '</table>';
+  w.document.write('<!DOCTYPE html><html><head><meta charset="utf-8"><title>WeldLab question paper ' + seed + '</title><style>body{font:13px/1.45 Segoe UI,Arial,sans-serif;color:#111;margin:24px;max-width:900px}h1{font-size:20px;margin:0 0 4px}h2{font-size:15px;border-bottom:2px solid #f0a000;padding-bottom:3px;margin:18px 0 8px}.q{margin:10px 0;break-inside:avoid}.o{display:grid;grid-template-columns:1fr 1fr;gap:2px 18px;margin:4px 0 0 18px}table{border-collapse:collapse;width:100%}td,th{border:1px solid #ccc;padding:4px 8px;text-align:left;vertical-align:top}th{background:#f3f3f3}.hd{display:flex;gap:26px;flex-wrap:wrap;margin:10px 0}.key{break-before:page}</style></head><body>' +
+    '<h1>Welding technology - objective test</h1><small>WeldLab question paper no. ' + seed + ' &middot; ' + set.length + ' questions &middot; 1 mark each &middot; suggested time ' + set.length + ' minutes</small>' +
+    '<div class="hd"><span>Name: ______________________</span><span>Roll no.: __________</span><span>Date: __________</span><span>Marks: ______ / ' + set.length + '</span></div><p>Choose the one best answer for each question.</p>' + qs +
+    '<div class="key"><h2>Answer key for the instructor - paper no. ' + seed + '</h2>' + key + '</div></body></html>');
+  w.document.close(); setTimeout(() => { try { w.focus(); w.print(); } catch (e) { } }, 500);
+}
+
+/* ---- formula sheet ---- */
+const FORMULAS = [
+  ['Heat', 'Arc energy', 'E = V × I × 60 / (1000 × S)', 'kJ/mm; V volts, I amperes, S travel speed in mm/min'],
+  ['Heat', 'Heat input', 'Q = k × E', 'k (EN 1011-1): 1.0 submerged arc; 0.8 stick, MIG/MAG and flux-cored; 0.6 TIG'],
+  ['Heat', 'Resistance welding heat', 'H = I² × R × t', 'joules; R contact resistance in ohms, t time in seconds'],
+  ['Power source', 'Usual arc voltage (IEC 60974-1 load line)', 'stick U = 20 + 0.04 I;  MIG/MAG U = 14 + 0.05 I;  TIG U = 10 + 0.04 I', 'volts, with I in amperes'],
+  ['Power source', 'Straight-line drooping source and arc', 'V = V0 (1 - I / Isc);  arc V = A + B l', 'V0 open-circuit voltage, Isc short-circuit current, l arc length'],
+  ['Power source', 'Maximum arc power (straight-line source)', 'at V = V0 / 2 and I = Isc / 2;  P max = V0 × Isc / 4', ''],
+  ['Power source', 'Duty cycle at another current', 'X2 = X1 × (I1 / I2)²', 'I² × duty cycle stays constant; never more than 100%'],
+  ['Power source', 'MIG wire melting rate', 'MR = a I + b L I²', 'L wire stick-out; a and b depend on the wire'],
+  ['Metallurgy', 'Carbon equivalent (IIW)', 'CE = C + Mn/6 + (Cr + Mo + V)/5 + (Ni + Cu)/15', 'weight %; higher CE needs more preheat'],
+  ['Metallurgy', 'Carbon equivalent CET (EN 1011-2 method B)', 'CET = C + (Mn + Mo)/10 + (Cr + Cu)/20 + Ni/40', 'weight %'],
+  ['Metallurgy', 'Cracking parameter (Ito-Bessyo)', 'Pcm = C + Si/30 + (Mn + Cu + Cr)/20 + Ni/60 + Mo/15 + V/10 + 5B', 'weight %; for low-carbon steels'],
+  ['Metallurgy', 'Dilution', 'D = melted base metal / total weld metal × 100%', 'weld metal composition = (1 - D) × filler + D × base metal'],
+  ['Metallurgy', 'Schaeffler equivalents', 'Cr eq = Cr + Mo + 1.5 Si + 0.5 Nb;  Ni eq = Ni + 30 C + 0.5 Mn', 'weight %'],
+  ['Metallurgy', 'Thermit reaction', '8 Al + 3 Fe₃O₄ → 9 Fe + 4 Al₂O₃ + heat', ''],
+  ['Strength', 'Fillet weld throat', 'a = 0.707 × z', 'equal-leg fillet with leg length z'],
+  ['Strength', 'Load on a fillet weld', 'P = 0.707 × z × L × allowable stress', 'shear stress for a parallel fillet, tensile for a transverse fillet; L weld length'],
+  ['Strength', 'Load on a full-penetration butt weld', 'P = t × L × allowable tensile stress', 't plate thickness, L weld length'],
+  ['Workshop', 'Weld metal needed', 'mass = cross-section area × length × density', 'steel 7.85 g/cm³; add about 10% for reinforcement'],
+  ['Workshop', 'Single-V groove area', 'A = gap × t + (t - root face)² × tan(angle / 2)', 'angle = included angle of the V'],
+  ['Workshop', 'Deposition efficiency', 'weld metal deposited / electrode or wire used', 'about 60% stick, 85% flux-cored, 95% solid wire'],
+  ['Workshop', 'Stick electrode current (rule of thumb)', 'about 40 A per mm of core wire diameter', 'working range roughly 30 to 50 A per mm; check the packet'],
+  ['Workshop', 'Gas cylinder contents', 'litres of gas = water capacity (L) × pressure (bar)', 'arc time = contents / flow rate; 1 kg of liquid CO₂ gives about 543 L'],
+  ['Workshop', 'Voltage drop in welding cables', 'ΔV = I × 0.0172 × L / A', 'copper; L total cable length in m, A in mm²'],
+  ['Workshop', 'Brazing or soldering', 'filler melts above 450 °C: brazing; below 450 °C: soldering', 'the base metal does not melt in either'] ];
+function formulaTable() { let g = ''; return '<table class="tbl"><tr><th>Quantity</th><th>Formula</th><th>Notes and units</th></tr>' + FORMULAS.map(f => (f[0] !== g ? (g = f[0], '<tr><th colspan="3">' + esc(g) + '</th></tr>') : '') + '<tr><td>' + esc(f[1]) + '</td><td><b>' + esc(f[2]) + '</b></td><td class="mu">' + esc(f[3]) + '</td></tr>').join('') + '</table>'; }
+function printFormulas() {
+  const w = window.open('', '_blank'); if (!w) { toast('Allow pop-ups for this page to print the formula sheet'); return; }
+  w.document.write('<!DOCTYPE html><html><head><meta charset="utf-8"><title>WeldLab formula sheet</title><style>body{font:12.5px/1.4 Segoe UI,Arial,sans-serif;color:#111;margin:22px;max-width:920px}h1{font-size:19px;margin:0 0 8px}table{border-collapse:collapse;width:100%}td,th{border:1px solid #ccc;padding:4px 8px;text-align:left;vertical-align:top}th{background:#f3f3f3}.mu{color:#444}</style></head><body><h1>Welding formula sheet</h1>' + formulaTable() +
+    '<p><small>From the WeldLab welding simulator. Rules of thumb are starting points only; the welding procedure specification and the consumable maker\'s data govern real work.</small></p></body></html>');
+  w.document.close(); setTimeout(() => { try { w.focus(); w.print(); } catch (e) { } }, 500);
+}
+function initExam() {
+  mockPanel(); const b = $('#mockBack'); if (b) b.onclick = mockBack; const p = $('#btnPaper'); if (p) p.onclick = printPaper;
+  const fs = $('#fsBody'); if (fs) fs.innerHTML = formulaTable(); const fp = $('#btnFormulas'); if (fp) fp.onclick = printFormulas;
+}
 /* ---------- Welding positions trainer: plate and pipe positions with their AWS / ASME and ISO 6947 codes ---------- */
 // Codes: ISO 6947 (PA ... PJ, H-L045, J-L045) and the AWS / ASME test-position numbers (1G ... 6G, 1F ... 4F).
 const POSN = [
@@ -5425,7 +5595,7 @@ stg.addEventListener('click', pinAt);
 $('#manual').onchange = e => { stg.style.touchAction = e.target.checked ? 'none' : ''; };
 $('#lightbox').onclick = e => { if (e.target.id === 'lightbox') e.target.classList.remove('on'); };
 document.addEventListener('keydown', e => { if (e.key === 'Escape') $('#lightbox').classList.remove('on'); });
-initExtras(); build(); refresh(); renderLog(); renderLabs(); renderGallery(); initCourse(); initAssign(); initTools(); initInspect(); initFeatures(); initCases(); initSound(); initWT(); initSpot(); initDecoder(); initDesign(); initSchaeffler(); initArcLab(); initWorkshop(); initXfer(); initProcLib(); initPos(); initStudies(); initAL(); $('#save3d').onclick = save3DPicture; $('#saveRT').onclick = saveRTPicture; $('#spotJump').onclick = e => { e.preventDefault(); $('#spotCard').scrollIntoView({ behavior: 'smooth' }); }; $('#btnCmp').onclick = compareProcs; renderSafety(); expSetup(false); showTab('sim');
+initExtras(); build(); refresh(); renderLog(); renderLabs(); renderGallery(); initCourse(); initAssign(); initTools(); initInspect(); initFeatures(); initCases(); initSound(); initWT(); initSpot(); initDecoder(); initDesign(); initSchaeffler(); initArcLab(); initWorkshop(); initXfer(); initProcLib(); initGroove(); initExam(); initPos(); initStudies(); initAL(); $('#save3d').onclick = save3DPicture; $('#saveRT').onclick = saveRTPicture; $('#spotJump').onclick = e => { e.preventDefault(); $('#spotCard').scrollIntoView({ behavior: 'smooth' }); }; $('#btnCmp').onclick = compareProcs; renderSafety(); expSetup(false); showTab('sim');
 
 </script>
 </body>
