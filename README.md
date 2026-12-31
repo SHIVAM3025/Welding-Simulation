@@ -6,7 +6,8 @@ A welding simulator for students and instructors that runs in a web browser. Set
 
 ## What you can do
 
-- **Weld:** choose the process, materials, joint type and dimensions, then set the parameters and run the weld. You can also weld by hand with the mouse and get a score for steadiness. A workshop check warns when a setting is outside normal practice. For MIG/MAG, a panel names the metal transfer mode (short-circuiting, globular, spray or pulsed), shows it in slow motion and marks your setting on a current-voltage map.
+- **Start quickly:** Run weld, Instant result and Suggest stay in a bar at the top of the Simulator, with the score of the last weld and a list for jumping to any part of the page. The **Help** button shows the first steps and a one-minute tour. An animated weld is timed by the clock (about six seconds, longer only on a very slow computer) and can be skipped. The layout adapts to laptops, projectors, tablets and phones.
+- **Weld:** choose the process, materials, joint type and dimensions, then set the parameters and run the weld. You can also weld by hand with the mouse and get a score for steadiness. A workshop check warns when a setting is outside normal practice. For MIG/MAG, a line above the weld view names the metal transfer mode (short-circuiting, globular, spray or pulsed); open it to see the transfer in slow motion and your setting on a current-voltage map.
 - **Read the result:** see the weld quality report, with a cause and a cure for each defect, plus the cross-section, the process window and the thermal cycles. Click anywhere on the plate to read its temperature.
 - **Inspect:** rotate the joint in 3D and cut it open. Try simulated X-ray, ultrasonic, dye penetrant and magnetic particle tests.
 - **Break it:** run tensile, bend and fatigue tests.
