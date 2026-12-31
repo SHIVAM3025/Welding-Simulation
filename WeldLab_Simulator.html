@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <!-- Security policy: only the script in this file may run, and it may not send data anywhere. If you edit the script, update the sha256 value below (or the page will not start). -->
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-HmxkbTYvGqOo8OaIQl59WIGOpjv/FbrWYFtsBZ40BsM='; style-src 'unsafe-inline'; img-src 'self' file: data: blob: https://commons.wikimedia.org https://upload.wikimedia.org; connect-src 'none'; font-src 'none'; media-src 'none'; object-src 'none'; frame-src 'none'; worker-src 'none'; base-uri 'none'; form-action 'none'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-eWviZL5UALel8mUneOTX+2Y3gGIvqUeeZTV12KvPmgs='; style-src 'unsafe-inline'; img-src 'self' file: data: blob: https://commons.wikimedia.org https://upload.wikimedia.org; connect-src 'none'; font-src 'none'; media-src 'none'; object-src 'none'; frame-src 'none'; worker-src 'none'; base-uri 'none'; form-action 'none'">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>WeldLab - Virtual Welding Simulator</title>
 <style>
@@ -40,7 +40,7 @@ canvas{display:block;width:100%;height:auto;border-radius:7px;background:#0b0e13
 .dial{width:104px;height:104px;border-radius:50%;display:grid;place-items:center;flex:none} .dial>div{width:82px;height:82px;border-radius:50%;background:var(--p1);display:grid;place-content:center;text-align:center} .dial b{font-size:30px;line-height:1} .dial span{font-size:11px;color:var(--mu)}
 .grade{font-size:19px;font-weight:700}
 #metrics{display:grid;grid-template-columns:repeat(auto-fill,minmax(170px,1fr));gap:8px;margin-top:12px}
-.met{background:var(--p2);border-radius:8px;padding:8px 10px} .met span{display:block;font-size:11.5px;color:var(--mu)} .met b{font-size:16px;font-variant-numeric:tabular-nums} .met i{display:block;font-style:normal;font-size:11px;color:#6f7d91;line-height:1.3;margin-top:2px}
+.met{background:var(--p2);border-radius:8px;padding:8px 10px} .met span{display:block;font-size:11.5px;color:var(--mu)} .met b{font-size:16px;font-variant-numeric:tabular-nums} .met i{display:block;font-style:normal;font-size:11px;color:var(--mu);line-height:1.3;margin-top:2px}
 .def{border-left:4px solid var(--bd);background:var(--p2);border-radius:0 8px 8px 0;padding:8px 11px;margin-bottom:8px} .def.wn{border-color:var(--wn)} .def.in{border-color:var(--in)}
 .def p{margin:3px 0;font-size:13px;color:#c3ccd8} .def u{text-decoration:none;color:var(--mu);font-weight:600}
 .dh{display:flex;align-items:center;gap:10px} .dh b{flex:1} .dh em{font-style:normal;font-size:11px;color:var(--mu);width:58px;text-align:right}
@@ -63,7 +63,7 @@ b.ok{color:var(--ok)} b.wn{color:var(--wn)} b.bd{color:var(--bd)}
 .prow{display:flex;flex-wrap:wrap;gap:6px 26px}
 #lightbox{position:fixed;inset:0;background:#000c;display:none;place-items:center;z-index:20;padding:20px} #lightbox.on{display:grid}
 .lbbox{background:var(--p1);border:1px solid var(--ln);border-radius:10px;padding:14px;max-width:min(1000px,94vw);max-height:94vh;overflow:auto} .lbbox img,.lbbox .noimg{max-width:100%;max-height:66vh;display:block;margin:0 auto 10px;border-radius:6px} .lbbox .noimg{min-height:200px}
-.tbl th,.tbl td{white-space:nowrap} .heat td{text-align:center;border:1px solid var(--bg);min-width:52px;font-size:12px}
+#insTable .tbl th,#insTable .tbl td,#insAsg .tbl th,#insAsg .tbl td,.tbl td.nw,.tbl th.nw{white-space:nowrap} .heat td{text-align:center;border:1px solid var(--bg);min-width:52px;font-size:12px}
 #insDrop{border:2px dashed var(--ln);border-radius:10px;padding:18px;text-align:center;margin:10px 0;color:var(--mu)} #insDrop.on{border-color:var(--ac);color:var(--tx)}
 .cstrip{display:flex;height:16px;border-radius:4px;overflow:hidden;border:1px solid var(--ln)} .cstrip i{flex:1}
 #utAng .btn,#utSideB .btn,#mtDirB .btn,#inspTabs .btn{padding:6px 12px}
@@ -123,15 +123,97 @@ details.lesson>summary p{margin:0} details.lesson[open]>summary{border-bottom:1p
 .mockbar{position:sticky;bottom:0;z-index:6;display:flex;gap:18px;align-items:center;justify-content:center;flex-wrap:wrap;padding:10px 14px;margin-top:10px;background:var(--p2);border:1px solid var(--ln);border-radius:10px 10px 0 0;font-size:14px} #mockT{font-size:18px;font-variant-numeric:tabular-nums}
 #xferCard{border-radius:9px;padding:10px 13px;margin-top:8px;font-size:12.5px;border:1px solid var(--ln);background:var(--p2);display:flex;gap:16px;flex-wrap:wrap;align-items:flex-start} #xferTxt{flex:1 1 340px;min-width:0} .xfclose{display:flex;flex-direction:column;align-items:center;gap:4px;width:150px} #xferAnim{border-radius:8px} #xferCv{width:420px;max-width:100%;height:auto;border-radius:8px;cursor:crosshair} .schtbl input{width:64px} #schCv{cursor:crosshair} #plTxt p{margin:6px 0}
 #inCheck{border-radius:9px;padding:7px 13px;margin-top:8px;font-size:12.5px;border:1px solid var(--ln);background:var(--p2)} #inCheck.wn{border-color:#8a6d1f;background:#211b0c} #inCheck.ok b{color:var(--ok)} #inCheck.wn b{color:var(--wn)}
+
+/* layout safety: nothing may push the page wider than the screen; wide tables and charts scroll inside their own card */
+main>section,.card,.theory>*,.cols>*,.two>*,#tab-sim>*,#work>*,#results>*{min-width:0}
+.card{overflow-x:auto}
+canvas{max-width:100%;height:auto}
+.two{grid-template-columns:repeat(auto-fit,minmax(min(360px,100%),1fr))}
+.cols{grid-template-columns:repeat(auto-fit,minmax(min(310px,100%),1fr))}
+
+/* ---- easier to use: action bar, help, phone and small-laptop layout ---- */
+a{color:var(--in)}
+:root{--hh:46px;--rb:52px}
+header{gap:14px}
+.brand{white-space:nowrap}
+#btnHelp{margin-left:auto;white-space:nowrap;padding:6px 12px}
+@media(max-width:1750px){.brand small{display:none}}
+@media(max-width:1500px){nav button{padding:7px 8px;font-size:13px} header{padding:8px 12px;gap:10px}}
+#runBar{grid-column:1/-1;position:sticky;top:var(--hh);z-index:4;display:flex;flex-wrap:wrap;align-items:center;gap:8px;background:var(--bg);margin:-14px -16px 0;padding:9px 16px;border-bottom:1px solid var(--ln);box-shadow:0 6px 10px -8px #000}
+#runBar #status{flex:1 1 220px;min-width:0;margin:0;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
+#runBar .btn{white-space:nowrap}
+#runBar.man #status{display:block;overflow:visible} /* the manual-torch instructions are shown in full */
+#jumpSel{width:auto;margin:0;max-width:190px;padding:8px 7px}
+.rchip{font:inherit;font-weight:700;border-radius:999px;padding:7px 14px;border:1px solid var(--ok);color:var(--ok);background:#35c98a1c;cursor:pointer;white-space:nowrap}
+.rchip.wn{border-color:var(--wn);color:var(--wn);background:#f2a51f1c} .rchip.bd{border-color:var(--bd);color:var(--bd);background:#f0525c1c}
+aside{top:calc(var(--hh) + var(--rb) + 12px);max-height:calc(100vh - var(--hh) - var(--rb) - 24px)}
+/* boxes and lists in a row keep the width they were given (a blanket minimum of 220 px used to push them onto separate lines) */
+.inp{min-width:0} input.inp:not([type=number]):not([style*="width"]),textarea.inp{min-width:min(220px,100%)}
+.bar2 select{width:auto;margin-top:0;max-width:100%}
+.two{grid-template-columns:repeat(auto-fit,minmax(min(470px,100%),1fr))}
+.card:has(>div:only-child:empty){display:none}
+#cmpCard:has(table){grid-column:1/-1}
+#stage,#results,#section,#expCv,#mapCard,#view3d,#rtCard,#tensile,#controls,#welcome,#defects,#jobCard{scroll-margin-top:calc(var(--hh) + var(--rb) + 14px)}
+#resNote{border:1px dashed var(--ln);border-radius:9px;padding:9px 13px;color:var(--mu);font-size:13px}
+#resNote b{color:var(--tx)}
+.grp>h3{cursor:pointer;display:flex;justify-content:space-between;align-items:center;margin:-11px -13px 0;padding:11px 13px 8px;user-select:none}
+.grp>h3:after{content:"\25BE";font-size:13px;color:var(--mu)}
+.grp.shut>h3{padding-bottom:11px} .grp.shut>h3:after{content:"\25B8"} .grp.shut>:not(h3){display:none}
+.grp>h3:focus-visible,.xfT:focus-visible{outline:2px solid var(--in);outline-offset:-2px}
+#xferCard.min{display:block;padding:9px 14px} #xferCard.min .xfclose,#xferCard.min .mapwrap,#xferCard.min #xferTxt>p{display:none}
+#xferCard.min #xferTxt h3{margin:0!important}
+.xfT{margin-left:10px;font:inherit;font-size:12px;letter-spacing:0;text-transform:none;font-weight:600;background:var(--p2);color:var(--tx);border:1px solid var(--ln);border-radius:6px;padding:3px 10px;cursor:pointer}
+#welcome{border-color:var(--ac);grid-column:1/-1}
+#welcome ol{margin:6px 0 10px;padding-left:22px;display:grid;gap:5px} #welcome .tabs{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(250px,100%),1fr));gap:4px 18px;margin:8px 0 2px;padding:0;list-style:none;font-size:13px;color:var(--mu)} #welcome .tabs b{color:var(--tx)}
+#toTop{position:fixed;right:20px;bottom:16px;z-index:8;display:none;padding:7px 12px;box-shadow:0 2px 10px #000a}
+#toast{bottom:64px}
+#toTop.on{display:block}
+#tourBlock{position:fixed;inset:0;z-index:20}
+#tourRing{position:fixed;z-index:21;border:2px solid var(--ac);border-radius:9px;box-shadow:0 0 0 9999px rgba(4,6,9,.72);pointer-events:none;transition:all .18s}
+#tourBox{position:fixed;z-index:22;width:min(340px,calc(100vw - 24px));background:var(--p1);border:1px solid var(--ac);border-radius:10px;padding:13px 15px;box-shadow:0 8px 30px #000}
+#tourBox h4{margin:0 0 6px} #tourBox p{margin:0 0 10px;font-size:13.5px} #tourBox .bar2{margin:0;justify-content:space-between} #tourBox small{color:var(--mu)}
+@media(max-width:1300px){#runBar .lg{display:none} #runBar #status{flex-basis:150px}}
+@media(max-width:1180px){header{position:static}}
+@media(max-width:900px){
+  header{position:static;flex-wrap:wrap;padding:8px 10px;gap:8px}
+  nav{order:3;flex:1 1 100%;flex-wrap:nowrap;overflow-x:auto;scrollbar-width:thin;padding-bottom:4px;-webkit-overflow-scrolling:touch}
+  nav button{flex:none;white-space:nowrap;padding:9px 12px;font-size:13.5px}
+  main>section{padding:12px 10px 40px}
+  aside{position:static;max-height:none;overflow:visible}
+  #runBar{margin:-12px -10px 0;padding:8px 10px;gap:6px}
+  #runBar .lg{display:none} #runBar .btn{padding:9px 12px} #runBar .btn.go{padding:9px 16px}
+  #runBar #status{flex:1 1 0;order:8;-webkit-line-clamp:3;font-size:12.5px}
+  #runBar .rchip{order:8;flex:1 1 0;min-width:0;overflow:hidden;text-overflow:ellipsis;padding:8px 10px}
+  #runBar.has #status{display:none}
+  #runBar.man #status{flex-basis:100%;order:10}
+  #jumpSel{order:9;max-width:128px}
+  #runBar:after{content:"";order:7;flex-basis:100%;height:0}
+  .card{padding:11px 11px}
+  #toTop{right:10px;bottom:10px} #toast{right:10px;bottom:58px;max-width:calc(100vw - 20px)}
+}
+@media(max-width:600px) and (orientation:portrait){.rot{display:block!important}}
+@media(pointer:coarse){.btn,select,.inp,nav button{min-height:38px} input[type=checkbox],input[type=radio]{min-width:18px;min-height:18px} input[type=range]{min-height:26px}}
+@media print{#runBar,#toTop,#btnHelp,#welcome,#resNote{display:none!important}}
 </style>
 </head>
 <body>
 <header>
   <div class="brand"><i></i>Weld<span>Lab</span><small>Virtual welding simulator - works offline</small></div>
   <nav><button data-tab="sim">Simulator</button><button data-tab="course">Course</button><button data-tab="photos">Real photos</button><button data-tab="labs">Guided labs</button><button data-tab="cases">Case files</button><button data-tab="wt">Welder test</button><button data-tab="theory">Theory and defects</button><button data-tab="design">Design tools</button><button data-tab="auto"><span id="alDot" class="aldot"></span>Auto lab</button><button data-tab="quiz">Quiz</button><button data-tab="log">Run log</button><button data-tab="ins">Instructor</button></nav>
+  <button id="btnHelp" class="btn" title="How to use WeldLab: the first steps and a short tour">? Help</button>
 </header>
 <main>
 <section id="tab-sim">
+  <div id="runBar">
+    <button class="btn go" id="btnRun">&#9654; Run weld</button>
+    <button class="btn" id="btnFast" title="Skip the animation and show the finished weld at once">Instant<span class="lg"> result</span></button>
+    <button class="btn" id="btnSug" title="Fill in sensible current, voltage and speed for this joint">Suggest<span class="lg"> starting parameters</span></button>
+    <button class="btn" id="btnReset" title="Back to the starting joint and settings">Reset</button>
+    <span id="status"></span>
+    <button class="rchip" id="resChip" style="display:none" title="Go to the weld quality report"></button>
+    <select id="jumpSel" aria-label="Jump to a part of this page"></select>
+  </div>
+  <div id="welcome" class="card" style="display:none"></div>
   <aside id="controls"></aside>
   <div id="work">
     <div id="labBanner" style="display:none"></div>
@@ -144,14 +226,10 @@ details.lesson>summary p{margin:0} details.lesson[open]>summary{border-bottom:1p
     <div class="card">
       <h3 id="stageTitle">Plan view</h3>
       <canvas id="stage" width="1100" height="540"></canvas>
+      <p class="mu rot" style="display:none;margin:6px 0 0">Small screen: turn the phone sideways for a larger weld view.</p>
       <div class="bar2">
-        <button class="btn go" id="btnRun">&#9654; Run weld</button>
-        <button class="btn" id="btnFast">Instant result</button>
-        <button class="btn" id="btnSug">Suggest starting parameters</button>
-        <button class="btn" id="btnReset">Reset</button>
         <label class="row chk" style="margin:0" title="For stick, MIG, TIG, plasma and gas welding"><input type="checkbox" id="manual"><span class="lab">Manual torch: weld with the mouse</span></label>
         <span class="sndbox"><label class="chk" title="Arc sound during welding"><input type="checkbox" id="soundOn"> Arc sound</label><input type="range" id="soundVol" min="0" max="100" title="Volume"><button class="btn" id="btnListen" title="Hear the arc for the current settings">Listen</button></span>
-        <span id="status"></span>
       </div>
       <div id="live"></div>
       <p class="mu" id="soundTxt" style="margin:4px 0 0"></p>
@@ -165,30 +243,35 @@ details.lesson>summary p{margin:0} details.lesson[open]>summary{border-bottom:1p
     </div>
     <div class="two">
       <div class="card"><h3>Experiment: change one setting, plot the result</h3>
-          <div class="bar2" style="margin:0 0 8px;flex-wrap:wrap"><select class="inp" id="expVar"></select><span class="mu">from</span><input class="inp" id="expLo" type="number" style="width:84px"><span class="mu">to</span><input class="inp" id="expHi" type="number" style="width:84px"><span class="mu">welds</span><input class="inp" id="expN" type="number" min="3" max="15" value="9" style="width:60px"></div>
-          <div class="bar2" style="margin:0 0 8px;flex-wrap:wrap"><span class="mu">plot</span><select class="inp" id="expOut"></select><button class="btn go" id="btnExp">Run the experiment</button><button class="btn" id="btnExpCSV">Export CSV</button><span class="mu" id="expMsg"></span></div>
+          <div class="bar2" style="margin:0 0 8px;flex-wrap:wrap"><select class="inp" id="expVar" aria-label="Setting to vary"></select><span class="mu">from</span><input class="inp" id="expLo" aria-label="Lowest value" type="number" style="width:84px"><span class="mu">to</span><input class="inp" id="expHi" aria-label="Highest value" type="number" style="width:84px"><span class="mu">welds</span><input class="inp" id="expN" aria-label="Number of welds" type="number" min="3" max="15" value="9" style="width:60px"></div>
+          <div class="bar2" style="margin:0 0 8px;flex-wrap:wrap"><span class="mu">plot</span><select class="inp" id="expOut" aria-label="Result to plot"></select><button class="btn go" id="btnExp">Run the experiment</button><button class="btn" id="btnExpCSV">Export CSV</button><span class="mu" id="expMsg"></span></div>
           <canvas id="expCv" width="640" height="300"></canvas><div id="expTxt" style="margin-top:8px"><p class="mu">The simulator welds the joint several times, changing only the chosen setting, and plots what happens. Use it like a real parameter study, without the scrap.</p></div></div>
       <div class="card" id="cmpCard"><h3>Which process suits this joint?</h3><div class="bar2" style="margin:0 0 8px"><button class="btn go" id="btnCmp">Compare all seam processes</button><span class="mu" id="cmpMsg"></span></div><div id="cmpTxt"><p class="mu">Keeps your materials, thickness and joint, tunes each process automatically and compares quality, heat, distortion, time and cost. Takes a few seconds.</p></div></div>
     </div>
     <div class="two">
       <div class="card" id="mapCard"><h3>Operating window: two settings at once</h3>
-        <div class="bar2" style="margin:0 0 8px;flex-wrap:wrap"><select class="inp" id="mapX"></select><span class="mu">against</span><select class="inp" id="mapY"></select></div>
-        <div class="bar2" style="margin:0 0 8px;flex-wrap:wrap"><span class="mu">colour</span><select class="inp" id="mapOut"></select><span class="mu">grid</span><input class="inp" id="mapN" type="number" min="4" max="14" value="9" style="width:60px"><button class="btn go" id="btnMap">Make the map</button><button class="btn" id="btnMapCSV">Export CSV</button><span class="mu" id="mapMsg"></span></div>
+        <div class="bar2" style="margin:0 0 8px;flex-wrap:wrap"><select class="inp" id="mapX" aria-label="Setting on the horizontal axis"></select><span class="mu">against</span><select class="inp" id="mapY" aria-label="Setting on the vertical axis"></select></div>
+        <div class="bar2" style="margin:0 0 8px;flex-wrap:wrap"><span class="mu">colour</span><select class="inp" id="mapOut" aria-label="Result shown by colour"></select><span class="mu">grid</span><input class="inp" id="mapN" aria-label="Grid size" type="number" min="4" max="14" value="9" style="width:60px"><button class="btn go" id="btnMap">Make the map</button><button class="btn" id="btnMapCSV">Export CSV</button><span class="mu" id="mapMsg"></span></div>
         <div class="mapwrap"><canvas id="mapCv" width="640" height="420"></canvas><div id="mapTip"></div></div><p class="mu" id="mapStale" style="display:none">Other settings have changed since this map was made: make it again.</p>
         <div id="mapTxt" style="margin-top:8px"><p class="mu">Welds every combination of two settings, each from 60% to 140% of its present value, and colours the result. The green outline shows the operating window - every combination that gives a sound weld. A wide window means a forgiving procedure.</p></div></div>
       <div class="card" id="mcCard"><h3>Production variation: what if the settings drift?</h3>
         <p class="mu" style="margin:0 0 8px">In a workshop the current, voltage, speed and fit-up are never exactly the set values. Enter how much each one wanders (the range that holds 95% of welds) and the simulator makes that many welds with random variations.</p>
         <div id="mcVars" class="wdg"></div>
-        <div class="bar2" style="margin:8px 0;flex-wrap:wrap"><span class="mu">welds</span><input class="inp" id="mcN" type="number" min="20" max="400" value="100" style="width:70px"><span class="mu">sample no.</span><input class="inp" id="mcSeed" type="number" min="1" max="999999999" value="1" style="width:90px"><button class="btn go" id="btnMC">Run the study</button><button class="btn" id="btnMCCSV">Export CSV</button><span class="mu" id="mcMsg"></span></div>
+        <div class="bar2" style="margin:8px 0;flex-wrap:wrap"><span class="mu">welds</span><input class="inp" id="mcN" aria-label="Number of welds to simulate" type="number" min="20" max="400" value="100" style="width:70px"><span class="mu">sample no.</span><input class="inp" id="mcSeed" aria-label="Random seed" type="number" min="1" max="999999999" value="1" style="width:90px"><button class="btn go" id="btnMC">Run the study</button><button class="btn" id="btnMCCSV">Export CSV</button><span class="mu" id="mcMsg"></span></div>
         <canvas id="mcCv" width="640" height="260"></canvas><p class="mu" id="mcStale" style="display:none">Settings have changed since this study was run: run it again.</p><div id="mcTxt" style="margin-top:8px"></div></div>
     </div>
+    <div id="resNote" style="display:none"></div>
     <div id="results" class="stale">
       <div class="card"><h3>Weld quality report</h3><div id="score"><p class="mu">Run a weld to see the report.</p></div>
         <div class="bar2"><button class="btn" id="btnPin">Pin this result for comparison</button><input id="stuName" class="inp" placeholder="Student name / roll number"><button class="btn" id="btnReport">Print lab report</button><button class="btn" id="btnWPS">Print pWPS</button></div>
         <div id="metrics"></div></div>
+      <div class="two">
+        <div class="card"><h3>Defects and diagnosis</h3><div id="defects"></div></div>
+        <div class="card"><h3>Where and when will it break?</h3><div id="zones"></div></div>
+      </div>
       <div class="card"><h3>3D view of the finished joint</h3>
         <div class="v3wrap"><canvas id="view3d" width="1200" height="540" style="cursor:grab;touch-action:none"></canvas><canvas id="ov3d" width="1200" height="540"></canvas></div>
-        <div class="bar2" id="view3dBtns" style="margin:8px 0 0"><span class="mu">View</span><button class="btn" data-v="angled">Angled</button><button class="btn" data-v="top">Top</button><button class="btn" data-v="cut">Cut face</button><button class="btn" data-v="root">Root side</button><label class="row chk" style="margin:0 0 0 12px"><input type="checkbox" id="xray3d"><span class="lab">See inside: show internal flaws</span></label><button class="btn" id="save3d" style="margin-left:auto">Save picture</button></div>
+        <div class="bar2" id="view3dBtns" style="margin:8px 0 0"><span class="mu">View</span><button class="btn" data-v="angled">Angled</button><button class="btn" data-v="top">Top</button><button class="btn" data-v="cut">Cut face</button><button class="btn" data-v="root">Root side</button><button class="btn" id="z3in" title="Zoom in">Zoom +</button><button class="btn" id="z3out" title="Zoom out">Zoom &minus;</button><label class="row chk" style="margin:0 0 0 12px"><input type="checkbox" id="xray3d"><span class="lab">See inside: show internal flaws</span></label><button class="btn" id="save3d" style="margin-left:auto">Save picture</button></div>
         <div class="bar2"><label class="row" style="flex:1;min-width:240px;margin:0"><span class="top"><span class="lab">Cut the joint open at (along the weld)</span><b class="val" id="cutV">35 %</b></span><input type="range" id="cut" min="0" max="100" value="35"></label>
           <label class="row chk" style="margin:0"><input type="checkbox" id="tint3d" checked><span class="lab">Show heat tint on the surface</span></label><label class="row chk" style="margin:0"><input type="checkbox" id="dist3d"><span class="lab">Show distortion (x5)</span></label><button class="btn" id="btnView">Reset view</button></div>
         <p class="mu" id="note3d" style="margin:8px 0 0"></p></div>
@@ -210,17 +293,13 @@ details.lesson>summary p{margin:0} details.lesson[open]>summary{border-bottom:1p
         <p class="mu">Teaching model: echo heights, indications and bend openings are simplified estimates from the simulated flaws, not calibrated inspection results.</p>
       </div>
       <div class="two">
-        <div class="card"><h3>Defects and diagnosis</h3><div id="defects"></div></div>
-        <div class="card"><h3>Where and when will it break?</h3><div id="zones"></div></div>
-      </div>
-      <div class="two">
         <div class="card"><h3>Destructive test: tensile pull</h3><canvas id="tensile" width="640" height="300"></canvas><canvas id="specimen" width="640" height="100" style="margin-top:8px"></canvas><div class="bar2"><button class="btn go" id="btnPull">Pull to failure</button><span class="mu">Compares the welded joint with unwelded parent metal.</span></div></div>
         <div class="card"><h3>Fatigue: repeated loading</h3><canvas id="fatigue" width="640" height="300"></canvas>
           <label class="row"><span class="top"><span class="lab">Applied stress range (each load cycle)</span><b class="val" id="dsigV">80 MPa</b></span><input type="range" id="dsig" min="10" max="400" step="5" value="80"></label>
           <p id="fatTxt" class="mu"></p></div>
       </div>
       <div>
-        <div class="card"><h3>Job estimator: time, consumables and cost</h3>
+        <div class="card" id="jobCard"><h3>Job estimator: time, consumables and cost</h3>
           <div class="metrics2"><label class="met"><span>Joint length, m</span><input class="inp" id="jobL" type="number" min="0.1" step="0.5" value="10"></label><label class="met"><span>Labour and overhead, Rs per hour</span><input class="inp" id="jobRate" type="number" min="0" step="10" value="250"></label><label class="met"><span>Operating factor, %</span><input class="inp" id="jobOF" type="number" min="5" max="100" value="30"></label></div>
           <div id="jobTxt"></div></div>
       </div>
@@ -278,17 +357,18 @@ details.lesson>summary p{margin:0} details.lesson[open]>summary{border-bottom:1p
 <section id="tab-theory">
   <div class="theory">
     <div class="card"><h2>How to use WeldLab</h2>
-      <ul><li><b>1. Choose</b> a process, the two materials, the joint type and its dimensions in the left panel. The cross-section drawing updates as you change thickness, groove angle, gap and plate angle.</li>
+      <ul><li><b>1. Choose</b> a process, the two materials, the joint type and its dimensions in the left panel. The cross-section drawing updates as you change thickness, groove angle, gap and plate angle. Click the title of a group in the left panel (for example <i>Materials</i>) to fold it away once it is set.</li>
       <li><b>2. Set</b> the welding parameters. If you are lost, press <i>Suggest starting parameters</i> and then experiment around them.</li>
-      <li><b>3. Run weld</b>. Watch the temperature field, then read the quality report: every defect comes with its cause and its cure.</li>
+      <li><b>3. Run weld</b>. The buttons stay in the bar at the top of the Simulator. Watch the temperature field, then read the quality report: every defect comes with its cause and its cure. While the weld is running the same button reads <i>Skip</i>: press it to go straight to the result. <i>Instant result</i> gives the finished weld at once, with no animation. The score of the last weld stays in the bar: click it to go to the report, or use the <i>Jump to</i> list to reach any part of the page.</li>
       <li><b>3b. Try it by hand.</b> Tick <i>Manual torch</i> and weld with the mouse: hold the button down on the joint and follow the green pace marker. Your steadiness is scored. Click anywhere on the plate at any time to pin a temperature read-out there.</li>
       <li><b>4. Inspect it.</b> Rotate the finished joint in 3D and move the cut slider to slice it open anywhere along the weld. Check the hardness traverse and read the simulated X-ray film.</li>
       <li><b>4b. Break it.</b> Pull the joint to failure, check the bend test and see how many load cycles it survives in fatigue.</li>
       <li><b>4c. Compare and record.</b> Pin a result, change one parameter and see the two runs side by side. Print a lab report with your name on it. Test yourself in the Quiz tab.</li>
       <li><b>New to welding?</b> Start in the <i>Course</i> tab. It has three levels (beginner, intermediate, advanced); each lesson gives a short reading, a practical exercise in the simulator and questions, and keeps a record of progress.</li>
       <li><b>4d. Test yourself.</b> The <i>Welder test</i> tab has four practice test coupons to weld by hand and have examined; <i>Case files</i> has failed welds to investigate and a visual-inspection challenge. <i>Save picture</i> under the 3D view and the radiograph saves them as PNG files for your record. Under <i>Theory</i> you can read the code on any electrode, wire or tungsten pack and learn the welding positions. <i>Design tools</i> calculates the strength of welded joints and the preheat a steel needs, works out the operating point and maximum arc power of a power source (with the exam-style working), shows how a MIG arc corrects its own length, has workshop calculators for electrodes, gas cylinders, wire, cables, duty cycle and inch units, compares how much weld metal each edge preparation (V, double-V, U, double-U) needs, and includes a Schaeffler chart that shows what the weld metal of a stainless or stainless-to-mild-steel joint turns into for a chosen filler and dilution.</li>
-      <li><b>4e. Study and automate.</b> Under the simulator, the <i>operating window</i> map welds every combination of two settings and the <i>production variation</i> study shows how many welds stay sound when the settings drift. Choose <i>Custom mixture</i> as the shielding gas to set your own argon, CO2, oxygen and helium percentages. The <i>Auto lab</i> tab runs experiments by itself, offline, and feeds the best settings it finds back into the simulator. With MIG/MAG selected, a panel under the settings names the metal transfer (short-circuiting, globular, spray or pulsed), shows it in slow motion and marks your setting on a current-voltage map. The <i>Theory</i> tab explains ten processes that are not simulated (seam, projection, flash butt, stud, thermit, electroslag, ultrasonic, explosive and diffusion welding, brazing and soldering) with sketches, and has a printable formula sheet. The <i>Quiz</i> tab has a timed mock test and prints question papers with an answer key for the class. Flux-cored (FCAW, gas-shielded or self-shielded) and submerged arc (SAW) welding are in the process list: try a self-shielded wire in the wind, or leave the slag on between submerged-arc runs and look at the radiograph. The <i>workshop check</i> under the settings tells you when the voltage, travel speed, TIG current or preheat are outside normal workshop practice.</li>
-      <li><b>5. Change one thing at a time</b> and run again. The Run log keeps every trial so you can compare, and exports to CSV for your lab record.</li></ul></div>
+      <li><b>4e. Study and automate.</b> Under the simulator, the <i>operating window</i> map welds every combination of two settings and the <i>production variation</i> study shows how many welds stay sound when the settings drift. Choose <i>Custom mixture</i> as the shielding gas to set your own argon, CO2, oxygen and helium percentages. The <i>Auto lab</i> tab runs experiments by itself, offline, and feeds the best settings it finds back into the simulator. With MIG/MAG selected, a line above the weld view names the metal transfer (short-circuiting, globular, spray or pulsed); press <i>Show details</i> there to see it in slow motion and to find your setting on a current-voltage map. The <i>Theory</i> tab explains ten processes that are not simulated (seam, projection, flash butt, stud, thermit, electroslag, ultrasonic, explosive and diffusion welding, brazing and soldering) with sketches, and has a printable formula sheet. The <i>Quiz</i> tab has a timed mock test and prints question papers with an answer key for the class. Flux-cored (FCAW, gas-shielded or self-shielded) and submerged arc (SAW) welding are in the process list: try a self-shielded wire in the wind, or leave the slag on between submerged-arc runs and look at the radiograph. The <i>workshop check</i> under the settings tells you when the voltage, travel speed, TIG current or preheat are outside normal workshop practice.</li>
+      <li><b>5. Change one thing at a time</b> and run again. The Run log keeps every trial so you can compare, and exports to CSV for your lab record.</li>
+      <li><b>Easier reading.</b> Text too small on a projector or a small screen? Hold <i>Ctrl</i> and press <i>+</i> to enlarge the page, <i>Ctrl</i> and <i>0</i> to go back. On a phone or tablet the tabs slide sideways. <i>Help</i> (top right) shows the first steps and a short tour at any time.</li></ul></div>
     <div class="card"><h2>Read a filler-metal code</h2><p>Every electrode, wire and tungsten pack carries a classification code. Type it in to see what each part means: strength, welding positions, coating, current, alloy and hydrogen level.</p><div class="bar2"><input id="decIn" type="text" maxlength="30" placeholder="e.g. E7018-1 H4R" autocomplete="off" spellcheck="false" style="max-width:260px"></div><div id="decEx" class="chips"></div><div id="decOut" style="margin-top:8px"></div><div id="decRef" style="margin-top:8px"></div></div>
     <div class="card"><h2>Glossary: English - हिन्दी</h2><p>Common welding terms with their Hindi equivalents, for trainees who learn in Hindi. Type in English or Hindi to search.</p><input class="inp" id="glossQ" placeholder="Search / खोजें" style="width:260px;margin-bottom:8px"><div id="glossBody" style="overflow:auto;max-height:420px"></div><p class="mu">Hindi terms follow common technical usage; where the English word is normally used on the shop floor it is given in brackets. Ask your instructor to confirm local usage.</p></div>
     <div class="card"><h2>Weld symbol trainer</h2><p>Engineering drawings call for welds with symbols. Read the symbol below and choose what it asks for. Each question is drawn in ISO 2553 or in the American AWS A2.4 convention; the two place the arrow-side symbol differently.</p>
@@ -428,7 +508,8 @@ details.lesson>summary p{margin:0} details.lesson[open]>summary{border-bottom:1p
   </div>
 </section>
 </main>
-<div id="toast"></div>
+<button id="toTop" class="btn" title="Back to the top of the page">&#8593; Top</button>
+<div id="toast" role="status"></div>
 <div id="lightbox"></div>
 <script>
 'use strict';
@@ -1693,7 +1774,7 @@ function initExtras() {
   init3D();
   $('#cut').oninput = e => { G3.cut = +e.target.value; $('#cutV').textContent = G3.cut ? G3.cut + ' %' : 'not cut'; update3D(); };
   $('#tint3d').onchange = e => { G3.tint = e.target.checked; update3D(); }; $('#dist3d').onchange = e => { G3.dist = e.target.checked; update3D(); };
-  $('#btnView').onclick = () => setView3D('angled'); document.querySelectorAll('#view3dBtns button[data-v]').forEach(b => b.onclick = () => setView3D(b.dataset.v)); $('#xray3d').onchange = e => { G3.xray = e.target.checked; update3D(); };
+  $('#btnView').onclick = () => setView3D('angled'); const z3 = k => { if (!G3.ok || !lastR) return; G3.zoom = clamp(G3.zoom * k, .15, 4); draw3D(); }; $('#z3in').onclick = () => z3(.85); $('#z3out').onclick = () => z3(1.18); document.querySelectorAll('#view3dBtns button[data-v]').forEach(b => b.onclick = () => setView3D(b.dataset.v)); $('#xray3d').onchange = e => { G3.xray = e.target.checked; update3D(); };
   $('#btnPin').onclick = () => { if (lastEntry) { pinned = { ...lastEntry }; renderCompare(); toast('Run #' + pinned.n + ' pinned. Change a parameter and run again.'); } };
   $('#btnReport').onclick = printReport; $('#btnQuizNew').onclick = newQuiz; $('#btnQuizCheck').onclick = checkQuiz;
   newQuiz(); renderCompare();
@@ -1709,8 +1790,8 @@ function drawFusionStage() {
   stageGeo = { x0, y0, pw, ph, Wd };
   const Ts = Math.max(A.Tm, B.Tm) + 200, on = !!(fd && fd.welding), pr = P.proc;
   if (fd) {
-    const { nx, ny, jm, T, peak, dx } = fd; off.width = nx; off.height = ny;
-    const ox = off.getContext('2d'), img = ox.createImageData(nx, ny), d = img.data, Ta = fd.Ta, solid = fd.H.solid, Rsh = solid ? P.shoulder / 2 : 0, xdone = fd.man ? fd.xmax : fd.xs;
+    const { nx, ny, jm, T, peak, dx } = fd; if (off.width !== nx || off.height !== ny || !offImg) { off.width = nx; off.height = ny; offImg = null; }
+    const ox = off.getContext('2d', { willReadFrequently: true }), img = offImg || (offImg = ox.createImageData(nx, ny)), d = img.data, Ta = fd.Ta, solid = fd.H.solid, Rsh = solid ? P.shoulder / 2 : 0, xdone = fd.man ? fd.xmax : fd.xs;
     for (let j = 0; j < ny; j++) {
       const sA = j < jm, m = sA ? A : B, fT = sA ? fd.fTA : fd.fTB, yy = Math.abs(j - jm + .5) * dx;
       for (let i = 0; i < nx; i++) {
@@ -1829,7 +1910,7 @@ function pinAt(ev) {
 }
 function runManual() {
   fd = new FD(P, false, true); sparks = []; sideFx = []; const st = manState = { down: false, x: fd.x0, y: fd.Wd, started: false, finish: false }; let last = performance.now(), acc = 0, fr = 0;
-  $('#btnRun').textContent = 'Finish weld'; $('#status').textContent = 'Manual welding: press and HOLD the mouse button at the left end of the joint line, then move right along it, keeping level with the green pace marker. Release to break the arc.';
+  $('#btnRun').textContent = 'Finish weld'; $('#status').textContent = 'Manual welding: press and HOLD the mouse button (or your finger) at the left end of the joint line, then move right along it, keeping level with the green pace marker. Release to break the arc.';
   const tick = () => {
     const now = performance.now(); acc += Math.min(.06, (now - last) / 1000); last = now;
     if (!fd.ended) { fd.setTorch(st.x, st.y, st.down); if (st.down) st.started = true; }
@@ -2089,10 +2170,11 @@ function init3D() {
   G3.loc = { P: gl.getAttribLocation(pr, 'aP'), N: gl.getAttribLocation(pr, 'aN'), C: gl.getAttribLocation(pr, 'aC'), U: gl.getAttribLocation(pr, 'aU'), M: gl.getUniformLocation(pr, 'uM'), R: gl.getUniformLocation(pr, 'uR'), T: gl.getUniformLocation(pr, 'uT'), A: gl.getUniformLocation(pr, 'uA'), Rip: gl.getUniformLocation(pr, 'uRip') };
   gl.enable(gl.DEPTH_TEST); gl.clearColor(.043, .055, .075, 1); gl.blendFunc(gl.SRC_ALPHA, gl.ONE_MINUS_SRC_ALPHA);
   let drag = null;
-  cv.addEventListener('pointerdown', e => { drag = [e.clientX, e.clientY]; cv.setPointerCapture(e.pointerId); });
+  cv.addEventListener('pointerdown', e => { G3.act = true; drag = [e.clientX, e.clientY]; cv.setPointerCapture(e.pointerId); });
+  cv.addEventListener('pointerleave', () => { if (!drag) G3.act = false; }); // the wheel zooms only after a click on the view, so scrolling down the page is never trapped here
   cv.addEventListener('pointermove', e => { if (!drag) return; G3.yaw += (e.clientX - drag[0]) * .008; G3.pitch = clamp(G3.pitch + (e.clientY - drag[1]) * .008, -1.55, 1.55); drag = [e.clientX, e.clientY]; draw3D(); });
   cv.addEventListener('pointerup', () => drag = null); cv.addEventListener('pointercancel', () => drag = null);
-  cv.addEventListener('wheel', e => { e.preventDefault(); G3.zoom = clamp(G3.zoom * (e.deltaY > 0 ? 1.1 : .9), .15, 4); draw3D(); }, { passive: false });
+  cv.addEventListener('wheel', e => { if (!G3.act) return; e.preventDefault(); G3.zoom = clamp(G3.zoom * (e.deltaY > 0 ? 1.1 : .9), .15, 4); draw3D(); }, { passive: false });
 }
 function update3D() {
   const R = lastR; if (!G3.ok || !R) return; const gl = G3.gl, dz = G3.dist && R.mode === 'fusion' && R.extra && R.extra.ang > 0; let m = mesh3D(R, G3.xray ? 0 : G3.cut, G3.tint);
@@ -2106,7 +2188,7 @@ function update3D() {
     gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_MIN_FILTER, gl.LINEAR); gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_MAG_FILTER, gl.LINEAR); gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_WRAP_S, gl.CLAMP_TO_EDGE); gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_WRAP_T, gl.CLAMP_TO_EDGE);
   }
   const nf = R.mode === 'fusion' && R.rt ? defectMap(R).F.length : 0;
-  $('#note3d').textContent = 'Drag to rotate, scroll to zoom. ' + m.note + (dz ? ' Angular distortion ' + R.extra.ang.toFixed(1) + ' degrees, drawn ' + G3.distK.toFixed(1).replace(/\.0$/, '') + ' times larger so it can be seen (the cut-face picture is hidden while distortion is shown).' : '') +
+  $('#note3d').textContent = 'Drag to rotate. To zoom, use the Zoom buttons, or click the view and turn the mouse wheel. ' + m.note + (dz ? ' Angular distortion ' + R.extra.ang.toFixed(1) + ' degrees, drawn ' + G3.distK.toFixed(1).replace(/\.0$/, '') + ' times larger so it can be seen (the cut-face picture is hidden while distortion is shown).' : '') +
     (G3.xray ? (R.mode !== 'fusion' ? ' See-inside mode shows internal flaws for seam welds only.' : nf ? ' See-inside mode: ' + nf + ' flaw' + (nf > 1 ? 's' : '') + ' - orange = gas pores, red = cracks, pink = lack of fusion or penetration, yellow = tunnel void, white = tungsten, blue = undercut, dark red = burn-through. They sit in the same places as on the radiograph and ultrasonic scan.' : ' See-inside mode: no internal flaws in this weld.') : G3.cut > 0 && R.mode !== 'frw' && !dz ? ' The cut face shows weld metal (white), heat-affected zone (orange) and the flaws at that position.' : '');
   document.querySelectorAll('#view3dBtns button[data-v]').forEach(b => b.classList.remove('go')); draw3D();
 }
@@ -2475,7 +2557,7 @@ function asgForm() {
   const el = $('#asgForm'), opt = (o, cur) => Object.entries(o).map(([k, v]) => '<option value="' + esc(k) + '"' + (k === cur ? ' selected' : '') + '>' + esc(typeof v === 'string' ? v : v.n) + '</option>').join('');
   el.innerHTML = '<div class="two"><div><label class="row"><span class="lab">Title</span><input class="inp" id="aTitle" maxlength="80" placeholder="e.g. Butt weld in 10 mm mild steel"></label><label class="row" style="align-items:flex-start"><span class="lab">Instructions for the student</span><textarea class="inp" id="aBrief" maxlength="1500" rows="5" style="width:100%"></textarea></label><label class="row"><span class="lab">Set by (instructor)</span><input class="inp" id="aBy" maxlength="60"></label></div>' +
     '<div><label class="row"><span class="lab">Plate A</span><select class="inp" id="aMatA"><option value="">student\'s choice</option>' + opt(MAT) + '</select></label><label class="row"><span class="lab">Plate B</span><select class="inp" id="aMatB"><option value="">student\'s choice</option>' + opt(MAT) + '</select></label><label class="row"><span class="lab">Thickness, mm</span><input class="inp" id="aT" type="number" min="0.5" max="100" step="0.5" placeholder="any"></label><label class="row"><span class="lab">Joint</span><select class="inp" id="aJoint"><option value="">student\'s choice</option>' + opt(JOINTS) + '</select></label>' +
-    '<div class="row" style="flex-wrap:wrap"><span class="lab">Allowed processes</span>' + Object.entries(PROCS).map(([k, v]) => '<label class="chk" style="margin-right:10px"><input type="checkbox" class="aProc" value="' + k + '"> ' + esc(v.split(' (')[0]) + '</label>').join('') + '<span class="mu">(none ticked = any)</span></div></div></div>' +
+    '<div class="row" style="flex-wrap:wrap"><span class="lab">Allowed processes</span>' + Object.entries(PROCS).map(([k, v]) => '<label class="chk" style="margin-right:12px;white-space:nowrap;display:inline-block"><input type="checkbox" class="aProc" value="' + k + '"> ' + esc(v.split(' (')[0]) + '</label>').join('') + '<span class="mu">(none ticked = any)</span></div></div></div>' +
     '<h4 style="margin:10px 0 4px">Targets the weld must meet</h4><div class="metrics2"><label class="met"><span>Minimum score</span><input class="inp" id="gScore" type="number" min="0" max="100" value="85"></label><label class="met"><span>Minimum joint efficiency, %</span><input class="inp" id="gEff" type="number" min="0" max="120" value="90"></label><label class="met"><span>Maximum HAZ hardness, HV</span><input class="inp" id="gHV" type="number" min="100" max="900" placeholder="no limit"></label><label class="met"><span>Maximum heat input, kJ/mm</span><input class="inp" id="gHI" type="number" min="0.01" max="20" step="0.01" placeholder="no limit"></label><label class="met"><span>Maximum cost, Rs</span><input class="inp" id="gCost" type="number" min="1" placeholder="no limit"></label><label class="met chk"><span>Bend test must pass</span><input type="checkbox" id="gBend"></label></div>' +
     '<div class="bar2"><button class="btn go" id="btnAsgSave">Save assignment file</button><button class="btn" id="btnAsgTry">Try it in the simulator</button><span class="mu">Give the file to the students; they open it with "Load an assignment" in the Course tab.</span></div>';
   $('#btnAsgSave').onclick = () => { const a = asgFromForm(); if (!a) return; download(JSON.stringify({ ...a, check: fnv(JSON.stringify(a)) }, null, 1), 'application/json', 'weldlab_assignment_' + safeName(a.title) + '.json'); toast('Assignment saved to your Downloads folder'); };
@@ -2819,7 +2901,7 @@ function drawUT() {
   const near = flawAt(M, utX, 3); near.forEach(f => { c1.fillStyle = c1.strokeStyle = '#ff3b3b'; c1.lineWidth = 2.5; if (PLANAR[f.type]) { const dy = f.type === 'lof' ? Math.tan(f.tilt) * f.h / 2 * -Math.sign(f.side) : 0; c1.beginPath(); c1.moveTo(X(f.y - dy), Y(f.z - f.h / 2)); c1.lineTo(X(f.y + dy), Y(f.z + f.h / 2)); c1.stroke(); } else { c1.beginPath(); c1.ellipse(X(f.y), Y(f.z), Math.max(2, f.type === 'undercut' ? 4 : (f.d || f.h) / 2 * sc), Math.max(2, f.h / 2 * sc), 0, 0, 7); c1.fill(); } });
   const py = utSide * utP; c1.fillStyle = '#4fa3ff'; c1.fillRect(X(py) - 16 + (utSide > 0 ? 0 : 0), Y(0) - 18, 32, 16); c1.fillStyle = '#e7ecf3'; c1.font = '11px Segoe UI'; c1.fillText(utAng + '° probe', X(py) - 24, Y(0) - 24);
   c1.strokeStyle = 'rgba(255,214,90,.95)'; c1.lineWidth = 1.6; c1.beginPath(); c1.moveTo(X(py), Y(0)); const dir = -utSide; let yy = py, zz = 0; for (let k = 0; k < 4; k++) { const ny = yy + dir * t * Math.tan(th), nz = k % 2 ? 0 : t; c1.lineTo(X(ny), Y(nz)); yy = ny; zz = nz; } c1.stroke();
-  c1.fillStyle = '#c9d2de'; c1.font = '12px Segoe UI'; c1.fillText('Section at ' + utX.toFixed(0) + ' mm along the weld. Yellow: beam centre line (direct leg, then after the back-wall bounce). Red: flaws in this slice.', 10, 18);
+  c1.fillStyle = '#c9d2de'; { const cap = 'Section at ' + utX.toFixed(0) + ' mm along the weld. Yellow: beam centre line (direct leg, then after the back-wall bounce). Red: flaws in this slice.'; let fs = 12; c1.font = fs + 'px Segoe UI, sans-serif'; while (fs > 8 && c1.measureText(cap).width > W - 20) { fs -= .5; c1.font = fs + 'px Segoe UI, sans-serif'; } c1.fillText(cap, 10, 18); c1.font = '12px Segoe UI'; }
   c1.fillText('Plate A', X(-ext) + 6, Y(t) + 16); c1.fillText('Plate B', X(ext) - 50, Y(t) + 16);
   // A-scan
   const E = utEcho(M, Q, utAng, utSide, utP, utX), rng = 2.2 * t / Math.cos(th) + 10, W2 = ca.width, H2 = ca.height, ml = 40, mb = 30, sx = s => ml + s / rng * (W2 - ml - 10), sy = a => H2 - mb - a / 100 * (H2 - mb - 16);
@@ -2840,7 +2922,7 @@ function drawUT() {
   if (utScan && utScan.ang === utAng && utScan.R === R) txt += utScanHtml(); $('#utTxt').innerHTML = txt;
 }
 function runUTScan() {
-  if (!lastR || !defectMap(lastR).butt) return;
+  if (!lastR || lastR.mode !== 'fusion' || !lastR.rt || !defectMap(lastR).butt) return;
   const R = lastR, M = defectMap(R), t = M.t, th = utAng * Math.PI / 180, skip = 2 * t * Math.tan(th), cells = [];
   for (let x = 3; x <= M.L - 3; x += 2) { let best = { amp: 0 }; for (const side of [-1, 1]) for (let p = 4; p <= skip + 6; p += 1) for (const e of utEcho(M, R.P, utAng, side, p, x)) if (e.f.type !== 'geom' && e.amp > best.amp) best = { ...e, side, p }; cells.push({ x, ...best }); }
   const ind = []; let cur = null; for (const c of cells) { if (c.amp >= 50) { if (cur && c.f === cur.f) { cur.x1 = c.x; cur.amp = Math.max(cur.amp, c.amp); } else { cur = { x0: c.x, x1: c.x, amp: c.amp, f: c.f, side: c.side }; ind.push(cur); } } else cur = null; }
@@ -2943,7 +3025,9 @@ function initInspect() {
   document.querySelectorAll('#utAng button').forEach(b => b.onclick = () => { utAng = +b.dataset.a; utP = null; drawInspect(); });
   document.querySelectorAll('#utSideB button').forEach(b => b.onclick = () => { utSide = +b.dataset.s; drawInspect(); });
   document.querySelectorAll('#mtDirB button').forEach(b => b.onclick = () => { mtDir = b.dataset.d; drawInspect(); });
-  $('#utPr').oninput = e => { utP = +e.target.value; drawUT(); }; $('#utXr').oninput = e => { utX = +e.target.value; drawUT(); }; $('#btnUTScan').onclick = () => { runUTScan(); };
+  const utOk = () => !!(lastR && lastR.mode === 'fusion' && lastR.rt && defectMap(lastR).butt); // the probe sliders only mean something once a butt weld has been made
+  $('#utPr').oninput = e => { const v = +e.target.value; if (!utOk() || !Number.isFinite(v)) return; utP = v; drawUT(); }; $('#utXr').oninput = e => { const v = +e.target.value; if (!utOk() || !Number.isFinite(v)) return; utX = v; drawUT(); }; $('#btnUTScan').onclick = () => { runUTScan(); };
+  drawInspect();
 }
 
 /* ---------- cooling time and HAZ microstructure (steels) ---------- */
@@ -4099,7 +4183,7 @@ function srDraw(k) { // three torches side by side; k = sample index (-1: the mo
 function srPlay() {
   cancelAnimationFrame(SR.play); const t0 = performance.now(), n = SR.res.t.length; const tick = () => { const u = (performance.now() - t0) / 12000; srDraw(Math.floor(clamp(u, 0, 1) * (n - 1))); if (u < 1) SR.play = requestAnimationFrame(tick); }; tick();
 }
-function initArcLab() { arcForm(); srForm(); const cv = $('#arcCv'); if (cv) { cv.onmousemove = arcHover; cv.onmouseleave = () => { const t = $('#arcTip'); if (t) t.style.display = 'none'; }; } }
+function initArcLab() { arcForm(); srForm(); const cv = $('#arcCv'); if (cv) { cv.onpointermove = cv.onpointerdown = arcHover; cv.onmouseleave = () => { const t = $('#arcTip'); if (t) t.style.display = 'none'; }; } }
 /* ---------- Workshop calculators (ITI and shop floor): electrodes, gas cylinder, MIG wire, welding cables, duty cycle, units ---------- */
 const WC_TABS = { elec: 'Electrodes for a job', gas: 'Gas cylinder', wire: 'MIG / flux-cored wire', cable: 'Welding cables', duty: 'Duty cycle', units: 'Unit converter' };
 let WC = { tab: 'elec',
@@ -4197,11 +4281,12 @@ function xferWhy(Q, x) {
   if (Q.I > x.Isc) return Q.I + ' A is above the short-circuiting range (about ' + x.Isc + ' A) but below ' + (x.canSpray ? 'the spray transition current of about ' + x.Itr + ' A for this wire and gas.' : 'any spray range: this gas cannot give spray transfer.');
   return Q.V + ' V is high for ' + Q.I + ' A, so the arc is long and large drops form before the wire can touch the pool.';
 }
+let xfOpen = false; // set from the saved choice at start-up (initXfer)
 function renderXfer() {
   const el = $('#xferCard'); if (!el) return;
   if (P.proc !== 'gmaw') { el.style.display = 'none'; return; }
-  el.style.display = ''; const x = xferMode(P), tx = XFER_TXT[x.mode], c = XFER_COL[x.mode];
-  $('#xferTxt').innerHTML = '<h3 style="margin:0 0 6px">Metal transfer: <span class="swatch" style="background:rgb(' + c.join(',') + ')"></span>' + esc(x.name) + '</h3>' +
+  el.style.display = ''; el.classList.toggle('min', !xfOpen); const x = xferMode(P), tx = XFER_TXT[x.mode], c = XFER_COL[x.mode];
+  $('#xferTxt').innerHTML = '<h3 style="margin:0 0 6px">Metal transfer: <span class="swatch" style="background:rgb(' + c.join(',') + ')"></span>' + esc(x.name) + '<button type="button" class="xfT" aria-expanded="' + xfOpen + '">' + (xfOpen ? 'Hide details' : 'Show details and slow-motion view') + '</button></h3>' +
     '<p style="margin:4px 0">' + esc(xferWhy(P, x)) + '</p><p style="margin:4px 0">' + esc(tx[0]) + ' ' + esc(tx[1]) + '</p>' +
     (x.pulseBad ? '<p style="margin:4px 0"><b>Pulsed mode is selected, but this gas has too much CO2 for it.</b> The drops will not detach on each pulse.</p>' : '') +
     '<p class="mu" style="margin:4px 0"><small>A guide only: the zones are typical and move with stick-out, inductance and the make of wire. Transition current: Lincoln Electric GMAW guide table' + (x.est ? ' (estimated for this wire)' : '') + ', adjusted for the CO2 in the gas. The score is worked out from current, voltage and gas as before; only pulsed mode changes it, by lowering spatter.</small></p>';
@@ -4255,7 +4340,7 @@ function drawXferAnim(t) {
 }
 let XFER_RAF = 0;
 function xferLoop(ts) { XFER_RAF = requestAnimationFrame(xferLoop); const cv = $('#xferAnim'); if (!cv || cv.offsetParent === null || document.hidden) return; if ((xferLoop.n = (xferLoop.n || 0) + 1) % 2) drawXferAnim(ts / 1000); }
-function initXfer() { if (!XFER_RAF) XFER_RAF = requestAnimationFrame(xferLoop); const cv = $('#xferCv'); if (cv) { cv.onmousemove = xferHover; cv.onmouseleave = () => { const t = $('#xferTip'); if (t) t.style.display = 'none'; }; } renderXfer(); }
+function initXfer() { xfOpen = store.get('xferOpen', false) === true; if (!XFER_RAF) XFER_RAF = requestAnimationFrame(xferLoop); const xc = $('#xferCard'); if (xc) xc.addEventListener('click', e => { if (!e.target.closest('.xfT')) return; xfOpen = !xfOpen; store.set('xferOpen', xfOpen); renderXfer(); }); const cv = $('#xferCv'); if (cv) { cv.onpointermove = cv.onpointerdown = xferHover; cv.onmouseleave = () => { const t = $('#xferTip'); if (t) t.style.display = 'none'; }; } renderXfer(); }
 /* ---------- Stainless and dissimilar joints: a simplified Schaeffler chart with dilution ----------
    Equivalents (Schaeffler 1949): Cr_eq = Cr + Mo + 1.5 Si + 0.5 Nb;  Ni_eq = Ni + 30 C + 0.5 Mn.
    Ferrite lines: Seferian's straight-line formula for the diagram's austenite + ferrite field, ferrite % = 3 (Cr_eq - 0.93 Ni_eq - 6.7).
@@ -4351,7 +4436,7 @@ function schHover(ev) {
   tip.innerHTML = '<b>Cr_eq ' + q.cr.toFixed(1) + ', Ni_eq ' + q.ni.toFixed(1) + '</b><br>' + (z === 'M' ? 'martensite forms' : z === 'A' ? 'austenite, no ferrite' : fe > 40 ? 'mostly ferrite' : 'austenite + about ' + fe.toFixed(0) + '% ferrite');
   tip.style.display = 'block'; tip.style.left = Math.min(r.width - 180, (ev.clientX - r.left) + 14) + 'px'; tip.style.top = Math.max(0, (ev.clientY - r.top) - 10) + 'px';
 }
-function initSchaeffler() { schForm(); const cv = $('#schCv'); if (cv) { cv.onmousemove = schHover; cv.onmouseleave = () => { const t = $('#schTip'); if (t) t.style.display = 'none'; }; } }
+function initSchaeffler() { schForm(); const cv = $('#schCv'); if (cv) { cv.onpointermove = cv.onpointerdown = schHover; cv.onmouseleave = () => { const t = $('#schTip'); if (t) t.style.display = 'none'; }; } }
 /* ---------- Process library: welding and joining processes that WeldLab explains but does not simulate ---------- */
 const PLC = { steel: '#7a8492', steel2: '#5f6976', cu: '#b87333', hot: '#ff8a2e', melt: '#ffd38a', sand: '#b59a6a', slag: '#8a6a3a', ink: '#c8d1dd', dim: '#8f9db0', blue: '#338ced' };
 const plR = (c, x, y, w, h, col) => { c.fillStyle = col; c.fillRect(x, y, w, h); };
@@ -4767,7 +4852,7 @@ function mapText() {
   const R = MAPR, okc = R.cells.filter(c => c.s >= STUDY_OK), o = EXP_OUT[R.out], best = R.cells.reduce((a, c) => c.s > a.s ? c : a, R.cells[0]);
   const rng = (k, a) => a.length ? fmt(Math.min(...a), k.st) + ' to ' + fmt(Math.max(...a), k.st) + (k.u ? ' ' + k.u : '') : '-';
   $('#mapTxt').innerHTML = '<p><b>' + okc.length + ' of ' + R.cells.length + '</b> combinations give a sound weld (score ' + STUDY_OK + ' or more, inside the green outline). ' + (okc.length ? R.vx.l + ': ' + rng(R.vx, okc.map(c => c.x)) + '; ' + R.vy.l + ': ' + rng(R.vy, okc.map(c => c.y)) + '.' : 'None: change other settings first.') +
-    ' Best score ' + best.s + ' at ' + fmt(best.x, R.vx.st) + ' / ' + fmt(best.y, R.vy.st) + '. The orange ring is your present setting. Colour shows ' + esc(o[0].toLowerCase()) + '. Point at a square for details; click it to use those two values.</p><p class="mu">' + R.cells.length + ' welds calculated in ' + (R.ms / 1000).toFixed(1) + ' s with a faster, coarser heat calculation. Check the setting you choose with <i>Run weld</i>.</p>';
+    ' Best score ' + best.s + ' at ' + fmt(best.x, R.vx.st) + ' / ' + fmt(best.y, R.vy.st) + '. The orange ring is your present setting. Colour shows ' + esc(lc1(o[0])) + '. Point at a square for details; click it to use those two values.</p><p class="mu">' + R.cells.length + ' welds calculated in ' + (R.ms / 1000).toFixed(1) + ' s with a faster, coarser heat calculation. Check the setting you choose with <i>Run weld</i>.</p>';
 }
 function mapCSV() { const R = MAPR; if (!R) { toast('Make a map first'); return; } const o = EXP_OUT[R.out], rows = [[R.vx.l + (R.vx.u ? ' (' + R.vx.u + ')' : ''), R.vy.l + (R.vy.u ? ' (' + R.vy.u + ')' : ''), 'Score', o[0] + (o[1] ? ' (' + o[1] + ')' : ''), 'Main defects']].concat(R.cells.map(c => [c.x, c.y, c.s, c.v == null ? '' : +c.v.toFixed(3), c.d.join('; ')]));
   download(rows.map(r => r.map(csvCell).join(',')).join('\r\n'), 'text/csv', 'weldlab_operating_window.csv'); }
@@ -4822,7 +4907,7 @@ function mcCSV() { const R = MCR; if (!R) { toast('Run the study first'); return
 function initStudies() {
   mapSetup(false); mcSetup(); $('#btnMap').onclick = runMap; $('#btnMapCSV').onclick = mapCSV; $('#btnMC').onclick = runMC; $('#btnMCCSV').onclick = mcCSV;
   const cv = $('#mapCv'), tip = $('#mapTip');
-  cv.onmousemove = e => { const c = mapCellAt(e); if (!c) { tip.style.display = 'none'; drawMap(); return; } drawMap(c); const o = EXP_OUT[MAPR.out], r = cv.getBoundingClientRect(); tip.innerHTML = '<b>' + esc(MAPR.vx.l) + ' ' + fmt(c.x, MAPR.vx.st) + ' ' + esc(MAPR.vx.u) + '</b><br><b>' + esc(MAPR.vy.l) + ' ' + fmt(c.y, MAPR.vy.st) + ' ' + esc(MAPR.vy.u) + '</b><br>Score ' + c.s + (MAPR.out !== 'score' ? '<br>' + esc(o[0]) + ' ' + (c.v == null ? '-' : fmt(c.v, .01)) + ' ' + esc(o[1]) : '') + (c.d.length ? '<br><span class="mu">' + c.d.map(esc).join('; ') + '</span>' : '');
+  cv.onpointermove = cv.onpointerdown = e => { const c = mapCellAt(e); if (!c) { tip.style.display = 'none'; drawMap(); return; } drawMap(c); const o = EXP_OUT[MAPR.out], r = cv.getBoundingClientRect(); tip.innerHTML = '<b>' + esc(MAPR.vx.l) + ' ' + fmt(c.x, MAPR.vx.st) + ' ' + esc(MAPR.vx.u) + '</b><br><b>' + esc(MAPR.vy.l) + ' ' + fmt(c.y, MAPR.vy.st) + ' ' + esc(MAPR.vy.u) + '</b><br>Score ' + c.s + (MAPR.out !== 'score' ? '<br>' + esc(o[0]) + ' ' + (c.v == null ? '-' : fmt(c.v, .01)) + ' ' + esc(o[1]) : '') + (c.d.length ? '<br><span class="mu">' + c.d.map(esc).join('; ') + '</span>' : '');
     tip.style.display = 'block'; tip.style.left = Math.min(r.width - 220, e.clientX - r.left + 14) + 'px'; tip.style.top = (e.clientY - r.top + 14) + 'px'; };
   cv.onmouseleave = () => { tip.style.display = 'none'; drawMap(); };
   cv.onclick = e => { const c = mapCellAt(e); if (!c) return; P[MAPR.vx.k] = c.x; P[MAPR.vy.k] = c.y; build(); refresh(); MAPR.cur = [c.x, c.y]; drawMap(c); toast(MAPR.vx.l + ' ' + fmt(c.x, MAPR.vx.st) + ', ' + MAPR.vy.l + ' ' + fmt(c.y, MAPR.vy.st) + ' set. Press Run weld to check it.'); };
@@ -5062,7 +5147,7 @@ function initAL() {
   $('#alAutoChk').checked = !!store.get('alAuto', false); $('#alAutoChk').onchange = e => store.set('alAuto', e.target.checked);
   $('#alWake').onchange = () => alWake(AL.on);
   ['#alFP', '#alFM'].forEach(s => $(s).onchange = renderAL);
-  const cv = $('#alCv'), tip = $('#alTip'); cv.onmousemove = e => { const r = cv.getBoundingClientRect(), mx = (e.clientX - r.left) * cv.width / r.width, my = (e.clientY - r.top) * cv.height / r.height, p = (cv._pts || []).find(q => Math.hypot(q.x - mx, q.y - my) < 12); if (!p) { tip.style.display = 'none'; return; } tip.textContent = p.t; tip.style.display = 'block'; tip.style.left = (e.clientX - r.left + 12) + 'px'; tip.style.top = (e.clientY - r.top + 12) + 'px'; }; cv.onmouseleave = () => tip.style.display = 'none';
+  const cv = $('#alCv'), tip = $('#alTip'); cv.onpointermove = cv.onpointerdown = e => { const r = cv.getBoundingClientRect(), mx = (e.clientX - r.left) * cv.width / r.width, my = (e.clientY - r.top) * cv.height / r.height, p = (cv._pts || []).find(q => Math.hypot(q.x - mx, q.y - my) < 12); if (!p) { tip.style.display = 'none'; return; } tip.textContent = p.t; tip.style.display = 'block'; tip.style.left = (e.clientX - r.left + 12) + 'px'; tip.style.top = (e.clientY - r.top + 12) + 'px'; }; cv.onmouseleave = () => tip.style.display = 'none';
   alButtons(); renderAL(); alHint(); if (store.get('alAuto', false)) setTimeout(alStart, 1500);
 }
 
@@ -5172,11 +5257,15 @@ const SPEC = [
 ];
 const fmt = (v, st) => st >= 1 ? String(Math.round(v)) : (+v).toFixed(st < .1 ? 2 : 1);
 
+const GSHUT = Object.create(null); // groups of the left panel that the student has folded away
+(() => { const raw = store.get('grpShut', null); if (raw && typeof raw === 'object' && !Array.isArray(raw)) { for (const k of Object.keys(raw).slice(0, 20)) if (raw[k] === true && k.length < 60) GSHUT[k] = true; } else if (window.innerWidth < 700) ['Materials', 'Joint and geometry', 'Workshop conditions'].forEach(k => { GSHUT[k] = true; }); })(); // on a phone the long groups start folded, so the welding parameters are near the top
+function grpToggle(title, g, hd) { if (GSHUT[title]) delete GSHUT[title]; else GSHUT[title] = true; g.classList.toggle('shut', !!GSHUT[title]); hd.setAttribute('aria-expanded', GSHUT[title] ? 'false' : 'true'); store.set('grpShut', Object.assign({}, GSHUT)); }
 function build() {
   const el = $('#controls'); el.innerHTML = '';
   for (const [title, items] of SPEC) {
     const vis = items.filter(it => !it.s || it.s(P)); if (!vis.length) continue;
-    const g = h('div', 'grp'); g.append(h('h3', '', title));
+    const g = h('div', 'grp' + (GSHUT[title] ? ' shut' : '')), hd = h('h3', '', title); hd.tabIndex = 0; hd.setAttribute('role', 'button'); hd.setAttribute('aria-expanded', GSHUT[title] ? 'false' : 'true'); hd.title = 'Click to fold or unfold this group';
+    hd.onclick = () => grpToggle(title, g, hd); hd.onkeydown = e => { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); grpToggle(title, g, hd); } }; g.append(hd);
     for (const it of vis) {
       if (it.comp) { const m = MAT[P['mat' + it.comp]]; if (m.g === 'steel') g.append(compEditor(it.comp)); continue; }
       if (it.info) { const d = h('div', 'mixinfo'); d.id = 'info_' + it.k; d.innerHTML = it.info(P); g.append(d); continue; }
@@ -5238,7 +5327,7 @@ const NOTE_FRW = '<ul><li>Nothing melts. The interface is heated by friction to 
 /* ---------- live read-outs ---------- */
 function refresh() {
   renderSafety(); expSetup(true); mapSetup(true); mcSetup(); studyStale(); alHint(); renderInCheck(); renderXfer(); renderSoundTxt(); soundStop(); wtGuard();
-  stale = true; $('#results').classList.add('stale'); cancelAnimationFrame(anim); fd = null; manState = null; sideInfo = null; sparks = []; sideFx = []; $('#btnRun').innerHTML = '&#9654; Run weld'; clearTimeout(winTimer); winTimer = setTimeout(drawWindow, 220);
+  stale = true; $('#results').classList.add('stale'); $('#results').inert = true; cancelAnimationFrame(anim); fd = null; manState = null; runState(false); resChip(null); sideInfo = null; sparks = []; sideFx = []; $('#btnRun').innerHTML = '&#9654; Run weld'; clearTimeout(winTimer); winTimer = setTimeout(drawWindow, 220);
   const A = getMat(P.matA, P.compA), B = getMat(P.matB, P.compB), m = modeOf(P), chips = [];
   if (m === 'fusion') {
     const H = fusionHeat(P);
@@ -5263,7 +5352,7 @@ function refresh() {
 /* ---------- colour look-up (thermal camera palette) ---------- */
 const LUT = (() => { const st = [[0, 16, 8, 50], [.22, 110, 18, 110], [.45, 214, 50, 60], [.68, 255, 140, 20], [.86, 255, 222, 80], [1, 255, 255, 235]], a = new Uint8Array(768);
   for (let i = 0; i < 256; i++) { const u = i / 255; let k = 0; while (k < st.length - 2 && u > st[k + 1][0]) k++; const f = clamp((u - st[k][0]) / (st[k + 1][0] - st[k][0]), 0, 1); for (let c = 0; c < 3; c++) a[i * 3 + c] = st[k][c + 1] + (st[k + 1][c + 1] - st[k][c + 1]) * f; } return a; })();
-const off = document.createElement('canvas');
+const off = document.createElement('canvas'); let offImg = null;
 const rgbs = (m, f = 1) => 'rgb(' + m.rgb.map(v => Math.round(v * f)).join(',') + ')';
 
 
@@ -5448,22 +5537,41 @@ function drawCycle(R) {
 }
 
 /* ---------- running a weld ---------- */
+const RUN_MS = 6000; // an animated weld takes about this long on any computer
+let running = false, skipRun = false;
+function runState(on) { // the Run button, the note above the report and the result chip follow the state of the weld
+  running = !!on; if (!on) skipRun = false; const rbar = $('#runBar'); if (rbar) rbar.classList.toggle('man', !!manState); const b = $('#btnRun'); if (b && !manState) b.innerHTML = on ? '&#187; Skip<span class="lg"> to result</span>' : '&#9654; Run weld';
+  const n = $('#resNote'); if (!n) return;
+  if (on) { n.innerHTML = '<b>Welding in progress.</b> ' + (lastR ? 'The report below belongs to the weld before this one; it updates when this weld is finished.' : 'The report appears below when the weld is finished.') + ' Press <b>Skip</b> (where Run weld was) if you do not want to wait.'; n.style.display = ''; }
+  else if (stale && lastR) { n.innerHTML = '<b>Settings changed.</b> The report below is from the previous weld. Press <b>Run weld</b> to update it.'; n.style.display = ''; }
+  else n.style.display = 'none';
+}
+function showStage() { const cv = $('#stage'); if (!cv || $('#tab-sim').style.display === 'none') return; const r = cv.getBoundingClientRect(), top = (parseFloat(getComputedStyle(document.documentElement).getPropertyValue('--hh')) || 0) + (parseFloat(getComputedStyle(document.documentElement).getPropertyValue('--rb')) || 0); if (r.top < top - r.height * .4 || r.bottom > innerHeight + r.height * .4) cv.scrollIntoView({ block: 'start' }); }
 function run(instant) {
-  cancelAnimationFrame(anim); soundStop(); const m = modeOf(P); stale = false; $('#status').textContent = 'Welding...'; if (!instant) soundStart(P);
+  cancelAnimationFrame(anim); soundStop(); const m = modeOf(P); stale = false; skipRun = false; $('#status').textContent = 'Welding...'; if (!instant) { soundStart(P); showStage(); }
   if (m === 'fusion') {
     const q0 = evaluate(P, null); sideInfo = { pen: q0.geo.pen, sp: q0.geo.sp || 0 }; sparks = []; sideFx = [];
-    if (!instant && $('#manual').checked && (isArc(P) || P.proc === 'ofw')) { runManual(); return; }
-    fd = new FD(P); const spf = Math.max(1, Math.ceil(fd.steps / 380)); let fr = 0;
-    const tick = () => { for (let k = 0; k < spf && !fd.done; k++) fd.step(); drawFusionStage(); if (fr++ % 8 === 0) drawThermal(); if (fd.done) finish(evaluate(P, fd.measure())); else anim = requestAnimationFrame(tick); };
-    if (instant) { while (!fd.done) fd.step(); drawFusionStage(); finish(evaluate(P, fd.measure())); } else tick();
+    if (!instant && $('#manual').checked && (isArc(P) || P.proc === 'ofw')) { runState(false); runManual(); $('#runBar').classList.add('man'); return; }
+    fd = new FD(P); let fr = 0, n = 0, pc = -1, late = false; const t0 = performance.now();
+    const tick = () => {
+      const now = performance.now(), due = skipRun ? fd.steps : Math.ceil(Math.min(1, (now - t0) / RUN_MS) * fd.steps), lim = now + (skipRun ? 50 : late ? 40 : 22);
+      do { fd.step(); n++; } while (!fd.done && n < due && performance.now() < lim);
+      late = !fd.done && n < due; // a slow or busy computer: give the arithmetic more of each frame and draw less often
+      if (fd.done) { drawFusionStage(); finish(evaluate(P, fd.measure())); return; }
+      if (!(skipRun || late) || fr % 4 === 0) drawFusionStage(); if (fr % 8 === 0 && !skipRun) drawThermal(); fr++;
+      const q = Math.min(99, Math.floor(n / fd.steps * 100)); if (q !== pc) { pc = q; $('#status').textContent = 'Welding... ' + q + ' %' + (skipRun ? ' (finishing without the animation)' : ''); }
+      anim = requestAnimationFrame(tick);
+    };
+    if (instant) { while (!fd.done) fd.step(); drawFusionStage(); finish(evaluate(P, fd.measure())); } else { runState(true); tick(); }
   } else {
+    if (!instant) runState(true);
     const R = evaluate(P); R.P = JSON.parse(JSON.stringify(P)); lastR = R; const t0 = performance.now(), dur = instant ? 1 : m === 'rsw' ? 3200 : 4200;
-    arcTick(!instant); const tick = () => { const tau = Math.min(1, (performance.now() - t0) / dur); drawStage(tau); if (tau >= 1) finish(R); else anim = requestAnimationFrame(tick); }; tick();
+    arcTick(!instant); const tick = () => { const tau = skipRun ? 1 : Math.min(1, (performance.now() - t0) / dur); drawStage(tau); if (tau >= 1) finish(R); else anim = requestAnimationFrame(tick); }; tick();
   }
 }
 function finish(R) {
   arcTick(false); clearTimeout(auStopT); auStopT = setTimeout(soundStop, 250);
-  R.P = JSON.parse(JSON.stringify(P)); lastR = R; stale = false; $('#results').classList.remove('stale'); if (fd && R.mode === 'fusion') R.rt = fd.profile(); inspectFinish(R);
+  R.P = JSON.parse(JSON.stringify(P)); lastR = R; stale = false; $('#results').classList.remove('stale'); $('#results').inert = false; if (fd && R.mode === 'fusion') R.rt = fd.profile(); inspectFinish(R); runState(false); resChip(R);
   if (R.mode === 'fusion') drawThermal(); drawSecondary(R); renderResults(R);
   $('#status').textContent = 'Done: ' + R.grade[1] + ' (' + R.score + '/100). ' + (R.mode === 'fusion' ? 'Move the mouse over the plate to probe temperatures.' : '');
   const A = MAT[P.matA].sh, B = MAT[P.matB].sh;
@@ -5474,6 +5582,12 @@ function finish(R) {
   let news = []; LABS.forEach(l => { if (!DONE[l.id] && l.check(R)) { DONE[l.id] = 1; news.push(l.t); } });
   if (news.length) { store.set('labs', DONE); renderLabs(); toast('Lab completed: ' + news.join(', ') + (activeLab && $('#labBack') ? ' - return to the course for the questions' : '')); }
 }
+function resChip(R) { // the result of the last weld, always in view in the action bar
+  const c = $('#resChip'); if (!c) return; c.parentNode.classList.toggle('has', !!R); if (!R) { c.style.display = 'none'; return; }
+  const nd = R.D.filter(d => d.kind !== 'note' && d.kind !== 'info').length; c.className = 'rchip' + (R.score >= 75 ? '' : R.score >= 55 ? ' wn' : ' bd');
+  c.textContent = R.score + '/100  ' + R.grade[1] + (nd ? '  -  ' + nd + (nd === 1 ? ' finding' : ' findings') : '') + '  \u2193 report'; c.style.display = '';
+}
+function lc1(s) { s = String(s); return /^[A-Z][a-z]/.test(s) ? s[0].toLowerCase() + s.slice(1) : s; } // 'Weld metal' -> 'weld metal', but 'HAZ of plate A' and 'Base metal A (Mild steel)' keep their capitals
 function toast(t) { const e = $('#toast'); e.textContent = t; e.classList.add('on'); clearTimeout(toast.h); toast.h = setTimeout(() => e.classList.remove('on'), 4200); }
 
 /* ---------- results ---------- */
@@ -5486,8 +5600,8 @@ function renderResults(R) {
   const dEl = $('#defects'); let used = {}; [...dEl.querySelectorAll('.def')].forEach((node, i) => { const d = R.D[i], m = DEFPHOTO.find(q => q[0].test(d.name)); if (m && !used[m[1]]) { used[m[1]] = 1; node.append(pThumb(m[1], /penetration|Lack|No fusion|Underfill/.test(d.name) ? 'Compare with a fully fused real weld' : 'Real photo')); } });
   if (!R.D.length && R.mode === 'fusion') dEl.append(pThumb(R.P.joint === 'tee' || R.P.joint === 'lap' ? 'fillet' : 'vbutt', 'What a sound weld looks like'));
   const mx = Math.max(...R.zones.map(z => z.F), 1e-6);
-  $('#zones').innerHTML = R.zones.map(z => '<div class="zone' + (z === R.fail ? ' weak' : '') + '"><span>' + z.n + '</span><span class="bar"><i style="width:' + Math.max(1, z.F / mx * 100) + '%"></i></span><b>' + z.F.toFixed(1) + ' kN</b></div>').join('') + '<p class="verdict">Under increasing load this joint breaks first in the <b>' + R.fail.n.toLowerCase() + '</b> at about <b>' + R.Fmax.toFixed(1) + ' kN</b>' + (R.fail.d < 2 ? ' - suddenly, in a <b>brittle</b> manner with almost no warning.' : R.fail.d < 8 ? ' with limited ductility.' : ' after visible stretching and necking (ductile failure).') + '</p><p class="mu">Bend test (180 degrees): <b style="color:' + (R.bend.ok ? 'var(--ok)' : 'var(--bd)') + '">' + (R.bend.ok ? 'PASS - bends without opening up' : 'FAIL - defects or brittle zones open into a crack') + '</b></p>';
-  $('#zones').append(pThumb(R.fail.d < 2 ? 'brittle' : 'ductile', R.fail.d < 2 ? 'Real brittle fracture' : 'Real ductile fracture'));
+  $('#zones').innerHTML = R.zones.map(z => '<div class="zone' + (z === R.fail ? ' weak' : '') + '"><span>' + z.n + '</span><span class="bar"><i style="width:' + Math.max(1, z.F / mx * 100) + '%"></i></span><b>' + z.F.toFixed(1) + ' kN</b></div>').join('') + '<p class="verdict">Under increasing load this joint breaks first in the <b>' + lc1(R.fail.n) + '</b> at about <b>' + R.Fmax.toFixed(1) + ' kN</b>' + (R.fail.d < 2 ? ' - suddenly, in a <b>brittle</b> manner with almost no warning.' : R.fail.d < 8 ? ' with limited ductility.' : ' after visible stretching and necking (ductile failure).') + '</p><p class="mu">Bend test (180 degrees): <b style="color:' + (R.bend.ok ? 'var(--ok)' : 'var(--bd)') + '">' + (R.bend.ok ? 'PASS - bends without opening up' : 'FAIL - defects or brittle zones open into a crack') + '</b></p>';
+  $('#zones').append(pThumb(R.fail.d < 2 ? 'brittle' : 'ductile', 'Real photo'));
   drawTensile(1, false); drawFatigue(); drawHardness(); renderCompare(); update3D(); drawRT(); drawPasses(); renderSymbol(); drawInspect(); drawCCT(); drawJob();
 }
 function sCurve(uts, ys, el) { const p = [[0, 0]], ey = .5, eu = Math.max(ey + .3, .65 * el); for (let i = 1; i <= 30; i++) { const e = ey + (eu - ey) * i / 30, x = (e - ey) / (eu - ey); p.push([e, ys + (uts - ys) * (1 - Math.pow(1 - x, 2.5))]); } p.splice(1, 0, [ey, ys]); for (let i = 1; i <= 8; i++) { const x = i / 8; p.push([eu + (Math.max(el, eu + .2) - eu) * x, uts * (1 - .12 * x * x)]); } return p; }
@@ -5509,7 +5623,7 @@ function drawTensile(frac, animate) {
     if (isF) { const off2 = R.fail.loc === 'int' ? .92 : .5; part(x, x + wz * off2, 0, neck); if (broke) { ctx.strokeStyle = '#ff3b4a'; ctx.lineWidth = 2; ctx.beginPath(); ctx.moveTo(x + wz * off2 + gap / 2, H / 2 - 34); ctx.lineTo(x + wz * off2 + gap / 2, H / 2 + 34); ctx.stroke(); } part(x + wz * off2 + gap, x + wz + gap, neck, 0); x += gap; } else part(x, x + wz, 0, 0);
     x += wz; });
   ctx.fillStyle = '#39465a'; ctx.fillRect(4, H / 2 - 34, (W - len - gap) / 2 - 2, 68); ctx.fillRect(W - (W - len - gap) / 2 - 2, H / 2 - 34, (W - len - gap) / 2 - 2, 68);
-  ctx.fillStyle = '#8f9db0'; ctx.font = '11px Segoe UI, sans-serif'; ctx.textAlign = 'center'; ctx.fillText(broke ? 'Fractured in the ' + R.fail.n.toLowerCase() + ' at ' + R.Fmax.toFixed(1) + ' kN' : 'Pulling...  A | HAZ | weld | HAZ | B', W / 2, H - 6); ctx.textAlign = 'left';
+  ctx.fillStyle = '#8f9db0'; ctx.font = '11px Segoe UI, sans-serif'; ctx.textAlign = 'center'; ctx.fillText(broke ? 'Fractured in the ' + lc1(R.fail.n) + ' at ' + R.Fmax.toFixed(1) + ' kN' : 'Pulling...  A | HAZ | weld | HAZ | B', W / 2, H - 6); ctx.textAlign = 'left';
 }
 function pullTest() { if (!lastR) return; cancelAnimationFrame(pullTest.h); const t0 = performance.now(); const tick = () => { const f = Math.min(1, (performance.now() - t0) / 3000); drawTensile(f, true); if (f < 1) pullTest.h = requestAnimationFrame(tick); }; tick(); }
 function drawFatigue() {
@@ -5563,7 +5677,7 @@ const LABS = [
   { id: 'l28', t: 'Fatigue: the joint detail decides', d: 'Weld a T-joint, set the stress range in the fatigue card to 80 MPa and read the life. Then carry the same load through a full-penetration butt weld instead.', goal: 'A butt weld in plate 8 mm or thicker with fatigue class FAT 70 or higher and a score of 90 or more.', set: { proc: 'gmaw', matA: 'ms', matB: 'ms', joint: 'tee', tA: 8, tB: 8, I: 220, V: 25, S: 150 }, check: R => R.mode === 'fusion' && R.P.joint.startsWith('butt') && Math.min(R.P.tA, R.P.tB) >= 8 && R.FAT >= 70 && R.score >= 90 },
   { id: 'l29', t: 'Submerged arc: thick plate, clean between runs', d: 'Submerged arc fills a 20 mm V-groove in a few heavy runs. Start with the slag left on between runs and look at the radiograph; then clean every run, and keep the bead wider than it is deep.', goal: 'Submerged arc weld of steel 20 mm or thicker with no slag inclusions or centreline crack and a score of 90 or more.', set: { proc: 'saw', matA: 'ms', matB: 'ms', joint: 'butt_v', tA: 20, tB: 20, gap: 0, rootFace: 5, bothSides: false, I: 650, V: 32, S: 500, slag: 'skip' }, check: R => R.mode === 'fusion' && R.P.proc === 'saw' && Math.min(R.P.tA, R.P.tB) >= 20 && !has(R, /Slag inclusions|hot\) cracking/) && R.score >= 90 },
   { id: 'l30', t: 'Flux-cored welding on a windy site', d: 'A 4 m/s breeze blows the shielding gas away from a gas-shielded flux-cored wire. Read the porosity, then change to self-shielded wire - and check the polarity it needs.', goal: 'Flux-cored weld of 8 mm steel in a wind of 4 m/s or more with no porosity and a score of 85 or more.', set: { proc: 'fcaw', fcw: 'gas', polarity: 'DCEP', gas: 'co2', flow: 18, matA: 'ms', matB: 'ms', joint: 'butt_v', tA: 8, tB: 8, gap: 2, wind: 4, I: 200, V: 24, S: 300 }, check: R => R.mode === 'fusion' && R.P.proc === 'fcaw' && R.P.wind >= 4 && !has(R, /Porosity/) && R.score >= 85 },
-  { id: 'l31', t: 'Spray transfer: gas and current together', d: 'At 280 A in pure CO2 the drops stay large (globular transfer) and the weld is covered in spatter. Read the metal-transfer panel under the settings, then change what is needed to reach spray transfer.', goal: 'MIG/MAG weld of steel 10 mm or thicker in spray transfer, with no spatter and a score of 85 or more.', set: { proc: 'gmaw', matA: 'ms', matB: 'ms', joint: 'butt_v', tA: 12, tB: 12, gap: 1, rootFace: 2, gas: 'co2', flow: 15, dW: '1.2', pulse: 'off', I: 280, V: 29, S: 400 }, check: R => R.mode === 'fusion' && R.P.proc === 'gmaw' && R.extra.xfer === 'spray' && Math.min(R.P.tA, R.P.tB) >= 10 && !has(R, /Spatter/) && R.score >= 85 },
+  { id: 'l31', t: 'Spray transfer: gas and current together', d: 'At 280 A in pure CO2 the drops stay large (globular transfer) and the weld is covered in spatter. Read the metal-transfer panel above the weld view (it is opened for this lab), then change what is needed to reach spray transfer.', goal: 'MIG/MAG weld of steel 10 mm or thicker in spray transfer, with no spatter and a score of 85 or more.', set: { proc: 'gmaw', matA: 'ms', matB: 'ms', joint: 'butt_v', tA: 12, tB: 12, gap: 1, rootFace: 2, gas: 'co2', flow: 15, dW: '1.2', pulse: 'off', I: 280, V: 29, S: 400 }, check: R => R.mode === 'fusion' && R.P.proc === 'gmaw' && R.extra.xfer === 'spray' && Math.min(R.P.tA, R.P.tB) >= 10 && !has(R, /Spatter/) && R.score >= 85 },
 ];
 function renderLabs() {
   const n = LABS.filter(l => DONE[l.id]).length;
@@ -5574,15 +5688,76 @@ function renderLabs() {
 function loadLab(l, back) {
   P = JSON.parse(JSON.stringify(DEF)); Object.assign(P, { proc: l.set.proc }); structural('proc'); Object.assign(P, l.set); P.compA = { ...(MAT[P.matA].comp || {}) }; P.compB = { ...(MAT[P.matB].comp || {}) };
   if (!l.set.filler && isFus(P)) P.filler = isFsw(P) || (isBeam(P) && MAT[P.matA].g !== 'aluminium' && MAT[P.matB].g !== 'aluminium') ? 'none' : bestFiller(MAT[P.matA].g, MAT[P.matB].g);
-  activeLab = l; $('#labBanner').innerHTML = '<b>Lab: ' + l.t + '</b> - ' + l.goal + (back ? ' <a href="#" id="labBack">back to the course</a>' : '') + ' <a href="#" id="labX">close</a>'; $('#labBanner').style.display = ''; $('#labX').onclick = e => { e.preventDefault(); $('#labBanner').style.display = 'none'; }; if (back) $('#labBack').onclick = e => { e.preventDefault(); showTab('course'); };
+  activeLab = l; if (l.id === 'l31') xfOpen = true; $('#labBanner').innerHTML = '<b>Lab: ' + l.t + '</b> - ' + l.goal + (back ? ' <a href="#" id="labBack">back to the course</a>' : '') + ' <a href="#" id="labX">close</a>'; $('#labBanner').style.display = ''; $('#labX').onclick = e => { e.preventDefault(); $('#labBanner').style.display = 'none'; }; if (back) $('#labBack').onclick = e => { e.preventDefault(); showTab('course'); };
   $('#manual').checked = !!l.manual; $('#manual').onchange({ target: $('#manual') });
   showTab('sim'); build(); refresh(); window.scrollTo(0, 0);
 }
-function showTab(t) { if (t === 'course') renderCourse(); if (t === 'wt') renderWT(); if (t === 'auto') renderAL(); document.querySelectorAll('nav button').forEach(b => b.classList.toggle('on', b.dataset.tab === t)); document.querySelectorAll('main > section').forEach(s => s.style.display = s.id === 'tab-' + t ? '' : 'none'); }
+function showTab(t) { if (t === 'course') renderCourse(); if (t === 'wt') renderWT(); if (t === 'auto') renderAL(); document.querySelectorAll('nav button').forEach(b => b.classList.toggle('on', b.dataset.tab === t)); document.querySelectorAll('main > section').forEach(s => s.style.display = s.id === 'tab-' + t ? '' : 'none'); const nv = document.querySelector('nav'), ab = nv.querySelector('button.on'); if (ab && nv.scrollWidth > nv.clientWidth + 2) nv.scrollLeft += ab.getBoundingClientRect().left - nv.getBoundingClientRect().left - 40; if (typeof layoutVars === 'function') layoutVars(); }
+
+
+/* ---------- ease of use: layout variables, jump list, help, welcome card and tour ---------- */
+function layoutVars() { // heights of the two bars that stay on screen, for everything that has to sit below them
+  const hd = document.querySelector('header'), rb = $('#runBar'), de = document.documentElement;
+  de.style.setProperty('--hh', (getComputedStyle(hd).position === 'sticky' ? hd.offsetHeight : 0) + 'px'); de.style.setProperty('--rb', (rb && rb.offsetParent ? rb.offsetHeight : 0) + 'px');
+}
+function barsH() { const cs = getComputedStyle(document.documentElement); return (parseFloat(cs.getPropertyValue('--hh')) || 0) + (parseFloat(cs.getPropertyValue('--rb')) || 0); }
+function goTo(el) { if (!el) return; const tg = el.closest('.card') || el; window.scrollTo({ top: Math.max(0, tg.getBoundingClientRect().top + window.scrollY - barsH() - 12), behavior: matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth' }); }
+const JUMPS = [['#controls', 'Settings'], ['#stage', 'Weld view'], ['#section', 'Cross-section and charts'], ['#expCv', 'Experiments'], ['#results', 'Weld quality report'], ['#defects', 'Defects and diagnosis'], ['#view3d', '3D view'], ['#rtCard', 'X-ray and inspection'], ['#tensile', 'Strength tests'], ['#jobCard', 'Time and cost']];
+const TOUR = [
+  ['#controls', 'Set up the joint', 'Choose the welding process, the two metals, the joint and the thickness, then the current, voltage and travel speed. Click a group title to fold that group away.'],
+  ['#btnSug', 'Not sure about the numbers?', 'Suggest fills in sensible starting values for the joint you have chosen. Then change one value at a time and see what it does.'],
+  ['#btnRun', 'Make the weld', 'Run weld shows the weld being made. While it runs, the same button skips to the result. Instant result gives the finished weld at once.'],
+  ['#stage', 'Watch the weld', 'The plates are seen from above and the colours show temperature. Click anywhere on the plate to pin a temperature read-out there.'],
+  ['#results', 'Read the report', 'Score, grade and strength, then every defect with its cause and its cure. The 3D view, X-ray, strength tests and cost follow below.'],
+  ['#jumpSel', 'Find your way', 'This page is long. Use this list to jump to the weld view, the report, the 3D view or the tests. The score of the last weld appears beside it.'],
+  ['nav', 'More to explore', 'Course has lessons in order, from beginner to advanced. Guided labs has 31 exercises. Case files, Welder test, Design tools and Quiz are here as well.'],
+  ['#btnHelp', 'Help is always here', 'Press Help to see the first steps again or to repeat this tour.']];
+let tourI = -1, tourEls = null;
+function tourPlace() {
+  if (tourI < 0 || !tourEls) return; const el = document.querySelector(TOUR[tourI][0]); if (!el) return;
+  const r = el.getBoundingClientRect(), vw = document.documentElement.clientWidth, vh = innerHeight, x = clamp(r.left - 5, 4, vw - 30), y = clamp(r.top - 5, 4, vh - 30), w = Math.min(r.right + 5, vw - 4) - x, hh = Math.min(r.bottom + 5, vh - 4) - y, rg = tourEls.ring.style, bx = tourEls.box, bh = bx.offsetHeight, bw = bx.offsetWidth;
+  rg.left = x + 'px'; rg.top = y + 'px'; rg.width = Math.max(20, w) + 'px'; rg.height = Math.max(20, hh) + 'px';
+  let ty = y + hh + 12; if (ty + bh > vh - 8) ty = y - bh - 12; if (ty < 8) ty = Math.max(8, Math.min(vh - bh - 12, y + hh - bh - 14)); // below the item, else above it, else inside its lower edge
+  bx.style.top = ty + 'px'; bx.style.left = clamp(x, 10, Math.max(10, vw - bw - 10)) + 'px';
+}
+function tourShow(i) {
+  if (i < 0 || i >= TOUR.length) { tourEnd(); return; } tourI = i; const st = TOUR[i], el = document.querySelector(st[0]); if (!el) { tourEnd(); return; }
+  const r = el.getBoundingClientRect(), top = barsH(); if (r.top < top + 6 || r.top > innerHeight * .55) window.scrollTo(0, Math.max(0, r.top + window.scrollY - top - 70));
+  tourEls.box.innerHTML = '<h4>' + esc(st[1]) + '</h4><p>' + esc(st[2]) + '</p><div class="bar2"><small>' + (i + 1) + ' of ' + TOUR.length + '</small><span><button type="button" class="btn" data-t="end">End tour</button> ' + (i ? '<button type="button" class="btn" data-t="back">Back</button> ' : '') + '<button type="button" class="btn go" data-t="next">' + (i === TOUR.length - 1 ? 'Finish' : 'Next') + '</button></span></div>';
+  tourPlace(); const nb = tourEls.box.querySelector('[data-t=next]'); if (nb) nb.focus({ preventScroll: true });
+}
+function tourStart() {
+  if (tourEls) return; showTab('sim'); const b = h('div'), ring = h('div'), box = h('div'); b.id = 'tourBlock'; ring.id = 'tourRing'; box.id = 'tourBox'; box.setAttribute('role', 'dialog'); box.setAttribute('aria-label', 'WeldLab tour'); document.body.append(b, ring, box); tourEls = { b, ring, box };
+  box.onclick = e => { const t = e.target.closest('button[data-t]'); if (!t) return; if (t.dataset.t === 'end') tourEnd(); else tourShow(tourI + (t.dataset.t === 'back' ? -1 : 1)); };
+  window.addEventListener('scroll', tourPlace, { passive: true }); window.addEventListener('resize', tourPlace); tourShow(0);
+}
+function tourEnd() { if (!tourEls) return; tourEls.b.remove(); tourEls.ring.remove(); tourEls.box.remove(); tourEls = null; tourI = -1; window.removeEventListener('scroll', tourPlace); window.removeEventListener('resize', tourPlace); }
+function renderWelcome(show) {
+  const el = $('#welcome'); if (!el) return; if (!show) { el.style.display = 'none'; return; }
+  el.innerHTML = '<h2>Welcome to WeldLab</h2><p style="margin:0">Make your first weld in four steps. Nothing here can be broken: every setting can be changed back, and <b>Reset</b> returns to the start.</p>' +
+    '<ol><li><b>Choose</b> the process, the two metals and the joint in the left panel.</li><li>Press <b>Suggest</b> if you are not sure about current, voltage and travel speed.</li><li>Press <b>Run weld</b> and watch the plate heat up.</li><li>Read the <b>report</b>: score, defects, causes and cures. Change one setting and weld again.</li></ol>' +
+    '<ul class="tabs"><li><b>Course</b> - lessons in order, beginner to advanced</li><li><b>Guided labs</b> - 31 exercises with a goal</li><li><b>Case files</b> - failed welds to investigate</li><li><b>Welder test</b> - weld a test piece by hand</li><li><b>Theory and defects</b> - full instructions, glossary in Hindi</li><li><b>Quiz</b> - questions, timed mock test</li></ul>' +
+    '<div class="bar2"><button type="button" class="btn go" id="wTour">Show me around (1 minute)</button><button type="button" class="btn" id="wCourse">Open the beginner course</button><button type="button" class="btn" id="wHow">Full instructions</button><button type="button" class="btn" id="wHide">Got it, hide this</button></div>' +
+    '<p class="mu" style="margin:8px 0 0">Text too small? Hold Ctrl and press + to enlarge the page. This card comes back when you press Help.</p>';
+  el.style.display = ''; $('#wTour').onclick = tourStart; $('#wCourse').onclick = () => { showTab('course'); window.scrollTo(0, 0); }; $('#wHow').onclick = () => { showTab('theory'); window.scrollTo(0, 0); };
+  $('#wHide').onclick = () => { store.set('welcomeSeen', true); renderWelcome(false); };
+}
+function initEase() {
+  const js = $('#jumpSel'); js.append(Object.assign(h('option', '', 'Jump to ...'), { value: '' })); JUMPS.forEach(([q, t], i) => js.append(Object.assign(h('option', '', t), { value: String(i) })));
+  js.onchange = () => { const j = JUMPS[+js.value]; js.selectedIndex = 0; if (j) goTo($(j[0])); };
+  $('#resChip').onclick = () => goTo($('#results'));
+  $('#btnHelp').onclick = () => { showTab('sim'); renderWelcome(true); window.scrollTo(0, 0); };
+  const tt = $('#toTop'); tt.onclick = () => window.scrollTo({ top: 0, behavior: matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth' });
+  window.addEventListener('scroll', () => tt.classList.toggle('on', window.scrollY > 900), { passive: true });
+  const st = $('#status'); try { new MutationObserver(() => { st.title = st.textContent; }).observe(st, { childList: true, characterData: true, subtree: true }); } catch (e) { }
+  window.addEventListener('resize', layoutVars); try { const ro = new ResizeObserver(layoutVars); ro.observe(document.querySelector('header')); ro.observe($('#runBar')); } catch (e) { } layoutVars();
+  document.addEventListener('keydown', e => { if (!tourEls) return; if (e.key === 'Escape') tourEnd(); else if (e.key === 'ArrowRight') tourShow(tourI + 1); else if (e.key === 'ArrowLeft' && tourI > 0) tourShow(tourI - 1); });
+  renderWelcome(store.get('welcomeSeen', false) !== true && LOG.length < 3);
+}
 
 /* ---------- start-up ---------- */
-document.querySelectorAll('nav button').forEach(b => b.onclick = () => showTab(b.dataset.tab));
-$('#btnRun').onclick = () => { if (manState) { manState.finish = true; return; } run(false); }; $('#btnFast').onclick = () => run(true);
+document.querySelectorAll('nav button').forEach(b => b.onclick = () => { const ch = !b.classList.contains('on'); showTab(b.dataset.tab); if (ch) window.scrollTo(0, 0); });
+$('#btnRun').onclick = () => { if (manState) { manState.finish = true; return; } if (running) { skipRun = true; return; } run(false); }; $('#btnFast').onclick = () => run(true);
 $('#btnSug').onclick = () => { $('#status').textContent = 'Searching for workable settings...'; setTimeout(() => { const S0 = suggest(P), L = alSuggest(P, S0); P = L || S0; build(); refresh(); $('#status').textContent = L ? 'Settings found by the Auto lab loaded (they did at least as well as the textbook starting point) - press Run weld.' : 'Starting parameters loaded - press Run weld, then experiment around them.'; }, 30); };
 $('#btnReset').onclick = () => { P = JSON.parse(JSON.stringify(DEF)); build(); refresh(); };
 $('#btnPull').onclick = pullTest; $('#dsig').oninput = e => { P.dsig = +e.target.value; $('#dsigV').textContent = P.dsig + ' MPa'; drawFatigue(); };
@@ -5595,7 +5770,7 @@ stg.addEventListener('click', pinAt);
 $('#manual').onchange = e => { stg.style.touchAction = e.target.checked ? 'none' : ''; };
 $('#lightbox').onclick = e => { if (e.target.id === 'lightbox') e.target.classList.remove('on'); };
 document.addEventListener('keydown', e => { if (e.key === 'Escape') $('#lightbox').classList.remove('on'); });
-initExtras(); build(); refresh(); renderLog(); renderLabs(); renderGallery(); initCourse(); initAssign(); initTools(); initInspect(); initFeatures(); initCases(); initSound(); initWT(); initSpot(); initDecoder(); initDesign(); initSchaeffler(); initArcLab(); initWorkshop(); initXfer(); initProcLib(); initGroove(); initExam(); initPos(); initStudies(); initAL(); $('#save3d').onclick = save3DPicture; $('#saveRT').onclick = saveRTPicture; $('#spotJump').onclick = e => { e.preventDefault(); $('#spotCard').scrollIntoView({ behavior: 'smooth' }); }; $('#btnCmp').onclick = compareProcs; renderSafety(); expSetup(false); showTab('sim');
+initExtras(); build(); refresh(); renderLog(); renderLabs(); renderGallery(); initCourse(); initAssign(); initTools(); initInspect(); initFeatures(); initCases(); initSound(); initWT(); initSpot(); initDecoder(); initDesign(); initSchaeffler(); initArcLab(); initWorkshop(); initXfer(); initProcLib(); initGroove(); initExam(); initPos(); initStudies(); initAL(); $('#save3d').onclick = save3DPicture; $('#saveRT').onclick = saveRTPicture; $('#spotJump').onclick = e => { e.preventDefault(); $('#spotCard').scrollIntoView({ behavior: 'smooth' }); }; $('#btnCmp').onclick = compareProcs; renderSafety(); expSetup(false); initEase(); showTab('sim');
 
 </script>
 </body>
